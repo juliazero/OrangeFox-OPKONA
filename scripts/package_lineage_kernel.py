@@ -99,7 +99,7 @@ def verify_tuple(parts):
     image = parts["kernel"]
     assert image[56:60] == b"ARM\x64", "Not an uncompressed arm64 Image"
     version = kernel_version(image)
-    assert version and version.startswith("Linux version 4.19.325-OrangeFox-Kona"), version
+    assert version and version.startswith("Linux version 4.19.325-cip137-st21-OrangeFox-Kona"), version
     config = kernel_config(image)
     assert config, "Missing embedded kernel configuration"
     lines = set(config.splitlines())
