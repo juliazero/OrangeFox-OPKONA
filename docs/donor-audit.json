@@ -1,0 +1,1413 @@
+{
+  "donors": [
+    {
+      "families": [
+        "legacy-ice"
+      ],
+      "files": {
+        "BoardConfig.mk": {
+          "settings": {
+            "PLATFORM_SECURITY_PATCH": "2024-06-05",
+            "PLATFORM_VERSION": "13",
+            "TW_DEFAULT_BRIGHTNESS": "3100",
+            "TW_H_OFFSET": "-104",
+            "TW_MAX_BRIGHTNESS": "4095",
+            "TW_USE_FSCRYPT_POLICY": "1",
+            "TW_Y_OFFSET": "104",
+            "VENDOR_SECURITY_PATCH": "2024-06-05"
+          },
+          "sha256": "4414857457a24ffef5f24d2e921176a66409d864c3289f76a95d6847cd8a53e1"
+        },
+        "recovery/root/system/etc/recovery.fstab": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": true
+            }
+          ],
+          "sha256": "d5783ff403ba8ed06dc7f270b3110bbe7acd5eb957cfc27210020e556f891c1f",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "unspecified",
+              "format_family": "legacy-ice",
+              "fs": "f2fs",
+              "inlinecrypt": true,
+              "line": 17,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey"
+              ],
+              "options": {
+                "fileencryption": "ice",
+                "keydirectory": "/metadata/vold/metadata_encryption"
+              },
+              "standalone_wrappedkey": true,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey"
+              ]
+            }
+          ]
+        },
+        "recovery/root/system/etc/twrp.flags": {
+          "metadata": [],
+          "sha256": "03589bd60bf0de939fc0170ba2930bd010ed583aa232ae27d52eff91368adb41",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "unspecified",
+              "format_family": "legacy-ice",
+              "fs": "f2fs",
+              "inlinecrypt": false,
+              "line": 6,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey"
+              ],
+              "options": {
+                "fileencryption": "ice",
+                "keydirectory": "/metadata/vold/metadata_encryption"
+              },
+              "standalone_wrappedkey": true,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey"
+              ]
+            }
+          ]
+        },
+        "system.prop": {
+          "settings": {
+            "ro.product.first_api_level": "29"
+          },
+          "sha256": "508912d86e9c6c9c2bfeea87fcc83d3f39e99316053dffd6c7725bef19346941"
+        },
+        "vendorsetup.sh": {
+          "settings": {
+            "OF_DEFAULT_KEYMASTER_VERSION": "4.0"
+          },
+          "sha256": "8bd147f083d774b15d670c3fb9f757ec2c76b2f63d36e83a95329e77840332bd"
+        }
+      },
+      "id": "op8-trops-oos13",
+      "mixed_fstab_families": false,
+      "repository": "TropsPk/ofox_oneplus_sm8250",
+      "revision": "2feb6d2aea9e035bfb587883054dddba5e8630d9"
+    },
+    {
+      "families": [
+        "legacy-ice"
+      ],
+      "files": {
+        "BoardConfig.mk": {
+          "settings": {
+            "PLATFORM_SECURITY_PATCH": "2099-12-31",
+            "PLATFORM_VERSION": "16.1.0",
+            "TW_DEFAULT_BRIGHTNESS": "420",
+            "TW_H_OFFSET": "-89",
+            "TW_MAX_BRIGHTNESS": "1023",
+            "TW_Y_OFFSET": "89",
+            "VENDOR_SECURITY_PATCH": "2099-12-31"
+          },
+          "sha256": "220e56134e6e42b124ae05b46988b4a404e63bb037cce0c4e3ca4633a8cd2455"
+        },
+        "recovery.fstab": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": false
+            }
+          ],
+          "sha256": "69d2fe410449ccc27196d3643009f5b6b77df03af9c036f8603874e247be9634",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "unspecified",
+              "format_family": "legacy-ice",
+              "fs": "ext4",
+              "inlinecrypt": false,
+              "line": 35,
+              "metadata_wrappedkey_flags": [],
+              "options": {
+                "fileencryption": "ice",
+                "keydirectory": "/metadata/vold/metadata_encryption"
+              },
+              "standalone_wrappedkey": false,
+              "wrappedkey": false,
+              "wrappedkey_flags": []
+            },
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "unspecified",
+              "format_family": "legacy-ice",
+              "fs": "f2fs",
+              "inlinecrypt": false,
+              "line": 36,
+              "metadata_wrappedkey_flags": [],
+              "options": {
+                "fileencryption": "ice",
+                "keydirectory": "/metadata/vold/metadata_encryption"
+              },
+              "standalone_wrappedkey": false,
+              "wrappedkey": false,
+              "wrappedkey_flags": []
+            }
+          ]
+        },
+        "recovery/root/system/etc/recovery.fstab": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": true
+            }
+          ],
+          "sha256": "ab6db5756d6c6eb1701a7a492666daa277c132eecf85a10642e3d25918c8f8c6",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "unspecified",
+              "format_family": "legacy-ice",
+              "fs": "f2fs",
+              "inlinecrypt": false,
+              "line": 43,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey"
+              ],
+              "options": {
+                "fileencryption": "ice",
+                "keydirectory": "/metadata/vold/metadata_encryption"
+              },
+              "standalone_wrappedkey": true,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey"
+              ]
+            }
+          ]
+        },
+        "recovery/root/system/etc/twrp.flags": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": false
+            }
+          ],
+          "sha256": "35aa41ad7ae10503571c0cb9498054e1daa0a1c4e6a8c04e40a6bdc53d095f13",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "unspecified",
+              "format_family": "legacy-ice",
+              "fs": "f2fs",
+              "inlinecrypt": false,
+              "line": 8,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey"
+              ],
+              "options": {
+                "fileencryption": "ice:aes-256-cts",
+                "keydirectory": "/metadata/vold/metadata_encryption"
+              },
+              "standalone_wrappedkey": true,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey"
+              ]
+            }
+          ]
+        },
+        "system.prop": {
+          "settings": {},
+          "sha256": "793fee79209da954d088c52210be79f1fc4ca9695e2bf6e0498c2d6f5c7e4d15"
+        }
+      },
+      "id": "op8-twrp-a10",
+      "mixed_fstab_families": false,
+      "repository": "mauronofrio/android_device_oneplus_instantnoodle_TWRP",
+      "revision": "186a656702cd1c8a24fedc7b117cb6b1bdbfefb4"
+    },
+    {
+      "families": [
+        "legacy-ice"
+      ],
+      "files": {
+        "BoardConfig.mk": {
+          "settings": {
+            "PLATFORM_SECURITY_PATCH": "2099-12-31",
+            "PLATFORM_VERSION": "20.1.0",
+            "TW_DEFAULT_BRIGHTNESS": "420",
+            "TW_H_OFFSET": "-80",
+            "TW_USE_FSCRYPT_POLICY": "1",
+            "TW_Y_OFFSET": "80",
+            "VENDOR_SECURITY_PATCH": "2099-12-31"
+          },
+          "sha256": "1eb36d7a18eb657a9e67cef302656a3e12495a03723009fc2f425387c1c197f9"
+        },
+        "recovery.fstab": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": true
+            }
+          ],
+          "sha256": "ac19bbf8fbc6ee8c27fa18c4b3bff152aa953174e987ce9435acfe8534fb49ae",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "unspecified",
+              "format_family": "legacy-ice",
+              "fs": "f2fs",
+              "inlinecrypt": true,
+              "line": 11,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey"
+              ],
+              "options": {
+                "fileencryption": "ice",
+                "keydirectory": "/metadata/vold/metadata_encryption"
+              },
+              "standalone_wrappedkey": true,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey"
+              ]
+            }
+          ]
+        },
+        "recovery/root/system/etc/twrp.flags": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": true
+            }
+          ],
+          "sha256": "1629d54ddbbd0725af6d68f811111f4e2c6d04cdacc3d53a7c69e6098aec3759",
+          "userdata": []
+        },
+        "system.prop": {
+          "settings": {},
+          "sha256": "103b9840a839a1ab92f5530da7238912d420b35c70e2afe7e8ab007518e29f5c"
+        }
+      },
+      "id": "op8-twrp-a11",
+      "mixed_fstab_families": false,
+      "repository": "TeamWin/android_device_oneplus_instantnoodle",
+      "revision": "cecefd3689468b045cd21133319aaf9ffb0a48cf"
+    },
+    {
+      "families": [
+        "explicit-v2",
+        "legacy-ice"
+      ],
+      "files": {
+        "BoardConfig.mk": {
+          "settings": {
+            "PLATFORM_SECURITY_PATCH": "2099-12-31",
+            "PLATFORM_VERSION": "16.1.0",
+            "TW_DEFAULT_BRIGHTNESS": "420",
+            "TW_H_OFFSET": "-104",
+            "TW_USE_FSCRYPT_POLICY": "v2",
+            "TW_Y_OFFSET": "104",
+            "VENDOR_SECURITY_PATCH": "2099-12-31"
+          },
+          "sha256": "7d7318a1cf89570746d6caa25dbb6b510f0d16f76781854b298538a8415a63fb"
+        },
+        "recovery/root/system/etc/recovery.fstab": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": true
+            }
+          ],
+          "sha256": "9244abe039ad6de6d691d6104afc0b41159bf4c7ee9d6c4db4bf2b0a3f19cb5b",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "unspecified",
+              "format_family": "legacy-ice",
+              "fs": "f2fs",
+              "inlinecrypt": true,
+              "line": 8,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey"
+              ],
+              "options": {
+                "fileencryption": "ice",
+                "keydirectory": "/metadata/vold/metadata_encryption"
+              },
+              "standalone_wrappedkey": true,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey"
+              ]
+            }
+          ]
+        },
+        "recovery/root/system/etc/twrp.flags": {
+          "metadata": [],
+          "sha256": "1b194346c416f1f179f7029f4039cf8b19052487395757f3c0486da39b095c15",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "v2",
+              "format_family": "explicit-v2",
+              "fs": "f2fs",
+              "inlinecrypt": false,
+              "line": 4,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey_v0"
+              ],
+              "options": {
+                "fileencryption": "aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0",
+                "keydirectory": "/metadata/vold/metadata_encryption",
+                "metadata_encryption": "aes-256-xts:wrappedkey_v0"
+              },
+              "standalone_wrappedkey": false,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey_v0"
+              ]
+            }
+          ]
+        },
+        "system.prop": {
+          "settings": {},
+          "sha256": "1de7736ecb3e53c40cfd3b8a93bbd19df4d1791c705a7d9a5d5c3eb8aff18d85"
+        },
+        "vendorsetup.sh": {
+          "settings": {},
+          "sha256": "564f004998fdda8f352f8816740148d516d0d35e9b46caea369690d04601eb53"
+        }
+      },
+      "id": "op8-twrp-a13",
+      "mixed_fstab_families": true,
+      "repository": "TeamWin/android_device_oneplus_instantnoodle",
+      "revision": "87a340e4ae0c57c9c502369ecaaa66f28435ebcd"
+    },
+    {
+      "families": [
+        "explicit-v2"
+      ],
+      "files": {
+        "BoardConfig.mk": {
+          "settings": {
+            "PLATFORM_SECURITY_PATCH": "2099-12-31",
+            "PLATFORM_VERSION": "99.87.36",
+            "TW_DEFAULT_BRIGHTNESS": "420",
+            "TW_H_OFFSET": "-104",
+            "TW_Y_OFFSET": "104",
+            "VENDOR_SECURITY_PATCH": "2099-12-31"
+          },
+          "sha256": "01de4119cc070e37f4a97b078706c57a7045b29007de501b95f927856dcc22b8"
+        },
+        "recovery.fstab": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": false
+            }
+          ],
+          "sha256": "379f9e1134342ac605e734afbf36ebc7248c6487a8b7b255348e68d4077f1991",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "v2",
+              "format_family": "explicit-v2",
+              "fs": "f2fs",
+              "inlinecrypt": true,
+              "line": 8,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey_v0"
+              ],
+              "options": {
+                "fileencryption": "aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0",
+                "keydirectory": "/metadata/vold/metadata_encryption",
+                "metadata_encryption": "aes-256-xts:wrappedkey_v0"
+              },
+              "standalone_wrappedkey": false,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey_v0"
+              ]
+            }
+          ]
+        },
+        "recovery/root/system/etc/twrp.flags": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": true
+            }
+          ],
+          "sha256": "e1dc925c6f5cc8ab519d761c19b056bbcef0c3b7967181f1f6b8df00d606b860",
+          "userdata": []
+        },
+        "system.prop": {
+          "settings": {
+            "ro.product.first_api_level": "30"
+          },
+          "sha256": "f67b32fb658186d7a01f721f073d3d7ada9dc3b902c314f0b2954681e4929bd1"
+        },
+        "vendorsetup.sh": {
+          "settings": {},
+          "sha256": "8487896ffdc735b18892e3102cabb239ee5f647e5661f5a16c256a5598a4293d"
+        }
+      },
+      "id": "op8t-ofox-oos11",
+      "mixed_fstab_families": false,
+      "repository": "Wishmasterflo/android_device_oneplus_kebab",
+      "revision": "8bab49d030b233931dfbf13f95e4e375c349305b"
+    },
+    {
+      "families": [
+        "explicit-v2"
+      ],
+      "files": {
+        "BoardConfig.mk": {
+          "settings": {
+            "PLATFORM_SECURITY_PATCH": "2099-12-31",
+            "PLATFORM_VERSION": "127",
+            "TW_DEFAULT_BRIGHTNESS": "420",
+            "TW_H_OFFSET": "-104",
+            "TW_Y_OFFSET": "104",
+            "VENDOR_SECURITY_PATCH": "2099-12-31"
+          },
+          "sha256": "e92d727a37c8f1c99aad074f568be4ddadba420cfb1fd7e63b2e254adde9ac7d"
+        },
+        "recovery.fstab": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": false
+            }
+          ],
+          "sha256": "379f9e1134342ac605e734afbf36ebc7248c6487a8b7b255348e68d4077f1991",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "v2",
+              "format_family": "explicit-v2",
+              "fs": "f2fs",
+              "inlinecrypt": true,
+              "line": 8,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey_v0"
+              ],
+              "options": {
+                "fileencryption": "aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0",
+                "keydirectory": "/metadata/vold/metadata_encryption",
+                "metadata_encryption": "aes-256-xts:wrappedkey_v0"
+              },
+              "standalone_wrappedkey": false,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey_v0"
+              ]
+            }
+          ]
+        },
+        "recovery/root/system/etc/twrp.flags": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": true
+            }
+          ],
+          "sha256": "0b409f0387127eac62b224784d3225082ffa9ea6026f354fe57331e4879e9f8e",
+          "userdata": []
+        },
+        "system.prop": {
+          "settings": {
+            "ro.product.first_api_level": "30"
+          },
+          "sha256": "f67b32fb658186d7a01f721f073d3d7ada9dc3b902c314f0b2954681e4929bd1"
+        }
+      },
+      "id": "op8t-twrp-a11",
+      "mixed_fstab_families": false,
+      "repository": "TeamWin/android_device_oneplus_kebab",
+      "revision": "3403b6859630bc425520e38bb5910395207867d3"
+    },
+    {
+      "families": [
+        "explicit-v2"
+      ],
+      "files": {
+        "BoardConfig.mk": {
+          "settings": {
+            "PLATFORM_SECURITY_PATCH": "2099-12-31",
+            "PLATFORM_VERSION": "99.87.36",
+            "TW_DEFAULT_BRIGHTNESS": "2047",
+            "TW_H_OFFSET": "-104",
+            "TW_USE_FSCRYPT_POLICY": "2",
+            "TW_Y_OFFSET": "104",
+            "VENDOR_SECURITY_PATCH": "2099-12-31"
+          },
+          "sha256": "2e04e6b06ca2c7d1a0ca5e4d7ceb0048b639602be5d5ccd364aa3de565020dd2"
+        },
+        "recovery.fstab": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": false
+            }
+          ],
+          "sha256": "0fdcaf2aebb06b108af90cee2bfb04f73a6d588d7c64d634540f9ddbd9780964",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "v2",
+              "format_family": "explicit-v2",
+              "fs": "f2fs",
+              "inlinecrypt": true,
+              "line": 13,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey_v0"
+              ],
+              "options": {
+                "fileencryption": "aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0",
+                "keydirectory": "/metadata/vold/metadata_encryption",
+                "metadata_encryption": "aes-256-xts:wrappedkey_v0"
+              },
+              "standalone_wrappedkey": false,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey_v0"
+              ]
+            }
+          ]
+        },
+        "recovery/root/system/etc/twrp.flags": {
+          "metadata": [],
+          "sha256": "df8d6f3ecd1c46495d3db87998078fb2b3a74114b7d1e773b0b8c7bf22def403",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "v2",
+              "format_family": "explicit-v2",
+              "fs": "f2fs",
+              "inlinecrypt": false,
+              "line": 4,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey_v0"
+              ],
+              "options": {
+                "fileencryption": "aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0",
+                "keydirectory": "/metadata/vold/metadata_encryption",
+                "metadata_encryption": "aes-256-xts:wrappedkey_v0"
+              },
+              "standalone_wrappedkey": false,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey_v0"
+              ]
+            }
+          ]
+        },
+        "system.prop": {
+          "settings": {
+            "ro.product.first_api_level": "30"
+          },
+          "sha256": "4f870edd01396e2cfbc3c62a0942c3ad5f0fcc87ea2554816170cd54a59e3823"
+        }
+      },
+      "id": "op9r-twrp-a12",
+      "mixed_fstab_families": false,
+      "repository": "ApexLegend007/twrp_device_oneplus_lemonades",
+      "revision": "9cfc4923a7523bddeb732c3d7b2b9073256997d8"
+    },
+    {
+      "families": [
+        "explicit-v2"
+      ],
+      "files": {
+        "BoardConfig.mk": {
+          "settings": {
+            "PLATFORM_SECURITY_PATCH": "2099-12-31",
+            "PLATFORM_VERSION": "99.87.36",
+            "TW_DEFAULT_BRIGHTNESS": "2047",
+            "TW_H_OFFSET": "-104",
+            "TW_USE_FSCRYPT_POLICY": "2",
+            "TW_Y_OFFSET": "104",
+            "VENDOR_SECURITY_PATCH": "2099-12-31"
+          },
+          "sha256": "13c5c0279921318349dc5e21ba3943ead8fe38e35fe310b8ad844dd747689756"
+        },
+        "recovery/root/system/etc/recovery.fstab": {
+          "metadata": [
+            {
+              "metadata_encryption": [],
+              "wrappedkey": false
+            }
+          ],
+          "sha256": "c9b8cb33f3960679b288ec70fda8b1fc9c4ccb92614ddb715f8c95702351a283",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "v2",
+              "format_family": "explicit-v2",
+              "fs": "f2fs",
+              "inlinecrypt": true,
+              "line": 13,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey_v0"
+              ],
+              "options": {
+                "fileencryption": "aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0",
+                "keydirectory": "/metadata/vold/metadata_encryption",
+                "metadata_encryption": "aes-256-xts:wrappedkey_v0"
+              },
+              "standalone_wrappedkey": false,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey_v0"
+              ]
+            }
+          ]
+        },
+        "recovery/root/system/etc/twrp.flags": {
+          "metadata": [],
+          "sha256": "df8d6f3ecd1c46495d3db87998078fb2b3a74114b7d1e773b0b8c7bf22def403",
+          "userdata": [
+            {
+              "device": "/dev/block/bootdevice/by-name/userdata",
+              "fbe_version": "v2",
+              "format_family": "explicit-v2",
+              "fs": "f2fs",
+              "inlinecrypt": false,
+              "line": 4,
+              "metadata_wrappedkey_flags": [
+                "wrappedkey_v0"
+              ],
+              "options": {
+                "fileencryption": "aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0",
+                "keydirectory": "/metadata/vold/metadata_encryption",
+                "metadata_encryption": "aes-256-xts:wrappedkey_v0"
+              },
+              "standalone_wrappedkey": false,
+              "wrappedkey": true,
+              "wrappedkey_flags": [
+                "wrappedkey_v0"
+              ]
+            }
+          ]
+        },
+        "system.prop": {
+          "settings": {
+            "ro.product.first_api_level": "30"
+          },
+          "sha256": "4f870edd01396e2cfbc3c62a0942c3ad5f0fcc87ea2554816170cd54a59e3823"
+        }
+      },
+      "id": "op9r-twrp-a13",
+      "mixed_fstab_families": false,
+      "repository": "ApexLegend007/twrp_device_oneplus_lemonades",
+      "revision": "ab8d89102ed58732f197c0e52be5bc87e6c988ba"
+    }
+  ],
+  "stock_hash_comparison": {
+    "files": [
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "system/bin/vendor.oplus.hardware.cryptoeng@1.0-service",
+            "sha256": "41d89e06adecef8a891e8a4de613df709de9fdce7e8870977669a62660a32f24"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/odm/bin/hw/vendor.oplus.hardware.cryptoeng@1.0-service",
+        "stock_sha256": "fdba15921564dbf30d0bd81d79bbf1529065c5bcccd7989063c62098082a1f10"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [],
+        "status": "absent",
+        "stock_path": "/odm/lib64/lib_cryptoeng_api.so",
+        "stock_sha256": "8a39d928addf2886004a249e1e1b0abc8aad95848ab5397117cf0bddbc4bbbad"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [],
+        "status": "absent",
+        "stock_path": "/odm/lib64/libqsee_keybox_ca.so",
+        "stock_sha256": "9897acbf255d74af46256205c51951da3dc10ce445cbb239257043f70cc9f0ae"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [],
+        "status": "absent",
+        "stock_path": "/odm/lib64/vendor.oplus.hardware.commondcs-V1-ndk_platform.so",
+        "stock_sha256": "3f16111bcf63c1e0f93ea2bba35d2209eae11dac3222faaa5b1f76eee93de804"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/vendor.oplus.hardware.cryptoeng@1.0.so",
+            "sha256": "dc522ba6e782ea47763f64fa63f890ca2ac2bf9282a496f213149117de9a8839"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/odm/lib64/vendor.oplus.hardware.cryptoeng@1.0.so",
+        "stock_sha256": "47eb763cb7327afdcf496b2b56b0ac1a10f080096add9574d83bc0f210b7d910"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/firmware/cryptoeng.b00",
+            "sha256": "0ca7fc85463ce37195eb2402d36e3c0d23b62aff62f1011c52149844a2d23e8c"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/odm/vendor/firmware/cryptoeng.b00",
+        "stock_sha256": "7f57c2d4644ab3fe76def7d1196f5096df6698c2b50c73d2b13ca2a9e2d7091f"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/firmware/cryptoeng.b01",
+            "sha256": "7bcce4cffd5602a192b16af9f930adfe0657d7b8b1cf12649a571c650afcc5e1"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/odm/vendor/firmware/cryptoeng.b01",
+        "stock_sha256": "e89570da1c45d7e8b581571c96965cc198a29fee18852086dbac2da79ea0d843"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/firmware/cryptoeng.b02",
+            "sha256": "a1e6f401ed5edc262f915a729c8154edbadf5b54aee68b280f7a8c6da0dbc9c2"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/odm/vendor/firmware/cryptoeng.b02",
+        "stock_sha256": "f9eea0f2825ade2b246e9c4cc7663fe7d4d9aaa33205423c574c3a368ee860f9"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/firmware/cryptoeng.b03",
+            "sha256": "4f629aeadd6d956233deec1bebe33888982a3dc1ad25c60f1b33971f6f572327"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/odm/vendor/firmware/cryptoeng.b03",
+        "stock_sha256": "97a5adc801d0a70cce4dd22079a7d1b71d29974fce8c6935e03034e5ec2c3916"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/firmware/cryptoeng.b04",
+            "sha256": "da16d56c7cfe81ceed8ff536ff39216d17131a5a2a8c45c5af4946b2c0de0e55"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/odm/vendor/firmware/cryptoeng.b04",
+        "stock_sha256": "fe7428092a0ee4335c6c15ad69d6f1b12e0fba1faa07d591127f6214ef2a262c"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/firmware/cryptoeng.b05",
+            "sha256": "5301fb61343270c0ae0cf443a0d346a35058062d2de103d55901cd25dcd633b1"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/odm/vendor/firmware/cryptoeng.b05",
+        "stock_sha256": "aa81e27f2227a279756ac14969372eeb4810861c59fd17f284ce7fd1bbc7c310"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/firmware/cryptoeng.b06",
+            "sha256": "04b343f8a94065446dec07e922126516b19f9427a730303d817a1c6051e100d1"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/odm/vendor/firmware/cryptoeng.b06",
+        "stock_sha256": "f34ef32676c97e6d3c7efa858ef6c17871e986e8251a3ec414c0875c8430061c"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/firmware/cryptoeng.b07",
+            "sha256": "d4be1d4aabd9b953a91c2840c06921a8a81b1cbccbbf9ae0abf2c903fc44a84a"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/odm/vendor/firmware/cryptoeng.b07",
+        "stock_sha256": "fde1d9a876ab86b6e4656ce8eda2265dfbc2cc07bce5d1e40ddf88f86393538c"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/firmware/cryptoeng.mdt",
+            "sha256": "75f03c59bad759cf725097f756b75db45ed729e0d5ee271ec4dd74e6e96569d1"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/odm/vendor/firmware/cryptoeng.mdt",
+        "stock_sha256": "bad1766bf1aec467cce84ff59aaaf29ff18c4987debeddd7bcc381f9ac80e516"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "system/lib64/libjsoncpp.so",
+            "sha256": "1c13d83dba647637c903a379b40360b83beed5016706a84405e045dd15047244"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/apex/com.android.vndk.v30/lib64/libjsoncpp.so",
+        "stock_sha256": "21b38f26209726248ed998028e619b90001f76fbcc05927379399be28abfdcde"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "system/bin/android.hardware.gatekeeper@1.0-service-qti",
+            "sha256": "9d7d2274c8849c46259f1a82eeb644149690b0137b9a9a5f04d349a7e35d832a"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti",
+        "stock_sha256": "2f819a9dfeb42dde1e4dfabfbed149c9e4372490c038491fc4487f993d8d8f3f"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "system/bin/android.hardware.keymaster@4.0-service-qti",
+            "sha256": "68711763ead1160efe7db5275241b894f443dc1e481433cdfefbedf69717166f"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/bin/hw/android.hardware.keymaster@4.0-service-qti",
+        "stock_sha256": "fd2597901ab5686d2f55c876bfb39fe18059c5f793fab58c735c64ba270fb3db"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [],
+        "status": "absent",
+        "stock_path": "/vendor/bin/keymasterd",
+        "stock_sha256": "d6c85e8f3fd53b0bba7482d86b6ee335fa719045ac9943bc4e016d24b9048585"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "system/bin/qseecomd",
+            "sha256": "0f2dbe1e3831df07fbcb1ffb88486212ad61377d98596420097a9d5b2d9fbd84"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/bin/qseecomd",
+        "stock_sha256": "cfd943f933885891b3f858a56810604895b0a4b0c3b8d2ee1923070dd1d95988"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so",
+            "sha256": "ce838d47fd77eae64cf35ea085f32b122e49d0d3702e1aabe3135da191ec7c88"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so",
+        "stock_sha256": "b2e9921a3eb91eff7edc7211816a71fd6863bf68d7e5a89a68e533047bc54711"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libQSEEComAPI.so",
+            "sha256": "f5274283690c77730166d928ba55507d171e8c6f40af6195ce2500f43423e27c"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libQSEEComAPI.so",
+        "stock_sha256": "561ffea5839bd732eaa0729ec96232793f7a47f93d68a72a7dc2ac4a75ecf203"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/hw/libboot_control_qti.so",
+            "sha256": "3e22c29d6afebcc193d907e60ead58ad0f49b230af3078eb9e8f49024ce3d8a0"
+          },
+          {
+            "path": "vendor/lib64/libboot_control_qti.so",
+            "sha256": "3e22c29d6afebcc193d907e60ead58ad0f49b230af3078eb9e8f49024ce3d8a0"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libboot_control_qti.so",
+        "stock_sha256": "2b7b4f2f6c859b7639d3c72f7ef29d2df8098a024d22be9d0409a49c25148cae"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libdiag.so",
+            "sha256": "5e0aa3f98fc8be6e44a24c709d76d2e2d8338ca4f53123e25a40f5ca05832099"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libdiag.so",
+        "stock_sha256": "d8a41e85dc41106f1a0f15f9d8719bf659f7b2cddec168a259655da65e311c13"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libdrmfs.so",
+            "sha256": "c1d508273264378a9ea0484479e9ff7696128b5a7881fcb79f5b214606681403"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libdrmfs.so",
+        "stock_sha256": "f459fffb147cf37654ea6cebf732b8ddffb93bcfa76450d3cdec1dbfabe99bbc"
+      },
+      {
+        "matches": [
+          "vendor/lib64/libidl.so"
+        ],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libidl.so",
+            "sha256": "b524b1bf6a13bb3bb5815e33f26647853304f089bd261c01bd5432cabd285fad"
+          }
+        ],
+        "status": "match",
+        "stock_path": "/vendor/lib64/libidl.so",
+        "stock_sha256": "b524b1bf6a13bb3bb5815e33f26647853304f089bd261c01bd5432cabd285fad"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libkeymasterdeviceutils.so",
+            "sha256": "e7b223728a88d76eec8b615eb4c1a1e9eb857bd4b20f9a5f762a5a60766f0603"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libkeymasterdeviceutils.so",
+        "stock_sha256": "b4a8585f9cf832a8c3203b0c272f447ccee85fab947b82fd816219f7b87d641a"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libkeymasterprovision.so",
+            "sha256": "576a3a5420421fa8eaf474c79c37f4e986d5a866b2d5a97387f3e4e0ce17bb52"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libkeymasterprovision.so",
+        "stock_sha256": "3173eae9a187863c57e11bcbd273fdf478849d4a5744cb9f70ab428a9e17343d"
+      },
+      {
+        "matches": [
+          "vendor/lib64/libkeymasterutils.so"
+        ],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libkeymasterutils.so",
+            "sha256": "8d92872bfe7aead75eecece9206dae52ec2087d6e669ac7f7d2136831def78ba"
+          }
+        ],
+        "status": "match",
+        "stock_path": "/vendor/lib64/libkeymasterutils.so",
+        "stock_sha256": "8d92872bfe7aead75eecece9206dae52ec2087d6e669ac7f7d2136831def78ba"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libqcbor.so",
+            "sha256": "992222d255a46694c18683e87c10d9d914307a1bb11de3936045e5f2cea84104"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libqcbor.so",
+        "stock_sha256": "a837390f4a9a1a8d02d16e304464905e6210d3e27f5359e2fc36ddbfebdb2513"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libqmi_cci.so",
+            "sha256": "3c1535639f6b90d4521dc2a3c1aaf8c7e185b59b4eea2f809ecab269a98ceb91"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libqmi_cci.so",
+        "stock_sha256": "5afd1554764aee07d17319ad396e4201231112511486f613ab2c72e04ba17ede"
+      },
+      {
+        "matches": [
+          "vendor/lib64/libqmi_encdec.so"
+        ],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libqmi_encdec.so",
+            "sha256": "8d6edf8623bf75c3e111ccce4f96d0e4567275d258a893fcfa2ab2fb8754caf1"
+          }
+        ],
+        "status": "match",
+        "stock_path": "/vendor/lib64/libqmi_encdec.so",
+        "stock_sha256": "8d6edf8623bf75c3e111ccce4f96d0e4567275d258a893fcfa2ab2fb8754caf1"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libqmiservices.so",
+            "sha256": "0ec459587b57c61abc9724480d2c8f25006ee34ebd62c601ff98ecd54ec63afe"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libqmiservices.so",
+        "stock_sha256": "dafefcff5aa3f3413cc68b18e5d221690f42fd1ce1730ba3982446f26ee56ef1"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libqtikeymaster4.so",
+            "sha256": "8fb4d8c7ad198c49379400ff52beb6fe6f1482ca53220b27192e4faacb4311d1"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libqtikeymaster4.so",
+        "stock_sha256": "9675031207009be5f27861cda07bdea3b921d9a4fa81d957262d73f9f2745269"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libspcom.so",
+            "sha256": "9da90331b7da925f7f9f7554bf1d4a99974d4c2e4f9c6038771be43a8a5dcac7"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libspcom.so",
+        "stock_sha256": "a372601ab0ee3082f7a8553bb1108c15a6c8502fc588f1151d5b7864c0402215"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [],
+        "status": "absent",
+        "stock_path": "/vendor/lib64/vendor.qti.hardware.soter@1.0.so",
+        "stock_sha256": "e5551c36e4b79fec87c606762c560d90d646a1d6099a6d1ba54f47572c0afef3"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [],
+        "status": "absent",
+        "stock_path": "/odm/lib64/librpmbengclient.so",
+        "stock_sha256": "fe9734e5886ae586a16575cdc9c5581f34d94c03ab75cd11ac2521a41450d7c2"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [],
+        "status": "absent",
+        "stock_path": "/odm/lib64/libsecurity_event_dcs.so",
+        "stock_sha256": "68ab4f9f0337bd1df2a50c17a653cbe9f670fd12fe262065188a79737fe2f3a7"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/hw/android.hardware.boot@1.0-impl-1.1-qti.so",
+            "sha256": "e5888c314a0ab89e49d835edb5381028aadd449d1661f50d551bef4eb74486ce"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/hw/android.hardware.boot@1.0-impl-1.1-qti.so",
+        "stock_sha256": "bd4a64391224b7087ce7fc093abe7a3efdb89d9b3d093aec9ebd18b8aa7e1323"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libGPreqcancel.so",
+            "sha256": "9602fc69424bf0b77d20796278fdadfc33103ccf09ca48992d3d630f340be3fe"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libGPreqcancel.so",
+        "stock_sha256": "cc7409f25627dc65673a16e4790a02dd7bced99085d32efc4775a8e9e13ec727"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libGPreqcancel_svc.so",
+            "sha256": "94d85714dd7f6ad441314077c98d75971b3ab00e1319adb12b213fe2b128e595"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libGPreqcancel_svc.so",
+        "stock_sha256": "0eaf32799fa73a75ede5d529b98924e1e8fa0ceea0ef56e7ceda3c96b1367a72"
+      },
+      {
+        "matches": [
+          "vendor/lib64/libStDrvInt.so"
+        ],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libStDrvInt.so",
+            "sha256": "a8ce129f20ed7e8bcd3aae541a010679cea3500e981007d73af6358c99f2cb21"
+          }
+        ],
+        "status": "match",
+        "stock_path": "/vendor/lib64/libStDrvInt.so",
+        "stock_sha256": "a8ce129f20ed7e8bcd3aae541a010679cea3500e981007d73af6358c99f2cb21"
+      },
+      {
+        "matches": [
+          "vendor/lib64/libdisplayconfig.qti.so"
+        ],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libdisplayconfig.qti.so",
+            "sha256": "b3fb7aece58e7b4904f01856b67df8ec82e8fbb709137eeeedae15fbed2c8c2d"
+          }
+        ],
+        "status": "match",
+        "stock_path": "/vendor/lib64/libdisplayconfig.qti.so",
+        "stock_sha256": "b3fb7aece58e7b4904f01856b67df8ec82e8fbb709137eeeedae15fbed2c8c2d"
+      },
+      {
+        "matches": [
+          "vendor/lib64/libdrm.so"
+        ],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libdrm.so",
+            "sha256": "b42de2f541cbfad6c01b587953c8c326d8749a11e980071bdd8c8d40c5429ae1"
+          }
+        ],
+        "status": "match",
+        "stock_path": "/vendor/lib64/libdrm.so",
+        "stock_sha256": "b42de2f541cbfad6c01b587953c8c326d8749a11e980071bdd8c8d40c5429ae1"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libdrmtime.so",
+            "sha256": "95be2a5a8fceaa4e9fb64c5732f44ad39ed7a5c43ff83cf1c2818ab8d16ce686"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libdrmtime.so",
+        "stock_sha256": "b08ad194419fadcd1d65ce48d5cd008c6e648420888845953869b3e6e4a7b892"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libops.so",
+            "sha256": "c079440faeccdac2941a6a5f3d5f8896b82bd79ea5e1455c9265bb8389154932"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libops.so",
+        "stock_sha256": "8c26fd3db29f9844781511318e5296cac51b26ef3431f8b219c64f6ce5a56e53"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libqisl.so",
+            "sha256": "f25dd475c18d085a24f80a181823009e58d96079c95d8c05bc3642ae9cdd1e9b"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libqisl.so",
+        "stock_sha256": "09ab0d22fecd9fe8a0010e67e7e092f4a48f2e9b4070b92b3a988a1cd51c4cba"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/librpmb.so",
+            "sha256": "0a2ca0fe5ba46d85924b3008bc892893939ea42238771231d7fba48aaf560a79"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/librpmb.so",
+        "stock_sha256": "a64984030ce90da9d6fbe96d4ebd2a0b32863c25495d5ff57611261000991794"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libsecureui.so",
+            "sha256": "f1d6ef5867061bd7b8b840dbeefc7cf843ae319bdb688cdc1ccac4a74a76f617"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libsecureui.so",
+        "stock_sha256": "170e09981ed6498bdada326696c7739142bc06bb1305bfd2cff845de45b768cd"
+      },
+      {
+        "matches": [
+          "vendor/lib64/libsecureui_svcsock.so"
+        ],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libsecureui_svcsock.so",
+            "sha256": "c3d1c260f9460aa5a7ef55e5000b3a5951195b5c434e143ba05acea2ba456179"
+          }
+        ],
+        "status": "match",
+        "stock_path": "/vendor/lib64/libsecureui_svcsock.so",
+        "stock_sha256": "c3d1c260f9460aa5a7ef55e5000b3a5951195b5c434e143ba05acea2ba456179"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libspl.so",
+            "sha256": "6be8b4a2944d427398f0cc5ca2f6e11a70327f32c0d78ac209720b074f297d89"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libspl.so",
+        "stock_sha256": "3d9e672d5a0ea8351f5d6f826b5467905a57733586290d63d8368ac796a23abb"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libssd.so",
+            "sha256": "cd8f7086567edfe4813328d6a0dd1f610e81239721e371cde6fde00289dd2d65"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libssd.so",
+        "stock_sha256": "30ac6b3044b138ab2e4ed06ab194d859b7efe74db0b4fe1c1f2185d037f7f281"
+      },
+      {
+        "matches": [
+          "vendor/lib64/libtime_genoff.so"
+        ],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/libtime_genoff.so",
+            "sha256": "75e7636036249f4013d647a97de6ecb4aadadf09f59bb20b9f510fbeab6d8be3"
+          }
+        ],
+        "status": "match",
+        "stock_path": "/vendor/lib64/libtime_genoff.so",
+        "stock_sha256": "75e7636036249f4013d647a97de6ecb4aadadf09f59bb20b9f510fbeab6d8be3"
+      },
+      {
+        "matches": [
+          "vendor/lib64/vendor.display.config@1.0.so"
+        ],
+        "ramdisk_candidates": [
+          {
+            "path": "system/lib64/vendor.display.config@1.0.so",
+            "sha256": "d23c72d20ce99573c79fde97b3b28f8a13db9d0f72607adf1f9cb11c8dfc980b"
+          },
+          {
+            "path": "vendor/lib64/vendor.display.config@1.0.so",
+            "sha256": "2ca3cb4916f6dc1619ae1c732c5716c872bf40fceef3a0dcbbe5dc856a323b6f"
+          }
+        ],
+        "status": "match",
+        "stock_path": "/vendor/lib64/vendor.display.config@1.0.so",
+        "stock_sha256": "2ca3cb4916f6dc1619ae1c732c5716c872bf40fceef3a0dcbbe5dc856a323b6f"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "system/lib64/vendor.display.config@2.0.so",
+            "sha256": "abaa8cbc25a7d942b201cab11b413d5eb0cfb0482ac0bcf85362ad9f04a9f424"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/vendor.display.config@2.0.so",
+        "stock_sha256": "58783c6634ed08f87554227afb505b9a6d4ed1c70d839cd4f2ba0eb5c230462c"
+      },
+      {
+        "matches": [
+          "vendor/lib64/vendor.qti.hardware.tui_comm@1.0.so"
+        ],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/vendor.qti.hardware.tui_comm@1.0.so",
+            "sha256": "6d6766ac69916403f1d42876152b83fe4301248350f81e6542e0724386eb33f2"
+          }
+        ],
+        "status": "match",
+        "stock_path": "/vendor/lib64/vendor.qti.hardware.tui_comm@1.0.so",
+        "stock_sha256": "6d6766ac69916403f1d42876152b83fe4301248350f81e6542e0724386eb33f2"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "system/lib64/libhidltransport.so",
+            "sha256": "c19b38413053c3c4d64edecc9aee8502d6d1e5c77d9a204eb7fa88d545dfcecc"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libhidltransport.so",
+        "stock_sha256": "ebbc2cdda107ccf14fa11b8bbb61b2287edecda4779c719a4651cef8b188989c"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "system/lib64/libhwbinder.so",
+            "sha256": "fafeb8aa3ec0c9d4958fd8e5d7276e19b5cab10c9d7b4d01658055c3a5639774"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/libhwbinder.so",
+        "stock_sha256": "09f379e6db01bc70e2e74abd2d5570cee738d7d66b03aa9ad38d957b55fe4b9b"
+      },
+      {
+        "matches": [],
+        "ramdisk_candidates": [
+          {
+            "path": "vendor/lib64/hw/librecovery_updater.so",
+            "sha256": "841401b56c5d23da73557706710d8063826c9fa056d97e07080b9173595a0523"
+          },
+          {
+            "path": "vendor/lib64/librecovery_updater.so",
+            "sha256": "841401b56c5d23da73557706710d8063826c9fa056d97e07080b9173595a0523"
+          }
+        ],
+        "status": "different",
+        "stock_path": "/vendor/lib64/librecovery_updater.so",
+        "stock_sha256": "4f9eaf34914370454a7b0ccf5d666f28ed982fe3931c3133d767f833e6f0e298"
+      }
+    ],
+    "match_method": "basename plus exact SHA-256; same basename alone does not establish ABI equivalence",
+    "reference_image": "OrangeFox-R12.0-OPKONA-V34.img",
+    "reference_sha256": "2c3a91705560b918d6a35e4948fa0f4270cf3756e5dcb88ccf3d7459d60175f5",
+    "stock_hash_provenance": "Donor-reported hashes from IN2015 OxygenOS 13.1.0.593; not independently extracted from stock OTA",
+    "summary": {
+      "absent": 7,
+      "different": 41,
+      "match": 10
+    }
+  }
+}

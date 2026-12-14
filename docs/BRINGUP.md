@@ -146,3 +146,54 @@ tests, stages the renderer and builds recoveryimage, not bootimage. A final
 image check verifies the hardware tuple and ramdisk contents. No release
 or flash is automatic. No runtime crypto profile selection has been added
 in this phase, and the stock OOS10-14 matrix remains unverified on hardware.
+
+## Additional recovery donors (2026-12-14)
+
+Eight pinned device trees were downloaded as configuration-only reference
+material under reference-images/donors/ (ignored by Git). See the machine
+readable docs/donor-audit.json and scripts/audit_donor_trees.py.
+
+- mauronofrio/TeamWin instantnoodle A10/A11: legacy ICE. TeamWin A11
+  explicitly sets TW_USE_FSCRYPT_POLICY=1. TeamWin A13 contains both an
+  ICE recovery.fstab and a v2 twrp.flags; it is not evidence that both
+  can decrypt on the same build.
+- TeamWin kebab A11 and Wishmasterflo kebab A11: FBEv2 with wrapped keys.
+- ApexLegend007 lemonades A12/A13: same v2 policy; useful references for
+  8T/9R on OOS12 and 13.
+- TropsPk/ofox_oneplus_sm8250 at 2feb6d2: stock IN2015 13.1.0.593,
+  legacy ICE, explicit v1 build flag, shipping API 29, Keymaster 4.0,
+  stock SPL 2024-06-05. Author expressly says decryption is untested.
+  The reported stock list contains 58 SHA-256 entries; basename/hash
+  comparison against the V34 ramdisk found 10 matches, 41 differing
+  entries and 7 absent. This is donor-reported evidence, not an
+  independently extracted stock image or ABI compatibility proof.
+  Do not import its entire blob set or use its static policy on all devices.
+- Historical Saurabh Parab FBEv1 builds for instantnoodlep were indexed,
+  but no verified source/release image was acquired in this phase.
+- AERA instantnoodlep exists and is explicitly out of scope.
+
+Source references:
+https://github.com/TeamWin/android_device_oneplus_instantnoodle
+https://github.com/TeamWin/android_device_oneplus_kebab
+https://github.com/ApexLegend007/twrp_device_oneplus_lemonades
+https://github.com/TropsPk/ofox_oneplus_sm8250
+https://findmyrom.com/devices/oneplus-oneplus8pro?tab=recoveries
+
+The initial reference build deliberately retains V34 kernel/DTB/DTBO.
+The Soong libzstd visibility issue is resolved and the actual Ninja build
+has started. Additional portable patches are staged separately pending
+completion of the control build; do not modify sources during that build.
+
+- scripts/prepare_sideload_buffers.py: reuse the OP6xT 16-to-256 KiB
+  file-fetcher and XZ/BZip extent-writer buffer tuning. Atomic anchor
+  validation, no device-specific USB or CPU changes.
+- scripts/prepare_backup_diagnostics.py: upstream tarList used strcpy and
+  unchecked lstat. Reject invalid/overlong paths and fail explicitly on
+  lstat errors; report archive failures with errno. Do not ignore or
+  silently exclude missing user data. This is not a proven fix for the
+  reported backup issue.
+- scripts/test_portable_changes.py: pristine-source replay, idempotency,
+  atomic buffer validation and compiled host C++ tests all pass.
+
+No change to the default crypto runtime in this phase. No hardware
+measurements, complete backup/restore or stock decryption validated yet.
