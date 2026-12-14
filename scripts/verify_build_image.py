@@ -12,7 +12,9 @@ assert header["page_size"] == 4096
 for name, digest in COMPONENTS.items():
     assert sha(components[name]) == digest, f"Unexpected {name} in built recovery"
 compression, ramdisk = decompress_ramdisk(components["ramdisk"])
-assert compression == "lzma", f"Unexpected ramdisk compression {compression}"
+expected = sys.argv[2] if len(sys.argv) > 2 else "gzip"
+assert expected in ("gzip", "lzma"), f"Unsupported expected compression {expected}"
+assert compression == expected, f"Unexpected ramdisk compression {compression}, expected {expected}"
 files = cpio_files(ramdisk)
 for name in ("system/bin/recovery", "system/etc/recovery.fstab", "system/etc/twrp.flags",
              "system/bin/make-fake-partitions-service.sh"):

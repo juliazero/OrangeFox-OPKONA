@@ -10,6 +10,8 @@ tree="$(cd "$(dirname "$0")" && pwd)"
 root="$(realpath -e "$1")"
 reference="$(realpath -e "$2")"
 mode="${3:-build}"
+export OPKONA_RAMDISK_COMPRESSION="${OPKONA_RAMDISK_COMPRESSION:-gzip}"
+case "$OPKONA_RAMDISK_COMPRESSION" in gzip|lzma) ;; *) echo "Unsupported ramdisk compression" >&2; exit 2 ;; esac
 if [[ $(uname -s) != Linux || $(id -u) == 0 ]]; then
     echo "Use a non-root Linux build host." >&2; exit 1
 fi
@@ -42,9 +44,12 @@ if [[ -e "$dest" ]]; then
     old_commit="$(cat "$dest/.opkona-device-stage")"
     if [[ "$old_commit" != "$commit" ]]; then
         # Script/doc-only revisions can reuse the staged device tree.
-        if ! git -C "$tree" diff --quiet "$old_commit" "$commit" -- Android.bp Android.mk AndroidProducts.mk BoardConfig.mk device.mk ofox_opkona.mk vendorsetup.sh system.prop recovery.wipe ofox.dependencies bootctrl gpt-utils prebuilt recovery; then
+        if ! git -C "$tree" diff --quiet "$old_commit" "$commit" -- Android.bp Android.mk AndroidProducts.mk device.mk ofox_opkona.mk system.prop recovery.wipe ofox.dependencies bootctrl gpt-utils prebuilt recovery; then
             echo "Staged device files changed between revisions. Move the old staged directory before rebuilding." >&2; exit 1
         fi
+        # Only these two configuration files may be updated in place, and
+        # only if the previous staged bytes match their recorded Git blobs.
+        python3 "$tree/scripts/update_staged_config.py" "$tree" "$dest" "$old_commit" "$commit"
         printf '%s\n' "$commit" > "$dest/.opkona-device-stage"
     fi
 else
@@ -87,7 +92,7 @@ mka -j"${OPKONA_JOBS:-4}" recoveryimage || exit 1
 image="$OUT_DIR/target/product/opkona/recovery.img"
 [[ -s "$image" ]] || { echo "Missing recovery.img" >&2; exit 1; }
 python3 "$tree/scripts/audit_reference_images.py" "$image" --output "$OUT_DIR/opkona-image-audit.json" || exit 1
-python3 "$tree/scripts/verify_build_image.py" "$image" || exit 1
+python3 "$tree/scripts/verify_build_image.py" "$image" "$OPKONA_RAMDISK_COMPRESSION" || exit 1
 mkdir -p "$tree/build-output"
 cp -- "$image" "$tree/build-output/OrangeFox-OPKONA-experimental.img" || exit 1
 cp -- "$OUT_DIR/opkona-image-audit.json" "$tree/build-output/" || exit 1

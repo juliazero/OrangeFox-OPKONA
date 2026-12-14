@@ -219,4 +219,10 @@ TWRP_EVENT_LOGGING := false
 TWRP_INCLUDE_LOGCAT := true
 TARGET_RECOVERY_DEVICE_MODULES += debuggerd
 TW_RECOVERY_ADDITIONAL_RELINK_FILES += $(TARGET_OUT_EXECUTABLES)/debuggerd
+# GZIP is the default on Kona (the recovery partition is 100 MiB).
+# Keep LZMA as an explicit fallback for larger future ramdisks.
+ifeq ($(OPKONA_RAMDISK_COMPRESSION),lzma)
 BOARD_RAMDISK_USE_LZMA := true
+else
+BOARD_RAMDISK_USE_LZMA := false
+endif
