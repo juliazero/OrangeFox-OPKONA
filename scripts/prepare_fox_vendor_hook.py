@@ -10,4 +10,16 @@ if hook not in s:
     assert s.count(anchor)==1
     s=s.replace(anchor,anchor+"\n"+hook+"\n\n",1)
     p.write_text(s)
-print("OPKONA_FOX_VENDOR_HOOK_PASS")
+# mkbootfs applies Android fs_config, which defaults /sbin files to 0644.
+# Preserve only the owner/group/other executable bits of already-executable
+# regular files in this recovery directory. Leave canned configs untouched.
+p=root/"system/core/mkbootfs/mkbootfs.c"
+s=p.read_text()
+old="        s->st_mode = (typeof(s->st_mode)) st_mode;"
+new="""        if (S_ISREG(s->st_mode) && strncmp(path, "sbin/", 5) == 0)
+            st_mode |= s->st_mode & 0111;
+        s->st_mode = (typeof(s->st_mode)) st_mode;"""
+if new not in s:
+    assert s.count(old)==1
+    p.write_text(s.replace(old,new,1))
+print("OPKONA_FOX_VENDOR_HOOK_PASS: preserve executable /sbin tools")
