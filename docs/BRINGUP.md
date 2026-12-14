@@ -197,3 +197,54 @@ completion of the control build; do not modify sources during that build.
 
 No change to the default crypto runtime in this phase. No hardware
 measurements, complete backup/restore or stock decryption validated yet.
+
+## Other recovery families and cross-device references
+
+Checked official PitchBlack device catalog and SourceForge, SHRP/SHRP
+Reborn, ASRP, RedWolf, Pterodon, Russian and Chinese recovery references.
+No verified device-specific PBRP/SHRP/RedWolf/Pterodon build for these four
+Kona phones was located; absence from the public index is not proof that
+unofficial builds never existed. AERA remains explicitly out of scope.
+
+Downloaded 31 selected source files (read-only reference, ignored by Git)
+from four pinned recovery cores under reference-images/recovery-cores:
+- https://github.com/PitchBlackRecoveryProject/android_bootable_recovery/tree/c3ee88af57d32a842b2a8ff861a72a7bf24da846
+- https://github.com/SHRP/bootable_recovery/tree/5012e0ad2a0055315d90581e4409aca59e60770f
+- https://github.com/SHRP-Reborn/android_bootable_recovery/tree/f462b5e2c5d0be91107557181e1f4d4394e497e5
+- https://github.com/ASRP-Team/android_bootable_recovery/tree/27848acc86831d1523061e3483d9ba5ce47bb466
+
+All four retain the unchecked tarList lstat and strcpy path handling.
+The fscrypt archive append block (from TH_ISDIR + TAR_STORE_FSCRYPT_POL
+through the subsequent POSIX capabilities section marker) is textually
+identical in PBRP, SHRP Reborn and the local OrangeFox recovery HEAD after
+newline normalization. Old SHRP and ASRP use a compile-time v1/v2 layout
+instead. The PBRP and OrangeFox restore path logs fscrypt policy-set
+failure and continues; this deserves a focused restore correctness audit.
+ASRP contains a temporary exclusion of /data/data for error 255, which
+must NOT be copied: it would make app-data backups incomplete. No new
+fix for OPKONA backup has been demonstrated by these forks.
+PBRP/SHRP Reborn/ASRP use atomic DRM commits, older SHRP uses page flips;
+no superior device-specific renderer was demonstrated. Keep the existing
+OP6xT-derived renderer work.
+
+Additional references worth investigating:
+- https://hikami.moe/notebook/3413.html (LR.Team/wzsx150 Chinese TWRP
+  for OnePlus 8 generation, 2020; image/source not obtained).
+- https://www.daxiaamu.com/7093/ reports working decryption and MTP on
+  OnePlus 8T ColorOS 12.1 C.29 in 2022 using TWRP 3.6.2-12, and links
+  to ApexLegend007 already included in our donor audit. This is an
+  independent user report, not a local test.
+- https://github.com/jacid233/OPPO_Ace2_Guide documents Find X2 TWRP
+  builds by pomelohan for ColorOS 12.1/13, and reports a related ICE data
+  encryption scheme across Find X2, Ace2, OnePlus 8 and Realme X50 Pro.
+  Treat this as a lead to compare vendor ABI, fscrypt and kernel driver
+  code. Never use foreign device images or substitute incompatible blobs.
+- https://github.com/ElDavoo/twrp_device_xiaomi_apollo (YARP, SM8250,
+  TWRP-Test 16 base; author reports PIN decryption on LineageOS 24/A17).
+  Relevant to future generic fscrypt and kernel compatibility work.
+- https://github.com/adontoo/twrp_device_oplus_sm86xx (modern OPLUS
+  recovery tree using TWRP-Test 16; a generic OPLUS reference, not Kona).
+- https://github.com/RedWolfRecovery/rw_recovery and
+  https://github.com/PterodonRecovery/pterodon are historical core repos.
+
+No new runtime changes imported from these forks in this phase.
