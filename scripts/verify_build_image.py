@@ -9,7 +9,14 @@ p = Path(sys.argv[1])
 raw, header, components = unpack_image(p)
 assert len(raw) <= 104857600, "Recovery partition limit exceeded"
 assert header["page_size"] == 4096
-for name, digest in COMPONENTS.items():
+if len(sys.argv) > 3:
+    from package_lineage_kernel import verify_bundle, verify_tuple
+    bundle = verify_bundle(Path(sys.argv[3]))
+    verify_tuple(components)
+    expected_parts = {k:v["sha256"] for k,v in bundle["components"].items()}
+else:
+    expected_parts = COMPONENTS
+for name, digest in expected_parts.items():
     assert sha(components[name]) == digest, f"Unexpected {name} in built recovery"
 compression, ramdisk = decompress_ramdisk(components["ramdisk"])
 expected = sys.argv[2] if len(sys.argv) > 2 else "gzip"
@@ -23,4 +30,4 @@ assert "sbin/foxstart.sh" in files, "OrangeFox startup script missing"
 assert files["sbin/foxstart.sh"][0] & 0o111, "OrangeFox startup script not executable"
 assert b"wrappedkey_v0" in files["system/etc/recovery.fstab"][1]
 assert b"grep -Fq" in files["system/bin/make-fake-partitions-service.sh"][1]
-print("PASS: header v2, partition limit, V34 hardware tuple, expected ramdisk files")
+print("PASS: header v2, partition limit, verified hardware tuple, expected ramdisk files")

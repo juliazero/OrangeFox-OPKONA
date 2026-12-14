@@ -12,6 +12,8 @@ reference="$(realpath -e "$2")"
 mode="${3:-build}"
 export OPKONA_RAMDISK_COMPRESSION="${OPKONA_RAMDISK_COMPRESSION:-gzip}"
 case "$OPKONA_RAMDISK_COMPRESSION" in gzip|lzma) ;; *) echo "Unsupported ramdisk compression" >&2; exit 2 ;; esac
+export OPKONA_KERNEL_PROFILE="${OPKONA_KERNEL_PROFILE:-reference}"
+case "$OPKONA_KERNEL_PROFILE" in reference|lineage24) ;; *) echo "Unknown kernel profile" >&2; exit 2 ;; esac
 if [[ $(uname -s) != Linux || $(id -u) == 0 ]]; then
     echo "Use a non-root Linux build host." >&2; exit 1
 fi
@@ -64,6 +66,18 @@ else
     trap - EXIT
 fi
 python3 "$tree/scripts/materialize_reference_kernel.py" "$reference" "$dest"
+verify_args=()
+output_name=OrangeFox-OPKONA-experimental.img
+audit_name=opkona-image-audit.json
+sums_name=SHA256SUMS
+if [[ "$OPKONA_KERNEL_PROFILE" == lineage24 ]]; then
+    bundle="$root/out-kernel-lineage24-clang20/opkona-bundle"
+    python3 "$tree/scripts/stage_lineage_bundle.py" "$bundle" "$dest/prebuilt/lineage24"
+    verify_args=("$dest/prebuilt/lineage24")
+    output_name=OrangeFox-OPKONA-lineage24-experimental.img
+    audit_name=opkona-lineage24-image-audit.json
+    sums_name=SHA256SUMS-lineage24
+fi
 python3 "$tree/scripts/prepare_build_dependencies.py" "$root"
 if git -C "$root/system/core" apply --reverse --check "$tree/scripts/liblp-grow-live-size.patch" 2>/dev/null; then
   echo "liblp live-size API already staged"
@@ -101,9 +115,10 @@ mka -j"${OPKONA_JOBS:-4}" recoveryimage || exit 1
 image="$OUT_DIR/target/product/opkona/recovery.img"
 [[ -s "$image" ]] || { echo "Missing recovery.img" >&2; exit 1; }
 python3 "$tree/scripts/audit_reference_images.py" "$image" --output "$OUT_DIR/opkona-image-audit.json" || exit 1
-python3 "$tree/scripts/verify_build_image.py" "$image" "$OPKONA_RAMDISK_COMPRESSION" || exit 1
+python3 "$tree/scripts/verify_build_image.py" "$image" "$OPKONA_RAMDISK_COMPRESSION" "${verify_args[@]}" || exit 1
+"$OUT_DIR/host/linux-x86/bin/avbtool" verify_image --image "$image" || exit 1
 mkdir -p "$tree/build-output"
-cp -- "$image" "$tree/build-output/OrangeFox-OPKONA-experimental.img" || exit 1
-cp -- "$OUT_DIR/opkona-image-audit.json" "$tree/build-output/" || exit 1
-(cd "$tree/build-output" && sha256sum OrangeFox-OPKONA-experimental.img > SHA256SUMS)
+cp -- "$image" "$tree/build-output/$output_name" || exit 1
+cp -- "$OUT_DIR/opkona-image-audit.json" "$tree/build-output/$audit_name" || exit 1
+(cd "$tree/build-output" && sha256sum "$output_name" > "$sums_name")
 echo "Build complete; experimental image only. No flash or release."
