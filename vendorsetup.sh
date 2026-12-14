@@ -22,12 +22,13 @@ export FOX_VIRTUAL_AB_DEVICE=1
 export OF_AB_DEVICE_WITH_RECOVERY_PARTITION=1
 
 # Screen specifications
-export OF_STATUS_INDENT_LEFT=48
-export OF_STATUS_INDENT_RIGHT=48
+# Logical 1080px theme coordinates; keep the left corner camera clear.
+export OF_STATUS_INDENT_LEFT=180
+export OF_STATUS_INDENT_RIGHT=32
 export OF_ALLOW_DISABLE_NAVBAR=0
-export OF_CLOCK_POS=0
+export OF_CLOCK_POS=1
 export OF_SCREEN_H=2400
-export OF_STATUS_H=120
+export OF_STATUS_H=104
 
 # Device stuff
 export OF_NO_TREBLE_COMPATIBILITY_CHECK=1

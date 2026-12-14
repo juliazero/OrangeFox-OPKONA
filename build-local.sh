@@ -72,6 +72,7 @@ else
   git -C "$root/system/core" apply "$tree/scripts/liblp-grow-live-size.patch"
 fi
 python3 "$tree/scripts/prepare_cpu_rendering.py" "$root"
+python3 "$tree/scripts/prepare_kona_ui.py" "$root"
 echo "Prepared OPKONA $commit; recovery source $(git -C "$root/bootable/recovery" rev-parse HEAD)"
 if [[ "$mode" == --prepare-only ]]; then exit 0; fi
 
