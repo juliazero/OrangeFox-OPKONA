@@ -248,3 +248,9 @@ Additional references worth investigating:
   https://github.com/PterodonRecovery/pterodon are historical core repos.
 
 No new runtime changes imported from these forks in this phase.
+
+
+### Status bar and screen wake
+LineageOS device overlays (lineage-23.2, OPlusFrameworksResTarget config/dimens and OPlusSystemUIResTarget dimens) give kebab, instantnoodle and lemonades a 164x123 px left exclusion and camera center y=68.5 at 1080px. instantnoodlep has 236x147 px at 1440px, center y=79.5. At the shared 1080px theme width its exclusion is 177px, center y=59.625. Shared left inset 180 and status height 136 center the status elements around y=68, without a global display offset. Existing saved clock position is respected.
+On the tested 8T the kernel logged DRM powerdown and tp_suspend but no unblank notification or tp_resume after dsi_panel_enable; touch reported only gestures after wake. Use the existing OrangeFox FOX_NO_BLANK_DT2W with TW_NO_SCREEN_BLANK (brightness-only sleep) while keeping idle timeout enabled. Full hardware panel suspend remains a kernel follow-up.
+Missing /sbin/foxstart.sh (exit 127) exposed the absent OrangeFox vendor before-image hook in the cached AOSP tree. Restore just that hook from the matching 12.1 donor and validate its startup script in the generated image.

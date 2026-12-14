@@ -19,6 +19,8 @@ files = cpio_files(ramdisk)
 for name in ("system/bin/recovery", "system/etc/recovery.fstab", "system/etc/twrp.flags",
              "system/bin/make-fake-partitions-service.sh"):
     assert name in files, f"Missing {name}"
+assert "sbin/foxstart.sh" in files, "OrangeFox startup script missing"
+assert files["sbin/foxstart.sh"][0] & 0o111, "OrangeFox startup script not executable"
 assert b"wrappedkey_v0" in files["system/etc/recovery.fstab"][1]
 assert b"grep -Fq" in files["system/bin/make-fake-partitions-service.sh"][1]
 print("PASS: header v2, partition limit, V34 hardware tuple, expected ramdisk files")

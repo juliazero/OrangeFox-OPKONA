@@ -198,7 +198,10 @@ TW_INCLUDE_NTFS_3G := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_NO_BIND_SYSTEM := true
 TW_NO_EXFAT_FUSE := true
-# Enable idle timeout and DRM panel blanking; keep kernel deep sleep policy unchanged.
+# Kona's touch driver receives the DRM powerdown notifier but not unblank
+# with the reference kernel. Keep the pipeline active and blank at brightness 0.
+# TW_NO_SCREEN_TIMEOUT must remain unset.
+TW_NO_SCREEN_BLANK := true
 TW_SYSTEM_BUILD_PROP_ADDITIONAL_PATHS := build.prop
 TW_OVERRIDE_SYSTEM_PROPS := "ro.build.fingerprint=ro.system.build.fingerprint"
 TW_RECOVERY_ADDITIONAL_RELINK_BINARY_FILES += \

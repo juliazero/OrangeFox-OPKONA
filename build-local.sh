@@ -73,6 +73,7 @@ else
 fi
 python3 "$tree/scripts/prepare_cpu_rendering.py" "$root"
 python3 "$tree/scripts/prepare_kona_ui.py" "$root"
+python3 "$tree/scripts/prepare_fox_vendor_hook.py" "$root"
 echo "Prepared OPKONA $commit; recovery source $(git -C "$root/bootable/recovery" rev-parse HEAD)"
 if [[ "$mode" == --prepare-only ]]; then exit 0; fi
 
@@ -89,6 +90,12 @@ export OF_FORCE_PREBUILT_KERNEL=1
 export OF_MAINTAINER=juliazero
 lunch ofox_opkona-eng || exit 1
 [[ "$TARGET_PRODUCT" == ofox_opkona ]] || exit 1
+# OrangeFox's vendor hook imports its build variables from this file.
+# Store only the build-specific variables, not the entire process environment.
+export FOX_MANIFEST_ROOT="$root"
+export OUT="$OUT_DIR/target/product/opkona"
+mkdir -p /tmp/opkona || exit 1
+(umask 077; export -p | grep -E '^declare -x (FOX_|OF_|TW_|TARGET_PRODUCT=|OUT=|OUT_DIR=|ANDROID_BUILD_TOP=|AB_OTA_UPDATER=)' > /tmp/opkona/fox_env.sh) || exit 1
 mka -j"${OPKONA_JOBS:-4}" recoveryimage || exit 1
 image="$OUT_DIR/target/product/opkona/recovery.img"
 [[ -s "$image" ]] || { echo "Missing recovery.img" >&2; exit 1; }

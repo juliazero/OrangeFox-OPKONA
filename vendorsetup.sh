@@ -26,9 +26,13 @@ export OF_AB_DEVICE_WITH_RECOVERY_PARTITION=1
 export OF_STATUS_INDENT_LEFT=180
 export OF_STATUS_INDENT_RIGHT=32
 export OF_ALLOW_DISABLE_NAVBAR=0
-export OF_CLOCK_POS=1
+export OF_CLOCK_POS=0
 export OF_SCREEN_H=2400
-export OF_STATUS_H=104
+# 1080px reference: camera center y=68.5, cutout rectangle 164x123.
+# 8 Pro scales from 1440px: camera center 59.625 and safe left edge 177.
+# Shared 136px status height centers icons at logical y=68.
+export OF_STATUS_H=136
+export FOX_NO_BLANK_DT2W=1
 
 # Device stuff
 export OF_NO_TREBLE_COMPATIBILITY_CHECK=1
