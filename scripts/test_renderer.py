@@ -19,6 +19,9 @@ with tempfile.TemporaryDirectory(prefix="opkona-render-") as tmp:
     baseline = snapshot()
     stage(root)
     first = snapshot()
+    assert b'int gr_cpu_target_fps() {' in first['minuitwrp/graphics.cpp']
+    assert b'int drm_cpu_target_fps() {' in first['minuitwrp/graphics_drm.cpp']
+    assert b'gr_cpu_target_fps()' in first['gui/gui.cpp']
     assert all(first[rel] != baseline[rel] for rel in FILES), "missing transformation"
     stage(root)
     assert snapshot() == first, "source replay is not idempotent"

@@ -164,3 +164,23 @@ static bool update_plane_fb() {
         draw_buf = nullptr;
     }''')
     p.write_text(s)
+
+# Export the backend-aware frame cadence to GUI. This is portable, unlike
+# the old SDM845 stock-Pie DRM policy.
+p = r / 'minuitwrp/graphics.cpp'
+s = p.read_text()
+if 'int gr_cpu_target_fps()' not in s:
+    anchor = 'void gr_flip() {'
+    s = rep(s, anchor, """// Prefer 60 Hz with asynchronous DRM, retain 30 Hz for other backends.
+// A rejected asynchronous commit automatically reduces the target.
+int gr_cpu_target_fps() {
+#ifdef HAS_DRM
+    extern int drm_cpu_target_fps();
+    if (gr_backend == open_drm()) return drm_cpu_target_fps();
+#endif
+    return 30;
+}
+
+""" + anchor)
+    p.write_text(s)
+print('CPU DRM asynchronous scanout and frame cadence staged')
