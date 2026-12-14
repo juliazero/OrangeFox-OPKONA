@@ -96,3 +96,7 @@ Do not change the default modern custom path until reference comparisons
 and synthetic tests support a separate stock profile. Preserve credential
 validation, avoid key upgrades or mutations during probing, and never
 format userdata to guess compatibility. No physical tests in this session.
+
+## Target custom ROM compatibility
+
+Target Android 10 through 17 inclusive, subject to device-specific ROM availability. Android 16/17 decryption is user-reported working; Android 10–15 requires validation. Stock OxygenOS coverage follows the device matrix above. Preserve the modern custom-ROM baseline.
