@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Private experimental build, with the verified V34 kernel as a control.
+set -Eeuo pipefail
+trap 'rc=$?; echo "OPKONA build failed at line $LINENO (rc=$rc)" >&2; exit "$rc"' ERR
+if [[ $# -lt 2 || $# -gt 3 || ( $# -eq 3 && $3 != --prepare-only ) ]]; then
+    echo "Usage: $0 <dedicated OrangeFox 12.1 checkout> <V34 reference image> [--prepare-only]" >&2
+    exit 2
+fi
+tree="$(cd "$(dirname "$0")" && pwd)"
+root="$(realpath -e "$1")"
+reference="$(realpath -e "$2")"
+mode="${3:-build}"
+if [[ $(uname -s) != Linux || $(id -u) == 0 ]]; then
+    echo "Use a non-root Linux build host." >&2; exit 1
+fi
+if [[ ! -f "$root/.opkona-build-root" || $(cat "$root/.opkona-build-root") != OPKONA ]]; then
+    echo "Refusing to modify a source tree without a dedicated OPKONA marker." >&2; exit 1
+fi
+if [[ -e "$root/bootable/recovery/.op6xt-legacy-pie-stage.json" ||
+      -e "$root/device/oneplus/fajita" || -e "$root/device/oneplus/enchilada" ||
+      -e "$root/device/oneplus/op6xt" ]]; then
+    echo "Refusing to modify the OP6xT source tree." >&2; exit 1
+fi
+test -f "$root/build/envsetup.sh"
+test -d "$root/vendor/recovery"
+test -d "$root/device/qcom/common"
+test -d "$root/device/qcom/twrp-common"
+test -d "$root/vendor/qcom/opensource/commonsys-intf/display"
+if [[ -n $(git -C "$tree" status --porcelain --untracked-files=no) ]]; then
+    echo "Commit the device-tree sources before staging a reproducible build." >&2; exit 1
+fi
+exec 9>"$root/.opkona-build.lock"
+flock -n 9 || { echo "An OPKONA build is already using this checkout." >&2; exit 1; }
+python3 "$tree/scripts/test_renderer.py" "$root"
+python3 "$tree/scripts/test_audit_fstab.py"
+python3 "$tree/scripts/test_fake_partitions.py"
+mkdir -p "$root/device/oneplus"
+dest="$root/device/oneplus/opkona"
+commit="$(git -C "$tree" rev-parse HEAD)"
+if [[ -e "$dest" ]]; then
+    test -f "$dest/.opkona-device-stage"
+    if [[ $(cat "$dest/.opkona-device-stage") != "$commit" ]]; then
+        echo "Existing generated device tree is from another revision. Use a fresh checkout or move the old staged directory." >&2; exit 1
+    fi
+else
+    stage="$(mktemp -d "$root/device/oneplus/.opkona-stage.XXXXXX")"
+    trap 'rm -rf -- "$stage"' EXIT
+    git -C "$tree" archive "$commit" -- Android.bp Android.mk AndroidProducts.mk \
+        BoardConfig.mk device.mk ofox_opkona.mk vendorsetup.sh system.prop \
+        recovery.wipe ofox.dependencies bootctrl gpt-utils prebuilt recovery | tar -xf - -C "$stage"
+    python3 "$tree/scripts/materialize_reference_kernel.py" "$reference" "$stage"
+    printf '%s\n' "$commit" > "$stage/.opkona-device-stage"
+    mv -T -- "$stage" "$dest"
+    trap - EXIT
+fi
+python3 "$tree/scripts/materialize_reference_kernel.py" "$reference" "$dest"
+python3 "$tree/scripts/prepare_cpu_rendering.py" "$root"
+echo "Prepared OPKONA $commit; recovery source $(git -C "$root/bootable/recovery" rev-parse HEAD)"
+if [[ "$mode" == --prepare-only ]]; then exit 0; fi
+
+cd "$root"
+export OUT_DIR="$root/out-opkona-reference"
+export OPKONA_USE_REFERENCE_KERNEL=1
+# Android envsetup contains nonzero tests as ordinary control flow.
+trap - ERR
+set +e +u +E +o pipefail
+source build/envsetup.sh
+declare -F lunch >/dev/null && declare -F mka >/dev/null || exit 1
+source device/oneplus/opkona/vendorsetup.sh || exit 1
+export OF_FORCE_PREBUILT_KERNEL=1
+export OF_MAINTAINER=juliazero
+lunch ofox_opkona-eng || exit 1
+[[ "$TARGET_PRODUCT" == ofox_opkona ]] || exit 1
+mka -j"${OPKONA_JOBS:-4}" recoveryimage || exit 1
+image="$OUT_DIR/target/product/opkona/recovery.img"
+[[ -s "$image" ]] || { echo "Missing recovery.img" >&2; exit 1; }
+python3 "$tree/scripts/audit_reference_images.py" "$image" --output "$OUT_DIR/opkona-image-audit.json" || exit 1
+python3 "$tree/scripts/verify_build_image.py" "$image" || exit 1
+mkdir -p "$tree/build-output"
+cp -- "$image" "$tree/build-output/OrangeFox-OPKONA-experimental.img" || exit 1
+cp -- "$OUT_DIR/opkona-image-audit.json" "$tree/build-output/" || exit 1
+(cd "$tree/build-output" && sha256sum OrangeFox-OPKONA-experimental.img > SHA256SUMS)
+echo "Build complete; experimental image only. No flash or release."

@@ -100,3 +100,49 @@ format userdata to guess compatibility. No physical tests in this session.
 ## Target custom ROM compatibility
 
 Target Android 10 through 17 inclusive, subject to device-specific ROM availability. Android 16/17 decryption is user-reported working; Android 10–15 requires validation. Stock OxygenOS coverage follows the device matrix above. Preserve the modern custom-ROM baseline.
+
+## Reference-image audit and experimental build
+
+Six public recovery images were downloaded into the ignored reference-images/
+folder. scripts/audit_reference_images.py parses boot v2 headers, compressed
+newc ramdisks, kernel configs and crypto-component hashes without extracting
+untrusted archive paths. V34 image hash matches the GitHub release digest;
+older images have local SHA-256 receipts only. All six use LZMA ramdisks.
+V20 and V34 have identical DTB and DTBO hashes, but different kernels
+(49,717,264 and 42,854,416 bytes) despite both reporting 4.19.157-Meteoric.
+Selected crypto vendor binaries are byte-identical across those two releases;
+recovery, fscryptpolicyget, libfscrypt/libfscrypttwrp and libkeystoreinfo differ.
+Do not treat identical version strings as identical firmware or infer a
+specific decryption regression without test evidence.
+
+Official TeamWin instantnoodle android-11 tree cecefd3689468b045cd21133319aaf9ffb0a48cf
+uses legacy fileencryption=ice,wrappedkey. The android-13 tree
+87a340e4ae0c57c9c502369ecaaa66f28435ebcd contains that legacy entry in
+recovery.fstab and a distinct v2 policy in twrp.flags. The old kebab
+android-11 tree 8bab49d030b233931dfbf13f95e4e375c349305b already uses v2.
+These are recovery references, not verified stock vendor fstabs. ICE is
+now detected by the audit tool; explicit FBE version and metadata flags
+are tracked separately, without guessing or changing any on-disk policy.
+
+For the private experimental build, preserve the verified V34 kernel and
+matching DTB/DTBO as a control. Its ramdisk contains no kernel modules.
+No kernel blobs are committed. Review corresponding kernel source and
+redistribution requirements before release. The upstream source-build
+path remains available in BoardConfig.mk.
+
+Use a separate checkout created from the existing local source cache:
+
+```sh
+python3 scripts/prepare_cached_source.py ~/fox_12.1 ~/fox-opkona
+bash build-local.sh ~/fox-opkona reference-images/OrangeFox-R12.0-OPKONA-V34.img --prepare-only
+bash build-local.sh ~/fox-opkona reference-images/OrangeFox-R12.0-OPKONA-V34.img
+```
+
+The cached checkout script verifies all 250 pinned source revisions and
+shares Git objects, never working files; keep the original cache available.
+It does not download another full repository history. The build script
+refuses OP6xT trees and unmarked source directories, runs offline regression
+tests, stages the renderer and builds recoveryimage, not bootimage. A final
+image check verifies the hardware tuple and ramdisk contents. No release
+or flash is automatic. No runtime crypto profile selection has been added
+in this phase, and the stock OOS10-14 matrix remains unverified on hardware.
