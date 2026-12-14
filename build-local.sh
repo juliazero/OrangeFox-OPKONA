@@ -26,7 +26,7 @@ test -d "$root/vendor/recovery"
 test -d "$root/device/qcom/common"
 test -d "$root/device/qcom/twrp-common"
 test -d "$root/vendor/qcom/opensource/commonsys-intf/display"
-if [[ -n $(git -C "$tree" status --porcelain --untracked-files=no) ]]; then
+if ! git -c core.filemode=false -C "$tree" diff --quiet --ignore-cr-at-eol HEAD -- || ! git -C "$tree" diff --cached --quiet; then
     echo "Commit the device-tree sources before staging a reproducible build." >&2; exit 1
 fi
 exec 9>"$root/.opkona-build.lock"
