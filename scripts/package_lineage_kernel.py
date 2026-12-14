@@ -12,6 +12,11 @@ import tempfile
 from audit_reference_images import kernel_config, kernel_version, sha
 
 REVISION = "9a15643e7397578ccbc356a20e9cc25c02e114f6"
+EXACT_REVISION = "078365e5318de0a30a41f9707070b610bcd20f13"
+PROFILES = {
+    REVISION: ("sm8250", "out-kernel-lineage24-clang20", "Linux version 4.19.325-cip137-st21-OrangeFox-Kona", "clang version 20.0.0"),
+    EXACT_REVISION: ("sm8250-known-good", "out-kernel-lineage24-exact", "Linux version 4.19.325-cip136-st20-perf-g078365e5318d", "clang version 22.0.2"),
+}
 BASE_NAMES = ("kona-v2.1.dtb", "kona-v2.dtb", "kona.dtb")
 PROJECTS = {
     "kona-instantnoodle-overlay.dtbo": (19821, 19855),
@@ -95,11 +100,11 @@ def split_dtbo(raw):
         prev_end = start+size
     return entries
 
-def verify_tuple(parts):
+def verify_tuple(parts, revision=REVISION):
     image = parts["kernel"]
     assert image[56:60] == b"ARM\x64", "Not an uncompressed arm64 Image"
     version = kernel_version(image)
-    assert version and version.startswith("Linux version 4.19.325-cip137-st21-OrangeFox-Kona"), version
+    assert version and version.startswith(PROFILES[revision][2]) and PROFILES[revision][3] in version, version
     config = kernel_config(image)
     assert config, "Missing embedded kernel configuration"
     lines = set(config.splitlines())
@@ -118,20 +123,22 @@ def verify_tuple(parts):
 def verify_bundle(bundle):
     bundle = Path(bundle)
     manifest = json.loads((bundle/"manifest.json").read_text())
-    assert manifest["source_revision"] == REVISION
+    revision = manifest["source_revision"]
+    assert revision in PROFILES
     parts = {kind: (bundle/name).read_bytes() for kind,name in FILES.items()}
     for k,data in parts.items():
         assert manifest["components"][k] == {"sha256": sha(data), "size": len(data)}, k
-    version, cfg_hash = verify_tuple(parts)
+    version, cfg_hash = verify_tuple(parts, revision)
     assert manifest["kernel_version"] == version
     assert manifest["embedded_config_sha256"] == cfg_hash
     return manifest
 
-def create(root, dest):
-    src = root/"kernel/oneplus/sm8250"
-    out = root/"out-kernel-lineage24-clang20"
+def create(root, dest, revision=REVISION):
+    source_name, out_name, _, _ = PROFILES[revision]
+    src = root/"kernel/oneplus"/source_name
+    out = root/out_name
     head = subprocess.check_output(["git","-C",str(src),"rev-parse","HEAD"],text=True).strip()
-    assert head == REVISION
+    assert head == revision
     subprocess.run(["git","-C",str(src),"diff","--quiet","HEAD","--"],check=True)
     assert not dest.exists(), f"Bundle already exists: {dest}"
     dt = out/"arch/arm64/boot/dts/vendor/oplus"
@@ -154,8 +161,8 @@ def create(root, dest):
         parts = {kind:(stage/name).read_bytes() for kind,name in FILES.items()}
         assert split_dtb(parts["dtb"]) == [x.read_bytes() for x in base]
         assert split_dtbo(parts["dtbo"]) == [x.read_bytes() for x in overlay]
-        version, cfg_hash = verify_tuple(parts)
-        manifest = {"source_revision":REVISION,"kernel_version":version,
+        version, cfg_hash = verify_tuple(parts, revision)
+        manifest = {"source_revision":revision,"kernel_version":version,
                     "embedded_config_sha256":cfg_hash,
                     "components":{k:{"sha256":sha(v),"size":len(v)} for k,v in parts.items()},
                     "dtb_order":list(BASE_NAMES),"dtbo_order":list(sorted(PROJECTS)),
@@ -171,8 +178,9 @@ if __name__ == "__main__":
     ap.add_argument("root",type=Path)
     ap.add_argument("bundle",type=Path)
     ap.add_argument("--verify-only",action="store_true")
+    ap.add_argument("--exact",action="store_true")
     args = ap.parse_args()
     if args.verify_only:
         print(json.dumps(verify_bundle(args.bundle),indent=2))
     else:
-        create(args.root,args.bundle)
+        create(args.root,args.bundle,EXACT_REVISION if args.exact else REVISION)

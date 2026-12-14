@@ -12,7 +12,7 @@ assert header["page_size"] == 4096
 if len(sys.argv) > 3:
     from package_lineage_kernel import verify_bundle, verify_tuple
     bundle = verify_bundle(Path(sys.argv[3]))
-    verify_tuple(components)
+    verify_tuple(components,bundle["source_revision"])
     expected_parts = {k:v["sha256"] for k,v in bundle["components"].items()}
 else:
     expected_parts = COMPONENTS

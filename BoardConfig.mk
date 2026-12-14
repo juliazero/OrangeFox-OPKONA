@@ -80,9 +80,9 @@ BOARD_RAMDISK_OFFSET       := 0x01000000
 BOARD_DTB_OFFSET           := 0x01f00000
 BOARD_INCLUDE_RECOVERY_DTBO := true
 TARGET_KERNEL_ARCH := arm64
-ifeq ($(OPKONA_KERNEL_PROFILE),lineage24)
+ifneq ($(filter lineage24 lineage24-exact,$(OPKONA_KERNEL_PROFILE)),)
 TARGET_NO_KERNEL := false
-TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/lineage24/Image
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/$(OPKONA_KERNEL_PROFILE)/Image
 else ifeq ($(OPKONA_USE_REFERENCE_KERNEL),1)
 TARGET_NO_KERNEL := false
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image
@@ -92,9 +92,9 @@ TARGET_KERNEL_ADDITIONAL_FLAGS := DTC_EXT=$(shell pwd)/prebuilts/misc/linux-x86/
 TARGET_KERNEL_SOURCE := kernel/oneplus/sm8250
 TARGET_KERNEL_CONFIG := vendor/kona-perf_defconfig
 endif
-ifeq ($(OPKONA_KERNEL_PROFILE),lineage24)
-TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/lineage24/dtb.img
-BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/lineage24/dtbo.img
+ifneq ($(filter lineage24 lineage24-exact,$(OPKONA_KERNEL_PROFILE)),)
+TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/$(OPKONA_KERNEL_PROFILE)/dtb.img
+BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/$(OPKONA_KERNEL_PROFILE)/dtbo.img
 else
 TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img

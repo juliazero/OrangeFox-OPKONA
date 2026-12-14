@@ -13,7 +13,7 @@ mode="${3:-build}"
 export OPKONA_RAMDISK_COMPRESSION="${OPKONA_RAMDISK_COMPRESSION:-gzip}"
 case "$OPKONA_RAMDISK_COMPRESSION" in gzip|lzma) ;; *) echo "Unsupported ramdisk compression" >&2; exit 2 ;; esac
 export OPKONA_KERNEL_PROFILE="${OPKONA_KERNEL_PROFILE:-reference}"
-case "$OPKONA_KERNEL_PROFILE" in reference|lineage24) ;; *) echo "Unknown kernel profile" >&2; exit 2 ;; esac
+case "$OPKONA_KERNEL_PROFILE" in reference|lineage24|lineage24-exact) ;; *) echo "Unknown kernel profile" >&2; exit 2 ;; esac
 if [[ $(uname -s) != Linux || $(id -u) == 0 ]]; then
     echo "Use a non-root Linux build host." >&2; exit 1
 fi
@@ -70,13 +70,17 @@ verify_args=()
 output_name=OrangeFox-OPKONA-experimental.img
 audit_name=opkona-image-audit.json
 sums_name=SHA256SUMS
-if [[ "$OPKONA_KERNEL_PROFILE" == lineage24 ]]; then
-    bundle="$root/out-kernel-lineage24-clang20/opkona-bundle"
-    python3 "$tree/scripts/stage_lineage_bundle.py" "$bundle" "$dest/prebuilt/lineage24"
-    verify_args=("$dest/prebuilt/lineage24")
-    output_name=OrangeFox-OPKONA-lineage24-experimental.img
-    audit_name=opkona-lineage24-image-audit.json
-    sums_name=SHA256SUMS-lineage24
+if [[ "$OPKONA_KERNEL_PROFILE" == lineage24 || "$OPKONA_KERNEL_PROFILE" == lineage24-exact ]]; then
+    if [[ "$OPKONA_KERNEL_PROFILE" == lineage24-exact ]]; then
+        bundle="$root/out-kernel-lineage24-exact/opkona-bundle"
+    else
+        bundle="$root/out-kernel-lineage24-clang20/opkona-bundle"
+    fi
+    python3 "$tree/scripts/stage_lineage_bundle.py" "$bundle" "$dest/prebuilt/$OPKONA_KERNEL_PROFILE"
+    verify_args=("$dest/prebuilt/$OPKONA_KERNEL_PROFILE")
+    output_name=OrangeFox-OPKONA-$OPKONA_KERNEL_PROFILE-experimental.img
+    audit_name=opkona-$OPKONA_KERNEL_PROFILE-image-audit.json
+    sums_name=SHA256SUMS-$OPKONA_KERNEL_PROFILE
 fi
 python3 "$tree/scripts/prepare_build_dependencies.py" "$root"
 if git -C "$root/system/core" apply --reverse --check "$tree/scripts/liblp-grow-live-size.patch" 2>/dev/null; then
