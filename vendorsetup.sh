@@ -30,8 +30,8 @@ export OF_CLOCK_POS=0
 export OF_SCREEN_H=2400
 # 1080px reference: camera center y=68.5, cutout rectangle 164x123.
 # 8 Pro scales from 1440px: camera center 59.625 and safe left edge 177.
-# Shared 136px status height centers icons at logical y=68.
-export OF_STATUS_H=136
+# 124px header; retain the icon center independently of header height.
+export OF_STATUS_H=124
 unset FOX_NO_BLANK_DT2W
 
 # Device stuff
