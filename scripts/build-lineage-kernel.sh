@@ -2,7 +2,7 @@
 set -euo pipefail
 root=/home/builder/fox-opkona
 src="$root/kernel/oneplus/sm8250"
-out="$root/out-kernel-lineage24"
+out="$root/out-kernel-lineage24-clang20"
 rev=9a15643e7397578ccbc356a20e9cc25c02e114f6
 test "$(cat "$root/.opkona-build-root")" = OPKONA
 test "$(git -C "$src" rev-parse HEAD)" = "$rev"
@@ -10,7 +10,7 @@ git -C "$src" diff --quiet HEAD --
 mkdir -p "$out"
 exec 9>"$root/.opkona-kernel.lock"
 flock -n 9
-export PATH="$root/prebuilts/clang/host/linux-x86/clang-r416183b1/bin:$root/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin:$root/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9/bin:$PATH"
+export PATH="/home/builder/aera-16/prebuilts/clang/host/linux-x86/clang-r547379/bin:$root/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin:$root/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9/bin:$PATH"
 export KBUILD_BUILD_USER=orangefox KBUILD_BUILD_HOST=opkona
 export ARCH=arm64
 args=( -C "$src" O="$out" ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-android- CROSS_COMPILE_ARM32=arm-linux-androideabi- DTC_EXT="$root/prebuilts/misc/linux-x86/dtc/dtc" )
