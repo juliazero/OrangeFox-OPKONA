@@ -60,6 +60,12 @@ else
 fi
 python3 "$tree/scripts/materialize_reference_kernel.py" "$reference" "$dest"
 python3 "$tree/scripts/prepare_build_dependencies.py" "$root"
+if git -C "$root/system/core" apply --reverse --check "$tree/scripts/liblp-grow-live-size.patch" 2>/dev/null; then
+  echo "liblp live-size API already staged"
+else
+  git -C "$root/system/core" apply --check "$tree/scripts/liblp-grow-live-size.patch"
+  git -C "$root/system/core" apply "$tree/scripts/liblp-grow-live-size.patch"
+fi
 python3 "$tree/scripts/prepare_cpu_rendering.py" "$root"
 echo "Prepared OPKONA $commit; recovery source $(git -C "$root/bootable/recovery" rev-parse HEAD)"
 if [[ "$mode" == --prepare-only ]]; then exit 0; fi
