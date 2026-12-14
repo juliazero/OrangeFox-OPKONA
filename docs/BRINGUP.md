@@ -63,3 +63,36 @@ source; do not modify the existing OP6xT source checkout. Existing WSL
 checkout was used read-only for replay. Local E:\ROMs had a kebab A17
 custom ROM, but no confirmed full stock OPKONA OTA set in that directory.
 No device flash, push or release performed.
+
+## Updated crypto baseline and historical references
+
+User reports working decryption on Android 16 and 17 custom ROMs; preserve
+V34 custom-ROM behavior as the regression baseline. Earlier custom ROMs
+remain unverified. Stock OOS11 is the pre-ColorOS family; OOS12 introduced
+the integrated ColorOS codebase. OOS13/14 should be independently compared,
+not assumed identical. Firmware base and installed ROM identity are separate.
+
+Historical reference points:
+- OOS11: https://github.com/Wishmasterflo/android_device_oneplus_kebab/releases
+  (R11.1 V15, 8T/9R; coverage of 8/8 Pro needs separate confirmation).
+- OOS12: OPKONA tag R12.1_V15.
+- Stock OOS13: tag R12.1_V20, c6bf37f08fa88b85ae582ae3c622a91f4dce879c.
+  Later release notes also recommend V20 for stock OOS14, without proving
+  every device/firmware combination. V20 explicitly supports FBEv2 only.
+- Modern custom ROMs: V34 db9d828.
+
+Local git comparison R12.1_V20..db9d828 changes only six files. No changes
+in recovery.fstab, twrp.flags, system.prop, prebuilt DTB/DTBO or vendor/system
+crypto binaries. Device.mk adds emulated_storage.mk; vendorsetup.sh adds
+OF_DEFAULT_KEYMASTER_VERSION=4.1 and removes several old AVB/encryption
+patching flags. Compare actual built images and matching OrangeFox/vold/
+keystore sources and kernel revisions; equal device-tree paths do not prove
+identical compiled code. V26 release notes indicate a custom-kernel
+requirement for stock OOS13, another reason to isolate kernel effects.
+V15..V20 changes kernel selection from prebuilt Image to source SM8250,
+DTB/DTBO and cmdline but not the recorded userdata FBE configuration.
+
+Do not change the default modern custom path until reference comparisons
+and synthetic tests support a separate stock profile. Preserve credential
+validation, avoid key upgrades or mutations during probing, and never
+format userdata to guess compatibility. No physical tests in this session.
