@@ -39,8 +39,13 @@ dest="$root/device/oneplus/opkona"
 commit="$(git -C "$tree" rev-parse HEAD)"
 if [[ -e "$dest" ]]; then
     test -f "$dest/.opkona-device-stage"
-    if [[ $(cat "$dest/.opkona-device-stage") != "$commit" ]]; then
-        echo "Existing generated device tree is from another revision. Use a fresh checkout or move the old staged directory." >&2; exit 1
+    old_commit="$(cat "$dest/.opkona-device-stage")"
+    if [[ "$old_commit" != "$commit" ]]; then
+        # Script/doc-only revisions can reuse the staged device tree.
+        if ! git -C "$tree" diff --quiet "$old_commit" "$commit" -- Android.bp Android.mk AndroidProducts.mk BoardConfig.mk device.mk ofox_opkona.mk vendorsetup.sh system.prop recovery.wipe ofox.dependencies bootctrl gpt-utils prebuilt recovery; then
+            echo "Staged device files changed between revisions. Move the old staged directory before rebuilding." >&2; exit 1
+        fi
+        printf '%s\n' "$commit" > "$dest/.opkona-device-stage"
     fi
 else
     stage="$(mktemp -d "$root/device/oneplus/.opkona-stage.XXXXXX")"
@@ -54,6 +59,7 @@ else
     trap - EXIT
 fi
 python3 "$tree/scripts/materialize_reference_kernel.py" "$reference" "$dest"
+python3 "$tree/scripts/prepare_build_dependencies.py" "$root"
 python3 "$tree/scripts/prepare_cpu_rendering.py" "$root"
 echo "Prepared OPKONA $commit; recovery source $(git -C "$root/bootable/recovery" rev-parse HEAD)"
 if [[ "$mode" == --prepare-only ]]; then exit 0; fi
