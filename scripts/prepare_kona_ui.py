@@ -53,6 +53,10 @@ def stage(root):
 \t\t\tgr_blit(mCharge->GetResource(), 0, 0, mCW, mCH, mCX - iconRealX, mCY);"""
         s=replace(s,old,new)
         battery.write_text(s)
+        avatar=Path(__file__).with_name("assets")/"maintainer.png"
+        assert avatar.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+        (theme/"images/Default/About/maintainer.png").write_bytes(avatar.read_bytes())
+
     except BaseException:
         for f,data in originals.items():
             f.write_bytes(data)
