@@ -5,7 +5,7 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root/out-opkona-reference/target/product/opkona"
 source_image="$repo/build-output/OrangeFox-OPKONA-lineage24-gnu-experimental.img"
 version="${OPKONA_RELEASE_VERSION:-experimental}"
-[[ "$version" == experimental || "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 2
+if [[ "$version" != experimental ]]; then python3 "$repo/scripts/release_version.py" "$version" >/dev/null; fi
 test "$(cat "$root/.opkona-build-root")" = OPKONA
 exec 8>"$root/.opkona-build.lock"
 flock -n 8 || { echo "Recovery build is still active" >&2; exit 1; }

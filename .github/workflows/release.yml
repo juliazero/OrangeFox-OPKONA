@@ -3,12 +3,23 @@ name: Prepare OrangeFox OPKONA release
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: Release version without v (e.g. 1.0.1)
-        type: string
+      version_mode:
+        description: Version increment (or manual version)
+        type: choice
         required: true
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+          - manual
+      version:
+        description: Manual version, without v (only used in manual mode)
+        type: string
+        required: false
+        default: ''
       action:
-        description: Build artifact, draft, or publish
+        description: Build only, create a draft, or publish immediately
         type: choice
         required: true
         default: draft
@@ -16,6 +27,10 @@ on:
           - artifact
           - draft
           - publish
+      prerelease:
+        description: Mark as pre-release (automatic for alpha, beta and RC versions)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,29 +42,53 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-22.04
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      version: ${{ steps.version.outputs.version }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
     steps:
-      - name: Validate release request
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate release version
+        id: version
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
-          ACTION: ${{ inputs.action }}
+          VERSION_MODE: ${{ inputs.version_mode }}
+          MANUAL_VERSION: ${{ inputs.version }}
+          RELEASE_ACTION: ${{ inputs.action }}
+          PRERELEASE: ${{ inputs.prerelease }}
         run: |
           set -euo pipefail
-          [[ "$GITHUB_REF" == refs/heads/main ]]
-          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
-          if [[ "$ACTION" != artifact ]]; then
-            tags="$(gh api --paginate "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[].name')"
-            releases="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')"
-            if grep -Fxq "v$VERSION" <<< "$tags" || grep -Fxq "v$VERSION" <<< "$releases"; then
-              echo "::error::Tag or release already exists; choose a new version."
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Select the main branch."
+            exit 1
+          fi
+          python3 scripts/test_release_version.py
+          tags="$(gh api --paginate "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[].name')"
+          releases="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')"
+          VERSION="$(printf '%s\n%s\n' "$tags" "$releases" | python3 scripts/release_version.py --next "$VERSION_MODE" "$MANUAL_VERSION")"
+          tag="v$VERSION"
+          if [[ "$RELEASE_ACTION" != artifact ]]; then
+            if grep -Fxq "$tag" <<< "$tags" || grep -Fxq "$tag" <<< "$releases"; then
+              echo "::error::Tag or release $tag already exists."
               exit 1
             fi
           fi
+          if [[ "$VERSION" == *-* ]]; then
+            PRERELEASE=true
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$PRERELEASE" >> "$GITHUB_OUTPUT"
+          printf 'Selected version: %s (%s)\n' "$tag" "$VERSION_MODE" >> "$GITHUB_STEP_SUMMARY"
+
   build:
     needs: prepare
     uses: ./.github/workflows/build.yml
     with:
-      version: ${{ inputs.version }}
+      version: ${{ needs.prepare.outputs.version }}
+
   release:
     if: inputs.action != 'artifact'
     needs: [prepare, build]
@@ -59,30 +98,43 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           name: ${{ needs.build.outputs.artifact_name }}
           path: release-files
-      - name: Create verified release
+      - name: Verify release assets
         env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
-          ACTION: ${{ inputs.action }}
+          VERSION: ${{ needs.prepare.outputs.version }}
         run: |
           set -euo pipefail
-          stem="OrangeFox-R12.0-$VERSION-Unofficial-OPKONA"
           (cd release-files && sha256sum -c SHA256SUMS)
-          python3 scripts/generate_release_notes.py "v$VERSION" --ref "$GITHUB_SHA" > release-notes.md
+      - name: Create verified draft and optionally publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          RELEASE_ACTION: ${{ inputs.action }}
+          PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
+        run: |
+          set -euo pipefail
           tags="$(gh api --paginate "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[].name')"
           releases="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')"
-          if grep -Fxq "v$VERSION" <<< "$tags" || grep -Fxq "v$VERSION" <<< "$releases"; then
-            echo "::error::Tag or release already exists."
+          if grep -Fxq "$TAG" <<< "$tags" || grep -Fxq "$TAG" <<< "$releases"; then
+            echo "::error::Tag or release $TAG already exists."
             exit 1
           fi
-          gh release create "v$VERSION" "release-files/$stem.zip" "release-files/$stem.img" release-files/SHA256SUMS \
-            --draft --target "$GITHUB_SHA" --title "OrangeFox OPKONA v$VERSION" --notes-file release-notes.md
-          if [[ "$ACTION" == publish ]]; then
-            gh release edit "v$VERSION" --draft=false
+          flags=()
+          [[ "$PRERELEASE" != true ]] || flags+=(--prerelease)
+          stem="$(python3 scripts/release_version.py "${TAG#v}")"
+          python3 scripts/generate_release_notes.py "$TAG" --ref "$GITHUB_SHA" > release-notes.md
+          gh release create "$TAG" \
+            "release-files/$stem.zip" \
+            "release-files/$stem.img" \
+            release-files/SHA256SUMS \
+            --draft --target "$GITHUB_SHA" --title "OrangeFox OPKONA $TAG" \
+            --notes-file release-notes.md "${flags[@]}"
+          if [[ "$RELEASE_ACTION" == publish ]]; then
+            gh release edit "$TAG" --draft=false
           fi
+          printf 'Release %s: %s\n' "$TAG" "$RELEASE_ACTION" >> "$GITHUB_STEP_SUMMARY"

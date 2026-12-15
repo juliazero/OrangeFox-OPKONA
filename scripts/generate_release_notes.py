@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate release notes with commit links, ignoring inherited upstream tags."""
 import argparse
-import re
+from release_version import Release
 import subprocess
 
 BASE = "https://github.com/juliazero/OrangeFox-OPKONA"
@@ -10,8 +10,12 @@ def git(*args):
     return subprocess.check_output(["git", *args], text=True, encoding="utf-8").strip()
 
 def version(tag):
-    match = re.fullmatch(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", tag)
-    return tuple(map(int, match.groups())) if match else None
+    if not tag.startswith("v"):
+        return None
+    try:
+        return Release(tag[1:]).version_code
+    except ValueError:
+        return None
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

@@ -2,7 +2,7 @@
 
 ## GitHub Actions
 
-Open [Actions](https://github.com/juliazero/OrangeFox-OPKONA/actions) and run **Build OrangeFox OPKONA** on main. This manually triggered workflow syncs the pinned sources, fetches the verified V34 reference, compiles the GNU kernel and DT bundle, builds recovery, runs checks and uploads IMG, signed ZIP and SHA256SUMS. **Prepare OrangeFox OPKONA release** builds a new version and can create a draft or publish it; commit links are generated from the previous release tag. Existing tags are not overwritten. Neither workflow runs automatically on push.
+Open [Actions](https://github.com/juliazero/OrangeFox-OPKONA/actions) and run **Build OrangeFox OPKONA** on main. This manually triggered workflow syncs the pinned sources, fetches the verified V34 reference, compiles the GNU kernel and DT bundle, builds recovery, runs checks and uploads IMG, signed ZIP and SHA256SUMS. **Prepare OrangeFox OPKONA release** offers patch, minor, major or manual version selection, just like OP6xT, with optional prerelease and artifact/draft/publish modes; commit links are generated from the previous release tag. Existing tags are not overwritten. Neither workflow runs automatically on push.
 
 ## Local build
 
