@@ -1,5 +1,23 @@
 # OPKONA pre-release checklist (2026-12-15)
 
+## 1.0.0 release candidate
+
+Local release assets prepared and signed. The release IMG is identical to
+the hardware-tested image. The final versioned ZIP passed APatch module
+installation on the KB2003; both matching recovery partitions were
+verified and skipped, no temporary module remained, Android retained
+slot B, root, and locked/green properties. The previous installer build
+passed full ADB sideload. Magisk/KernelSU support is implemented but
+not physically verified and is not a release blocker. See VALIDATION.md
+for the current validation matrix. Historical tasks below remain as
+development evidence; unverified firmware/OTA cases are limitations,
+not certified successes.
+
+Final SHA256:
+IMG 82d399deaa4d854a13366b51e762ddbb294e18b8cddb4854d505938feaefd24a
+ZIP 71996083c41fc791d05ace2b59965c68c834a1d34dcd82ae14354557451008fd
+
+
 Scope: OnePlus 8 / 8 Pro / 8T / 9R; keep the KB2003 on its current
 crDroid 13.1 (Android 17). No ROM swaps or format-data testing on this phone.
 

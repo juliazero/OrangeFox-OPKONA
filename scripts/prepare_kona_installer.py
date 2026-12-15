@@ -5,7 +5,9 @@ they do not mount or patch the running ROM, remove root, or reboot.
 """
 from pathlib import Path
 import sys
-def stage(root):
+def stage(root, version="experimental"):
+    import re
+    assert version == "experimental" or re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version), version
     p=Path(root)/"vendor/recovery/installer/META-INF/com/google/android/update-binary"
     s=p.read_text()
     def replace(a,b):
@@ -132,7 +134,7 @@ Install_Recovery() {'''.replace('\\$','$'))
     (installer/"customize.sh").write_bytes((Path(__file__).with_name("assets")/"opkona-root-customize.sh").read_bytes())
     (installer/"module.prop").write_text("\n".join((
         "id=orangefox_opkona_installer", "name=OrangeFox OPKONA Installer",
-        "version=R12.0-experimental", "versionCode=1", "author=juliazero",
+        f"version=R12.0-{version}", "versionCode=1", "author=juliazero",
         "description=One-shot recovery installer; no runtime modifications.", "")))
     print("OPKONA_INSTALLER_STAGE_PASS")
-if __name__=="__main__":stage(sys.argv[1])
+if __name__=="__main__":stage(sys.argv[1], sys.argv[2] if len(sys.argv)>2 else "experimental")
