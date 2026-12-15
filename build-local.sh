@@ -38,6 +38,7 @@ flock -n 9 || { echo "An OPKONA build is already using this checkout." >&2; exit
 python3 "$tree/scripts/test_renderer.py" "$root"
 python3 "$tree/scripts/test_audit_fstab.py"
 python3 "$tree/scripts/test_upstream_fbe_parser.py" "$root"
+python3 "$tree/scripts/test_first_api.py"
 python3 "$tree/scripts/test_fake_partitions.py"
 mkdir -p "$root/device/oneplus"
 dest="$root/device/oneplus/opkona"

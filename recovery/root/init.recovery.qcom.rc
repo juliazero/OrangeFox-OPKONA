@@ -70,3 +70,7 @@ on fs
     # Set fscklog permission
     chown root system /dev/fscklogs/log
     chmod 0770 /dev/fscklogs/log
+
+# Select the launch API before init starts the default recovery service.
+on early-boot
+    exec u:r:recovery:s0 root root -- /system/bin/sh /system/bin/opkona-first-api.sh
