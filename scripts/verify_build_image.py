@@ -29,5 +29,9 @@ for name in ("system/bin/recovery", "system/etc/recovery.fstab", "system/etc/twr
 assert "sbin/foxstart.sh" in files, "OrangeFox startup script missing"
 assert files["sbin/foxstart.sh"][0] & 0o111, "OrangeFox startup script not executable"
 assert b"wrappedkey_v0" in files["system/etc/recovery.fstab"][1]
+assert b"on early-boot" in files["init.recovery.qcom.rc"][1]
+assert b"/system/bin/sh /system/bin/opkona-first-api.sh" in files["init.recovery.qcom.rc"][1]
+assert b"resetprop ro.product.first_api_level 29" in files["system/bin/opkona-first-api.sh"][1]
+assert b"ro.product.first_api_level=30" in files["prop.default"][1]
 assert b"grep -Fq" in files["system/bin/make-fake-partitions-service.sh"][1]
 print("PASS: header v2, partition limit, verified hardware tuple, expected ramdisk files")
