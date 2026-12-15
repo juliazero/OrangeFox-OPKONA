@@ -13,9 +13,8 @@ t=ET.parse(sys.argv[1])
 m=t.getroot()
 for p in m.findall("superproject"):
     m.remove(p)
-ET.SubElement(m,"remote",name="OrangeFox",fetch="https://gitlab.com/OrangeFox")
 ET.SubElement(m,"project",name="vendor/recovery",path="vendor/recovery",remote="OrangeFox",
-              revision="1998cfcaca9bb247ea20d587e565676faa281de9", **{"clone-depth":"1"})
+              revision="1998cfcaca9bb247ea20d587e565676faa281de9", upstream="refs/heads/fox_12.1", **{"clone-depth":"1"})
 for p in m.findall("project"):
     p.set("clone-depth","1")
 t.write(sys.argv[2],encoding="utf-8",xml_declaration=True)

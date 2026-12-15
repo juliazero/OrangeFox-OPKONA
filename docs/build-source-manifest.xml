@@ -4,10 +4,11 @@
   <remote name="TeamWin" fetch="https://github.com/TeamWin" review="https://gerrit.twrp.me"/>
   <remote name="aosp" fetch="https://android.googlesource.com" review="https://android-review.googlesource.com/"/>
   <remote name="github" fetch="https://github.com"/>
+  <remote name="OrangeFox" fetch="https://gitlab.com/OrangeFox"/>
 
   <default remote="aosp" revision="refs/tags/android-12.1.0_r4" sync-j="4"/>
 
-  <project name="android_bootable_recovery" path="bootable/recovery" remote="TeamWin" revision="8cd9df2b4cbbbf99acc3182faaa8d0f10cee9779" upstream="android-12.1" dest-branch="android-12.1"/>
+  <project name="bootable/Recovery" path="bootable/recovery" remote="OrangeFox" revision="8cd9df2b4cbbbf99acc3182faaa8d0f10cee9779" upstream="refs/heads/fox_12.1" dest-branch="fox_12.1"/>
   <project name="android_build" path="build/make" remote="TeamWin" revision="1b692e2248609f50a27c48cce53b7445cecdcfc5" upstream="android-12.1" dest-branch="android-12.1" groups="pdk">
     <copyfile src="core/root.mk" dest="Makefile"/>
     <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk"/>
@@ -44,7 +45,7 @@
   <project name="android_system_libhidl" path="system/libhidl" remote="TeamWin" revision="04ba2ded0f31a9aabc8113ca24b712375225e742" upstream="android-12.1" dest-branch="android-12.1"/>
   <project name="android_system_libhwbinder" path="system/libhwbinder" remote="TeamWin" revision="d0fdf7baa35f81972781e8ac22fc26de4ae58156" upstream="android-12.1" dest-branch="android-12.1"/>
   <project name="android_system_security" path="system/security" remote="TeamWin" revision="14737db1429b8eebc15568bc748b2cd79ccad5c2" upstream="android-12.1" dest-branch="android-12.1"/>
-  <project name="android_system_update_engine" path="system/update_engine" remote="TeamWin" revision="a98f2a3db3316bc18f378e598123d3bd0d8473f0" upstream="android-12.1" dest-branch="android-12.1"/>
+  <project name="system/update_engine" path="system/update_engine" remote="OrangeFox" revision="a98f2a3db3316bc18f378e598123d3bd0d8473f0" upstream="refs/heads/fox_12.1" dest-branch="fox_12.1"/>
   <project name="android_system_vold" path="system/vold" remote="TeamWin" revision="a164ba05c5fef288059774a776b2e6e1119957cf" upstream="android-12.1" dest-branch="android-12.1"/>
   <project name="android_vendor_qcom_opensource_display-commonsys-intf" path="vendor/qcom/opensource/commonsys-intf/display" remote="LineageOS" revision="1b983da4adfc9318dae482ac1b93387852399e88" upstream="lineage-19.1" dest-branch="lineage-19.1"/>
   <project name="android_vendor_qcom_opensource_interfaces" path="vendor/qcom/opensource/interfaces" remote="LineageOS" revision="e4f86a7a878d672a8455b4d5af3664c7cb50bf6a" upstream="lineage-19.1" dest-branch="lineage-19.1"/>
