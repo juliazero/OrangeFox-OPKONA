@@ -34,4 +34,10 @@ assert b"/system/bin/sh /system/bin/opkona-first-api.sh" in files["init.recovery
 assert b"resetprop ro.product.first_api_level 29" in files["system/bin/opkona-first-api.sh"][1]
 assert b"ro.product.first_api_level=30" in files["prop.default"][1]
 assert b"grep -Fq" in files["system/bin/make-fake-partitions-service.sh"][1]
+init = files["system/etc/init/hw/init.rc"][1]
+assert b"on property:sys.usb.config=fastboot\n    start health-hal-2-1\n    start fastbootd" in init
+assert b"write /config/usb_gadget/g1/idProduct 0xD00D\n    write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration \"fastboot\"" in init
+assert b"service health-hal-2-1 " in files["system/etc/init/android.hardware.health@2.1-service.rc"][1]
+assert "system/bin/android.hardware.health@2.1-service" in files
+print("OPKONA_FASTBOOTD_PACKED_PASS")
 print("PASS: header v2, partition limit, verified hardware tuple, expected ramdisk files")

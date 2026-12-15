@@ -13,7 +13,7 @@ mode="${3:-build}"
 export OPKONA_RAMDISK_COMPRESSION="${OPKONA_RAMDISK_COMPRESSION:-gzip}"
 case "$OPKONA_RAMDISK_COMPRESSION" in gzip|lzma) ;; *) echo "Unsupported ramdisk compression" >&2; exit 2 ;; esac
 export OPKONA_KERNEL_PROFILE="${OPKONA_KERNEL_PROFILE:-reference}"
-case "$OPKONA_KERNEL_PROFILE" in reference|lineage24|lineage24-exact) ;; *) echo "Unknown kernel profile" >&2; exit 2 ;; esac
+case "$OPKONA_KERNEL_PROFILE" in reference|lineage24|lineage24-exact|lineage24-gnu) ;; *) echo "Unknown kernel profile" >&2; exit 2 ;; esac
 if [[ $(uname -s) != Linux || $(id -u) == 0 ]]; then
     echo "Use a non-root Linux build host." >&2; exit 1
 fi
@@ -72,8 +72,11 @@ verify_args=()
 output_name=OrangeFox-OPKONA-experimental.img
 audit_name=opkona-image-audit.json
 sums_name=SHA256SUMS
-if [[ "$OPKONA_KERNEL_PROFILE" == lineage24 || "$OPKONA_KERNEL_PROFILE" == lineage24-exact ]]; then
-    if [[ "$OPKONA_KERNEL_PROFILE" == lineage24-exact ]]; then
+if [[ "$OPKONA_KERNEL_PROFILE" == lineage24 || "$OPKONA_KERNEL_PROFILE" == lineage24-exact || "$OPKONA_KERNEL_PROFILE" == lineage24-gnu ]]; then
+    if [[ "$OPKONA_KERNEL_PROFILE" == lineage24-gnu ]]; then
+        bundle="$root/out-kernel-lineage24-exact-gnu/opkona-bundle"
+        python3 "$tree/scripts/test_kona_overlays.py" "$root" "$bundle"
+    elif [[ "$OPKONA_KERNEL_PROFILE" == lineage24-exact ]]; then
         bundle="$root/out-kernel-lineage24-exact/opkona-bundle"
     else
         bundle="$root/out-kernel-lineage24-clang20/opkona-bundle"
@@ -104,6 +107,7 @@ python3 "$tree/scripts/prepare_kona_gestures.py" "$root"
 python3 "$tree/scripts/prepare_kona_touch_endpoints.py" "$root"
 python3 "$tree/scripts/prepare_kona_edge_diagnostics.py" "$root"
 python3 "$tree/scripts/prepare_minui_relink.py" "$root"
+python3 "$tree/scripts/prepare_kona_fastbootd.py" "$root"
 python3 "$tree/scripts/prepare_fox_vendor_hook.py" "$root"
 echo "Prepared OPKONA $commit; recovery source $(git -C "$root/bootable/recovery" rev-parse HEAD)"
 if [[ "$mode" == --prepare-only ]]; then exit 0; fi

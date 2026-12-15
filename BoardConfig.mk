@@ -80,7 +80,7 @@ BOARD_RAMDISK_OFFSET       := 0x01000000
 BOARD_DTB_OFFSET           := 0x01f00000
 BOARD_INCLUDE_RECOVERY_DTBO := true
 TARGET_KERNEL_ARCH := arm64
-ifneq ($(filter lineage24 lineage24-exact,$(OPKONA_KERNEL_PROFILE)),)
+ifneq ($(filter lineage24 lineage24-exact lineage24-gnu,$(OPKONA_KERNEL_PROFILE)),)
 TARGET_NO_KERNEL := false
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/$(OPKONA_KERNEL_PROFILE)/Image
 else ifeq ($(OPKONA_USE_REFERENCE_KERNEL),1)
@@ -92,7 +92,7 @@ TARGET_KERNEL_ADDITIONAL_FLAGS := DTC_EXT=$(shell pwd)/prebuilts/misc/linux-x86/
 TARGET_KERNEL_SOURCE := kernel/oneplus/sm8250
 TARGET_KERNEL_CONFIG := vendor/kona-perf_defconfig
 endif
-ifneq ($(filter lineage24 lineage24-exact,$(OPKONA_KERNEL_PROFILE)),)
+ifneq ($(filter lineage24 lineage24-exact lineage24-gnu,$(OPKONA_KERNEL_PROFILE)),)
 TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/$(OPKONA_KERNEL_PROFILE)/dtb.img
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/$(OPKONA_KERNEL_PROFILE)/dtbo.img
 else
@@ -234,4 +234,8 @@ ifeq ($(OPKONA_RAMDISK_COMPRESSION),lzma)
 BOARD_RAMDISK_USE_LZMA := true
 else
 BOARD_RAMDISK_USE_LZMA := false
+endif
+
+ifeq ($(OPKONA_KERNEL_PROFILE),lineage24-gnu)
+BOARD_KERNEL_CMDLINE += kpti=off
 endif
