@@ -1,40 +1,70 @@
 name: Build OrangeFox OPKONA
-
 on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: Distribution version (empty uses VERSION)
-        type: string
-        default: ''
   workflow_call:
     inputs:
+      static_analysis:
+        type: boolean
+        default: false
       version:
+        description: Distribution version (empty uses the source default)
         type: string
         default: ''
     outputs:
       artifact_name:
         value: ${{ jobs.build.outputs.artifact_name }}
-
+  workflow_dispatch:
+    inputs:
+      static_analysis:
+        description: Run optional clang-tidy analysis
+        type: boolean
+        default: false
+      version:
+        description: Distribution version (empty uses the source default)
+        type: string
+        default: ''
 permissions:
   contents: read
-
+concurrency:
+  group: orangefox-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-22.04
     timeout-minutes: 350
     outputs:
-      artifact_name: OrangeFox-OPKONA-${{ github.run_id }}-${{ github.run_attempt }}
+      artifact_name: OrangeFox-OPKONA-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
     env:
+      REQUESTED_VERSION: ${{ inputs.version }}
+      OPKONA_JOBS: '4'
+      OPKONA_KERNEL_PROFILE: lineage24-gnu
+      ORANGEFOX_CI_SKIP_TIDY: ${{ inputs.static_analysis && 'false' || 'true' }}
+      WITH_TIDY: 'false'
+      USE_CCACHE: '1'
+      CCACHE_EXEC: /usr/bin/ccache
+      CC_WRAPPER: /usr/bin/ccache
+      CXX_WRAPPER: /usr/bin/ccache
+      CCACHE_COMPILERCHECK: content
       GIT_TERMINAL_PROMPT: '0'
       REPO_NO_INTERACTIVE: '1'
-      OPKONA_KERNEL_PROFILE: lineage24-gnu
-      OPKONA_JOBS: '4'
-      REQUESTED_VERSION: ${{ inputs.version }}
+      USE_SSH: '0'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Reclaim runner disk
+        run: bash scripts/reclaim-disk.sh
+      - name: Install Android build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison busybox build-essential ccache curl flex g++-multilib gcc-multilib git git-lfs gnupg gperf lib32ncurses5-dev lib32readline-dev lib32z1-dev libelf-dev liblz4-tool libncurses5 libncurses5-dev libssl-dev libxml2 libxml2-utils lzop openjdk-11-jdk python-is-python3 python3 rsync schedtool squashfs-tools unzip xsltproc zip zlib1g-dev
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o "$HOME/.local/bin/repo"
+          chmod +x "$HOME/.local/bin/repo"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          git config --global user.name orangefox-ci
+          git config --global user.email orangefox-ci@users.noreply.github.com
+          git config --global advice.detachedHead false
+          git config --global http.version HTTP/1.1
       - name: Validate inputs
         run: |
           set -euo pipefail
@@ -46,20 +76,6 @@ jobs:
           bash -n build-local.sh
           find scripts -name '*.sh' -print0 | xargs -0 -n1 bash -n
           git diff --check
-      - name: Reclaim runner disk
-        run: bash scripts/reclaim-ci-disk.sh
-      - name: Install build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y bc bison build-essential busybox curl flex g++-multilib gcc-multilib git git-lfs gnupg gperf lib32ncurses5-dev lib32readline-dev lib32z1-dev libelf-dev liblz4-tool libncurses5 libncurses5-dev libssl-dev libxml2 libxml2-utils lzop openjdk-11-jdk python-is-python3 python3 rsync schedtool squashfs-tools unzip xsltproc zip zlib1g-dev
-          mkdir -p "$HOME/.local/bin"
-          curl -fsSL --retry 3 https://storage.googleapis.com/git-repo-downloads/repo -o "$HOME/.local/bin/repo"
-          chmod +x "$HOME/.local/bin/repo"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          git config --global user.name orangefox-ci
-          git config --global user.email orangefox-ci@users.noreply.github.com
-          git config --global advice.detachedHead false
-          git config --global http.version HTTP/1.1
       - name: Sync pinned OrangeFox sources
         run: |
           set -o pipefail
@@ -73,20 +89,64 @@ jobs:
         run: |
           set -o pipefail
           python3 scripts/package_lineage_kernel.py "$OPKONA_BUILD_ROOT" prebuilt/lineage24-gnu --verify-only 2>&1 | tee kernel-verify.log
+      - name: Restore compiler cache
+        uses: actions/cache/restore@v4
+        id: compiler-cache
+        with:
+          path: ~/fox-opkona/.ccache
+          key: ccache-v2-ubuntu22-opkona-fox12.1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ccache-v2-ubuntu22-opkona-fox12.1-
+            ccache-v1-ubuntu22-opkona-fox12.1-
+      - name: Configure compiler cache
+        run: |
+          export CCACHE_DIR="$HOME/fox-opkona/.ccache"
+          echo "CCACHE_DIR=$CCACHE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CCACHE_DIR/tmp"
+          ccache --max-size 4G
+          ccache --zero-stats
+          ccache --show-config
+      - name: Configure optional static analysis
+        if: ${{ !inputs.static_analysis }}
+        run: python3 scripts/prepare_ci.py "$OPKONA_BUILD_ROOT"
       - name: Build and verify recovery
+        id: compile
         run: |
           set -o pipefail
-          bash build-local.sh "$OPKONA_BUILD_ROOT" reference-images/V34.img 2>&1 | tee recovery-build.log
+          bash build-local.sh "$OPKONA_BUILD_ROOT" reference-images/V34.img 2>&1 | tee build-OPKONA.log
       - name: Build signed installer and run regression tests
+        id: package
         run: |
           set -o pipefail
-          bash scripts/package_kona_zip.sh "$OPKONA_BUILD_ROOT" 2>&1 | tee zip-build.log
+          bash scripts/package_kona_zip.sh "$OPKONA_BUILD_ROOT" 2>&1 | tee build-zip.log
           python3 scripts/test_kona_installer.py "$OPKONA_BUILD_ROOT" reference-images/V34.img
           python3 scripts/test_kona_reflash.py "$OPKONA_BUILD_ROOT" reference-images/V34.img
           (cd "build-output/release-$OPKONA_RELEASE_VERSION" && sha256sum -c SHA256SUMS)
-      - uses: actions/upload-artifact@v4
+          echo "ok_unified=true" >> "$GITHUB_OUTPUT"
+      - name: Compiler cache statistics
+        if: always()
+        run: ccache --show-stats || true
+      - name: Save compiler cache
+        if: ${{ always() && steps.compiler-cache.outcome == 'success' && steps.compile.outcome != 'skipped' }}
+        uses: actions/cache/save@v4
         with:
-          name: OrangeFox-OPKONA-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ~/fox-opkona/.ccache
+          key: ${{ steps.compiler-cache.outputs.cache-primary-key }}
+      - name: Summarize failure
+        if: failure()
+        run: |
+          for log in sync-sources.log kernel-verify.log build-*.log; do
+            [[ -f "$log" ]] || continue
+            echo "### $log (last 80 lines)" >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~text' >> "$GITHUB_STEP_SUMMARY"
+            tail -80 "$log" >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          done
+          df -h
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.package.outputs.ok_unified == 'true' }}
+        with:
+          name: OrangeFox-OPKONA-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: build-output/release-${{ env.OPKONA_RELEASE_VERSION }}/
           if-no-files-found: error
           retention-days: 7
@@ -94,11 +154,9 @@ jobs:
         if: always()
         with:
           name: build-logs
-          path: '*.log'
+          path: |
+            sync-sources.log
+            kernel-verify.log
+            build-*.log
           if-no-files-found: ignore
           retention-days: 7
-      - name: Disk and memory usage
-        if: always()
-        run: |
-          df -h
-          free -h
