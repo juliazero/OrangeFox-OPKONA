@@ -20,6 +20,7 @@ export OF_USE_MAGISKBOOT_FOR_ALL_PATCHES=1
 export FOX_AB_DEVICE=1
 export FOX_VIRTUAL_AB_DEVICE=1
 export OF_AB_DEVICE_WITH_RECOVERY_PARTITION=1
+export OF_RECOVERY_AB_FULL_REFLASH_RAMDISK=1
 
 # Screen specifications
 # Logical 1080px theme coordinates; keep the left corner camera clear.
