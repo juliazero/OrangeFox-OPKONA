@@ -1,0 +1,656 @@
+{
+  "image": "OrangeFox-OPKONA-lineage24-gnu-experimental.img",
+  "current": {
+    "android.hardware.keymaster@4.0-service-qti": [
+      {
+        "path": "system/bin/android.hardware.keymaster@4.0-service-qti",
+        "size": 11832,
+        "sha256": "68711763ead1160efe7db5275241b894f443dc1e481433cdfefbedf69717166f",
+        "magic": "7f454c46"
+      }
+    ],
+    "android.hardware.keymaster@4.1-service-qti": [
+      {
+        "path": "system/bin/android.hardware.keymaster@4.1-service-qti",
+        "size": 11864,
+        "sha256": "e3f30cea45384c02bd8b3df1b7d95ed83963bc59d3bcb239a52309f0570a368e",
+        "magic": "7f454c46"
+      }
+    ],
+    "android.hardware.gatekeeper@1.0-service-qti": [
+      {
+        "path": "system/bin/android.hardware.gatekeeper@1.0-service-qti",
+        "size": 11496,
+        "sha256": "9d7d2274c8849c46259f1a82eeb644149690b0137b9a9a5f04d349a7e35d832a",
+        "magic": "7f454c46"
+      }
+    ],
+    "android.hardware.gatekeeper@1.0-impl-qti.so": [
+      {
+        "path": "vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so",
+        "size": 37864,
+        "sha256": "ce838d47fd77eae64cf35ea085f32b122e49d0d3702e1aabe3135da191ec7c88",
+        "magic": "7f454c46"
+      }
+    ],
+    "qseecomd": [
+      {
+        "path": "system/bin/qseecomd",
+        "size": 20680,
+        "sha256": "0f2dbe1e3831df07fbcb1ffb88486212ad61377d98596420097a9d5b2d9fbd84",
+        "magic": "7f454c46"
+      }
+    ],
+    "libqtikeymaster4.so": [
+      {
+        "path": "vendor/lib64/libqtikeymaster4.so",
+        "size": 151080,
+        "sha256": "8fb4d8c7ad198c49379400ff52beb6fe6f1482ca53220b27192e4faacb4311d1",
+        "magic": "7f454c46"
+      }
+    ],
+    "libQSEEComAPI.so": [
+      {
+        "path": "vendor/lib64/libQSEEComAPI.so",
+        "size": 40816,
+        "sha256": "f5274283690c77730166d928ba55507d171e8c6f40af6195ce2500f43423e27c",
+        "magic": "7f454c46"
+      }
+    ],
+    "libkeymasterdeviceutils.so": [
+      {
+        "path": "vendor/lib64/libkeymasterdeviceutils.so",
+        "size": 19832,
+        "sha256": "e7b223728a88d76eec8b615eb4c1a1e9eb857bd4b20f9a5f762a5a60766f0603",
+        "magic": "7f454c46"
+      }
+    ],
+    "vendor.oplus.hardware.cryptoeng@1.0-service": [
+      {
+        "path": "system/bin/vendor.oplus.hardware.cryptoeng@1.0-service",
+        "size": 61032,
+        "sha256": "41d89e06adecef8a891e8a4de613df709de9fdce7e8870977669a62660a32f24",
+        "magic": "7f454c46"
+      }
+    ],
+    "cryptoeng.mdt": [
+      {
+        "path": "vendor/firmware/cryptoeng.mdt",
+        "size": 96,
+        "sha256": "75f03c59bad759cf725097f756b75db45ed729e0d5ee271ec4dd74e6e96569d1",
+        "magic": "213c7379"
+      }
+    ]
+  },
+  "references": {
+    "OrangeFox-R11.1-Unofficial-OnePlus8T_9R-V15.img": {
+      "android.hardware.keymaster@4.0-service-qti": [
+        {
+          "path": "system/bin/android.hardware.keymaster@4.0-service-qti",
+          "size": 11832,
+          "sha256": "02e1159600b5cc4227a00ef89e2b09699dc28b326e76aa302dfb9b0c152f3bd7",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.keymaster@4.1-service-qti": [
+        {
+          "path": "system/bin/android.hardware.keymaster@4.1-service-qti",
+          "size": 11864,
+          "sha256": "a8dafec8fab4c6b380d029fa4d9bbab6a265648b0dd41f24f7c9adf4df9759c6",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.gatekeeper@1.0-service-qti": [
+        {
+          "path": "system/bin/android.hardware.gatekeeper@1.0-service-qti",
+          "size": 11496,
+          "sha256": "9e26a36ba7afc270b9f36970ab877a8d6ae682ce2307101a4b967698fa94e8fa",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.gatekeeper@1.0-impl-qti.so": [
+        {
+          "path": "vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so",
+          "size": 37864,
+          "sha256": "8a04d035ae264ae7b27fa14c52977a264f12fd04ba99cd9b509ab88c3bd2e30a",
+          "magic": "7f454c46"
+        }
+      ],
+      "qseecomd": [
+        {
+          "path": "system/bin/qseecomd",
+          "size": 20672,
+          "sha256": "50f16c4bdbd2ec887c1a7c52fa25a770e1bab27381c052a9658dda941ca66dc9",
+          "magic": "7f454c46"
+        }
+      ],
+      "libqtikeymaster4.so": [
+        {
+          "path": "vendor/lib64/libqtikeymaster4.so",
+          "size": 151048,
+          "sha256": "3688c2b88fd9c8cb482de118204ab3fa4998e8e3e8c53ebd4a0000f48f4cbe5e",
+          "magic": "7f454c46"
+        }
+      ],
+      "libQSEEComAPI.so": [
+        {
+          "path": "vendor/lib64/libQSEEComAPI.so",
+          "size": 40816,
+          "sha256": "9f3cd713c316ec0c27cc9562485a0f0eb8c8054041835d7b7f32ad49970d53a6",
+          "magic": "7f454c46"
+        }
+      ],
+      "libkeymasterdeviceutils.so": [
+        {
+          "path": "vendor/lib64/libkeymasterdeviceutils.so",
+          "size": 15728,
+          "sha256": "b95974c79a011abfd3d8a81a8d42085fb2237e5f21343417f6b878bc179f4964",
+          "magic": "7f454c46"
+        }
+      ],
+      "vendor.oplus.hardware.cryptoeng@1.0-service": [],
+      "cryptoeng.mdt": []
+    },
+    "OrangeFox-R12.0-OPKONA-V34.img": {
+      "android.hardware.keymaster@4.0-service-qti": [
+        {
+          "path": "system/bin/android.hardware.keymaster@4.0-service-qti",
+          "size": 11832,
+          "sha256": "68711763ead1160efe7db5275241b894f443dc1e481433cdfefbedf69717166f",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.keymaster@4.1-service-qti": [
+        {
+          "path": "system/bin/android.hardware.keymaster@4.1-service-qti",
+          "size": 11864,
+          "sha256": "e3f30cea45384c02bd8b3df1b7d95ed83963bc59d3bcb239a52309f0570a368e",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.gatekeeper@1.0-service-qti": [
+        {
+          "path": "system/bin/android.hardware.gatekeeper@1.0-service-qti",
+          "size": 11496,
+          "sha256": "9d7d2274c8849c46259f1a82eeb644149690b0137b9a9a5f04d349a7e35d832a",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.gatekeeper@1.0-impl-qti.so": [
+        {
+          "path": "vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so",
+          "size": 37864,
+          "sha256": "ce838d47fd77eae64cf35ea085f32b122e49d0d3702e1aabe3135da191ec7c88",
+          "magic": "7f454c46"
+        }
+      ],
+      "qseecomd": [
+        {
+          "path": "system/bin/qseecomd",
+          "size": 20680,
+          "sha256": "0f2dbe1e3831df07fbcb1ffb88486212ad61377d98596420097a9d5b2d9fbd84",
+          "magic": "7f454c46"
+        }
+      ],
+      "libqtikeymaster4.so": [
+        {
+          "path": "vendor/lib64/libqtikeymaster4.so",
+          "size": 151080,
+          "sha256": "8fb4d8c7ad198c49379400ff52beb6fe6f1482ca53220b27192e4faacb4311d1",
+          "magic": "7f454c46"
+        }
+      ],
+      "libQSEEComAPI.so": [
+        {
+          "path": "vendor/lib64/libQSEEComAPI.so",
+          "size": 40816,
+          "sha256": "f5274283690c77730166d928ba55507d171e8c6f40af6195ce2500f43423e27c",
+          "magic": "7f454c46"
+        }
+      ],
+      "libkeymasterdeviceutils.so": [
+        {
+          "path": "vendor/lib64/libkeymasterdeviceutils.so",
+          "size": 19832,
+          "sha256": "e7b223728a88d76eec8b615eb4c1a1e9eb857bd4b20f9a5f762a5a60766f0603",
+          "magic": "7f454c46"
+        }
+      ],
+      "vendor.oplus.hardware.cryptoeng@1.0-service": [
+        {
+          "path": "system/bin/vendor.oplus.hardware.cryptoeng@1.0-service",
+          "size": 61032,
+          "sha256": "41d89e06adecef8a891e8a4de613df709de9fdce7e8870977669a62660a32f24",
+          "magic": "7f454c46"
+        }
+      ],
+      "cryptoeng.mdt": [
+        {
+          "path": "vendor/firmware/cryptoeng.mdt",
+          "size": 96,
+          "sha256": "75f03c59bad759cf725097f756b75db45ed729e0d5ee271ec4dd74e6e96569d1",
+          "magic": "213c7379"
+        }
+      ]
+    },
+    "OrangeFox-R12.1-OPKONA-OOS12-EROFS-V15.img": {
+      "android.hardware.keymaster@4.0-service-qti": [
+        {
+          "path": "system/bin/android.hardware.keymaster@4.0-service-qti",
+          "size": 11832,
+          "sha256": "68711763ead1160efe7db5275241b894f443dc1e481433cdfefbedf69717166f",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.keymaster@4.1-service-qti": [
+        {
+          "path": "system/bin/android.hardware.keymaster@4.1-service-qti",
+          "size": 11864,
+          "sha256": "e3f30cea45384c02bd8b3df1b7d95ed83963bc59d3bcb239a52309f0570a368e",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.gatekeeper@1.0-service-qti": [
+        {
+          "path": "system/bin/android.hardware.gatekeeper@1.0-service-qti",
+          "size": 11496,
+          "sha256": "9d7d2274c8849c46259f1a82eeb644149690b0137b9a9a5f04d349a7e35d832a",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.gatekeeper@1.0-impl-qti.so": [
+        {
+          "path": "vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so",
+          "size": 37864,
+          "sha256": "ce838d47fd77eae64cf35ea085f32b122e49d0d3702e1aabe3135da191ec7c88",
+          "magic": "7f454c46"
+        }
+      ],
+      "qseecomd": [
+        {
+          "path": "system/bin/qseecomd",
+          "size": 20680,
+          "sha256": "0f2dbe1e3831df07fbcb1ffb88486212ad61377d98596420097a9d5b2d9fbd84",
+          "magic": "7f454c46"
+        }
+      ],
+      "libqtikeymaster4.so": [
+        {
+          "path": "vendor/lib64/libqtikeymaster4.so",
+          "size": 151080,
+          "sha256": "8fb4d8c7ad198c49379400ff52beb6fe6f1482ca53220b27192e4faacb4311d1",
+          "magic": "7f454c46"
+        }
+      ],
+      "libQSEEComAPI.so": [
+        {
+          "path": "vendor/lib64/libQSEEComAPI.so",
+          "size": 40816,
+          "sha256": "f5274283690c77730166d928ba55507d171e8c6f40af6195ce2500f43423e27c",
+          "magic": "7f454c46"
+        }
+      ],
+      "libkeymasterdeviceutils.so": [
+        {
+          "path": "vendor/lib64/libkeymasterdeviceutils.so",
+          "size": 19832,
+          "sha256": "e7b223728a88d76eec8b615eb4c1a1e9eb857bd4b20f9a5f762a5a60766f0603",
+          "magic": "7f454c46"
+        }
+      ],
+      "vendor.oplus.hardware.cryptoeng@1.0-service": [
+        {
+          "path": "system/bin/vendor.oplus.hardware.cryptoeng@1.0-service",
+          "size": 61032,
+          "sha256": "41d89e06adecef8a891e8a4de613df709de9fdce7e8870977669a62660a32f24",
+          "magic": "7f454c46"
+        }
+      ],
+      "cryptoeng.mdt": [
+        {
+          "path": "vendor/firmware/cryptoeng.mdt",
+          "size": 96,
+          "sha256": "75f03c59bad759cf725097f756b75db45ed729e0d5ee271ec4dd74e6e96569d1",
+          "magic": "213c7379"
+        }
+      ]
+    },
+    "OrangeFox-R12.1-OPKONA-OOS12-V15.img": {
+      "android.hardware.keymaster@4.0-service-qti": [
+        {
+          "path": "system/bin/android.hardware.keymaster@4.0-service-qti",
+          "size": 11832,
+          "sha256": "68711763ead1160efe7db5275241b894f443dc1e481433cdfefbedf69717166f",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.keymaster@4.1-service-qti": [
+        {
+          "path": "system/bin/android.hardware.keymaster@4.1-service-qti",
+          "size": 11864,
+          "sha256": "e3f30cea45384c02bd8b3df1b7d95ed83963bc59d3bcb239a52309f0570a368e",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.gatekeeper@1.0-service-qti": [
+        {
+          "path": "system/bin/android.hardware.gatekeeper@1.0-service-qti",
+          "size": 11496,
+          "sha256": "9d7d2274c8849c46259f1a82eeb644149690b0137b9a9a5f04d349a7e35d832a",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.gatekeeper@1.0-impl-qti.so": [
+        {
+          "path": "vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so",
+          "size": 37864,
+          "sha256": "ce838d47fd77eae64cf35ea085f32b122e49d0d3702e1aabe3135da191ec7c88",
+          "magic": "7f454c46"
+        }
+      ],
+      "qseecomd": [
+        {
+          "path": "system/bin/qseecomd",
+          "size": 20680,
+          "sha256": "0f2dbe1e3831df07fbcb1ffb88486212ad61377d98596420097a9d5b2d9fbd84",
+          "magic": "7f454c46"
+        }
+      ],
+      "libqtikeymaster4.so": [
+        {
+          "path": "vendor/lib64/libqtikeymaster4.so",
+          "size": 151080,
+          "sha256": "8fb4d8c7ad198c49379400ff52beb6fe6f1482ca53220b27192e4faacb4311d1",
+          "magic": "7f454c46"
+        }
+      ],
+      "libQSEEComAPI.so": [
+        {
+          "path": "vendor/lib64/libQSEEComAPI.so",
+          "size": 40816,
+          "sha256": "f5274283690c77730166d928ba55507d171e8c6f40af6195ce2500f43423e27c",
+          "magic": "7f454c46"
+        }
+      ],
+      "libkeymasterdeviceutils.so": [
+        {
+          "path": "vendor/lib64/libkeymasterdeviceutils.so",
+          "size": 19832,
+          "sha256": "e7b223728a88d76eec8b615eb4c1a1e9eb857bd4b20f9a5f762a5a60766f0603",
+          "magic": "7f454c46"
+        }
+      ],
+      "vendor.oplus.hardware.cryptoeng@1.0-service": [
+        {
+          "path": "system/bin/vendor.oplus.hardware.cryptoeng@1.0-service",
+          "size": 61032,
+          "sha256": "41d89e06adecef8a891e8a4de613df709de9fdce7e8870977669a62660a32f24",
+          "magic": "7f454c46"
+        }
+      ],
+      "cryptoeng.mdt": [
+        {
+          "path": "vendor/firmware/cryptoeng.mdt",
+          "size": 96,
+          "sha256": "75f03c59bad759cf725097f756b75db45ed729e0d5ee271ec4dd74e6e96569d1",
+          "magic": "213c7379"
+        }
+      ]
+    },
+    "OrangeFox-R12.1-OPKONA-OOS13-V15.img": {
+      "android.hardware.keymaster@4.0-service-qti": [
+        {
+          "path": "system/bin/android.hardware.keymaster@4.0-service-qti",
+          "size": 11832,
+          "sha256": "68711763ead1160efe7db5275241b894f443dc1e481433cdfefbedf69717166f",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.keymaster@4.1-service-qti": [
+        {
+          "path": "system/bin/android.hardware.keymaster@4.1-service-qti",
+          "size": 11864,
+          "sha256": "e3f30cea45384c02bd8b3df1b7d95ed83963bc59d3bcb239a52309f0570a368e",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.gatekeeper@1.0-service-qti": [
+        {
+          "path": "system/bin/android.hardware.gatekeeper@1.0-service-qti",
+          "size": 11496,
+          "sha256": "9d7d2274c8849c46259f1a82eeb644149690b0137b9a9a5f04d349a7e35d832a",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.gatekeeper@1.0-impl-qti.so": [
+        {
+          "path": "vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so",
+          "size": 37864,
+          "sha256": "ce838d47fd77eae64cf35ea085f32b122e49d0d3702e1aabe3135da191ec7c88",
+          "magic": "7f454c46"
+        }
+      ],
+      "qseecomd": [
+        {
+          "path": "system/bin/qseecomd",
+          "size": 20680,
+          "sha256": "0f2dbe1e3831df07fbcb1ffb88486212ad61377d98596420097a9d5b2d9fbd84",
+          "magic": "7f454c46"
+        }
+      ],
+      "libqtikeymaster4.so": [
+        {
+          "path": "vendor/lib64/libqtikeymaster4.so",
+          "size": 151080,
+          "sha256": "8fb4d8c7ad198c49379400ff52beb6fe6f1482ca53220b27192e4faacb4311d1",
+          "magic": "7f454c46"
+        }
+      ],
+      "libQSEEComAPI.so": [
+        {
+          "path": "vendor/lib64/libQSEEComAPI.so",
+          "size": 40816,
+          "sha256": "f5274283690c77730166d928ba55507d171e8c6f40af6195ce2500f43423e27c",
+          "magic": "7f454c46"
+        }
+      ],
+      "libkeymasterdeviceutils.so": [
+        {
+          "path": "vendor/lib64/libkeymasterdeviceutils.so",
+          "size": 19832,
+          "sha256": "e7b223728a88d76eec8b615eb4c1a1e9eb857bd4b20f9a5f762a5a60766f0603",
+          "magic": "7f454c46"
+        }
+      ],
+      "vendor.oplus.hardware.cryptoeng@1.0-service": [
+        {
+          "path": "system/bin/vendor.oplus.hardware.cryptoeng@1.0-service",
+          "size": 61032,
+          "sha256": "41d89e06adecef8a891e8a4de613df709de9fdce7e8870977669a62660a32f24",
+          "magic": "7f454c46"
+        }
+      ],
+      "cryptoeng.mdt": [
+        {
+          "path": "vendor/firmware/cryptoeng.mdt",
+          "size": 96,
+          "sha256": "75f03c59bad759cf725097f756b75db45ed729e0d5ee271ec4dd74e6e96569d1",
+          "magic": "213c7379"
+        }
+      ]
+    },
+    "OrangeFox-R12.1-OPKONA-V20.img": {
+      "android.hardware.keymaster@4.0-service-qti": [
+        {
+          "path": "system/bin/android.hardware.keymaster@4.0-service-qti",
+          "size": 11832,
+          "sha256": "68711763ead1160efe7db5275241b894f443dc1e481433cdfefbedf69717166f",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.keymaster@4.1-service-qti": [
+        {
+          "path": "system/bin/android.hardware.keymaster@4.1-service-qti",
+          "size": 11864,
+          "sha256": "e3f30cea45384c02bd8b3df1b7d95ed83963bc59d3bcb239a52309f0570a368e",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.gatekeeper@1.0-service-qti": [
+        {
+          "path": "system/bin/android.hardware.gatekeeper@1.0-service-qti",
+          "size": 11496,
+          "sha256": "9d7d2274c8849c46259f1a82eeb644149690b0137b9a9a5f04d349a7e35d832a",
+          "magic": "7f454c46"
+        }
+      ],
+      "android.hardware.gatekeeper@1.0-impl-qti.so": [
+        {
+          "path": "vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so",
+          "size": 37864,
+          "sha256": "ce838d47fd77eae64cf35ea085f32b122e49d0d3702e1aabe3135da191ec7c88",
+          "magic": "7f454c46"
+        }
+      ],
+      "qseecomd": [
+        {
+          "path": "system/bin/qseecomd",
+          "size": 20680,
+          "sha256": "0f2dbe1e3831df07fbcb1ffb88486212ad61377d98596420097a9d5b2d9fbd84",
+          "magic": "7f454c46"
+        }
+      ],
+      "libqtikeymaster4.so": [
+        {
+          "path": "vendor/lib64/libqtikeymaster4.so",
+          "size": 151080,
+          "sha256": "8fb4d8c7ad198c49379400ff52beb6fe6f1482ca53220b27192e4faacb4311d1",
+          "magic": "7f454c46"
+        }
+      ],
+      "libQSEEComAPI.so": [
+        {
+          "path": "vendor/lib64/libQSEEComAPI.so",
+          "size": 40816,
+          "sha256": "f5274283690c77730166d928ba55507d171e8c6f40af6195ce2500f43423e27c",
+          "magic": "7f454c46"
+        }
+      ],
+      "libkeymasterdeviceutils.so": [
+        {
+          "path": "vendor/lib64/libkeymasterdeviceutils.so",
+          "size": 19832,
+          "sha256": "e7b223728a88d76eec8b615eb4c1a1e9eb857bd4b20f9a5f762a5a60766f0603",
+          "magic": "7f454c46"
+        }
+      ],
+      "vendor.oplus.hardware.cryptoeng@1.0-service": [
+        {
+          "path": "system/bin/vendor.oplus.hardware.cryptoeng@1.0-service",
+          "size": 61032,
+          "sha256": "41d89e06adecef8a891e8a4de613df709de9fdce7e8870977669a62660a32f24",
+          "magic": "7f454c46"
+        }
+      ],
+      "cryptoeng.mdt": [
+        {
+          "path": "vendor/firmware/cryptoeng.mdt",
+          "size": 96,
+          "sha256": "75f03c59bad759cf725097f756b75db45ed729e0d5ee271ec4dd74e6e96569d1",
+          "magic": "213c7379"
+        }
+      ]
+    }
+  },
+  "donor_reported_stock_hashes": {
+    "/odm/bin/hw/vendor.oplus.hardware.cryptoeng@1.0-service": {
+      "sha256": "fdba15921564dbf30d0bd81d79bbf1529065c5bcccd7989063c62098082a1f10",
+      "exact_match": false
+    },
+    "/odm/vendor/firmware/cryptoeng.mdt": {
+      "sha256": "bad1766bf1aec467cce84ff59aaaf29ff18c4987debeddd7bcc381f9ac80e516",
+      "exact_match": false
+    },
+    "/vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti": {
+      "sha256": "2f819a9dfeb42dde1e4dfabfbed149c9e4372490c038491fc4487f993d8d8f3f",
+      "exact_match": false
+    },
+    "/vendor/bin/hw/android.hardware.keymaster@4.0-service-qti": {
+      "sha256": "fd2597901ab5686d2f55c876bfb39fe18059c5f793fab58c735c64ba270fb3db",
+      "exact_match": false
+    },
+    "/vendor/bin/qseecomd": {
+      "sha256": "cfd943f933885891b3f858a56810604895b0a4b0c3b8d2ee1923070dd1d95988",
+      "exact_match": false
+    },
+    "/vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so": {
+      "sha256": "b2e9921a3eb91eff7edc7211816a71fd6863bf68d7e5a89a68e533047bc54711",
+      "exact_match": false
+    },
+    "/vendor/lib64/libQSEEComAPI.so": {
+      "sha256": "561ffea5839bd732eaa0729ec96232793f7a47f93d68a72a7dc2ac4a75ecf203",
+      "exact_match": false
+    },
+    "/vendor/lib64/libkeymasterdeviceutils.so": {
+      "sha256": "b4a8585f9cf832a8c3203b0c272f447ccee85fab947b82fd816219f7b87d641a",
+      "exact_match": false
+    },
+    "/vendor/lib64/libqtikeymaster4.so": {
+      "sha256": "9675031207009be5f27861cda07bdea3b921d9a4fa81d957262d73f9f2745269",
+      "exact_match": false
+    }
+  },
+  "invalid_cryptoeng_firmware_placeholders": [
+    {
+      "path": "vendor/firmware/cryptoeng.b00",
+      "target": "/system/bin/vendor/firmware/cryptoeng.b00",
+      "target_in_cpio": false
+    },
+    {
+      "path": "vendor/firmware/cryptoeng.b01",
+      "target": "/system/bin/vendor/firmware/cryptoeng.b01",
+      "target_in_cpio": false
+    },
+    {
+      "path": "vendor/firmware/cryptoeng.b02",
+      "target": "/system/bin/vendor/firmware/cryptoeng.b02",
+      "target_in_cpio": false
+    },
+    {
+      "path": "vendor/firmware/cryptoeng.b03",
+      "target": "/system/bin/vendor/firmware/cryptoeng.b03",
+      "target_in_cpio": false
+    },
+    {
+      "path": "vendor/firmware/cryptoeng.b04",
+      "target": "/system/bin/vendor/firmware/cryptoeng.b04",
+      "target_in_cpio": false
+    },
+    {
+      "path": "vendor/firmware/cryptoeng.b05",
+      "target": "/system/bin/vendor/firmware/cryptoeng.b05",
+      "target_in_cpio": false
+    },
+    {
+      "path": "vendor/firmware/cryptoeng.b06",
+      "target": "/system/bin/vendor/firmware/cryptoeng.b06",
+      "target_in_cpio": false
+    },
+    {
+      "path": "vendor/firmware/cryptoeng.b07",
+      "target": "/system/bin/vendor/firmware/cryptoeng.b07",
+      "target_in_cpio": false
+    },
+    {
+      "path": "vendor/firmware/cryptoeng.mdt",
+      "target": "/system/bin/vendor/firmware/cryptoeng.mdt",
+      "target_in_cpio": false
+    }
+  ],
+  "limitations": [
+    "Core matches five historical recovery images, differs from R11.1.",
+    "CryptoEng service path absent; nine Cygwin placeholders have no target in packed image.",
+    "Keep working core HALs; do not activate optional CryptoEng or substitute unknown firmware.",
+    "Source and hash evidence do not certify decryption on older devices."
+  ]
+}

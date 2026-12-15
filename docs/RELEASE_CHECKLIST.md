@@ -45,6 +45,8 @@ No system partitions were flashed.
   and dm-default-key legacy parser remain in the pinned kernel source.
 - [x] Stock ICE key-selection audit: nine pinned OnePlusOSS branches and six historical recovery embedded configs, current GNU config/source. Retain CONFIG_ENABLE_LEGACY_PFK=n; physical legacy ICE remains untested.
 - [x] Resolve GPIO WARN to dsi_panel.c:451 via exact vmlinux symbols; F2FS message is -a option parsing, not evidence of corruption.
+- [x] Core HAL audit: eight blobs match five historical OPKONA R12 images; R11.1 differs. Optional CryptoEng invalid firmware placeholders and missing init path remain an unverified legacy concern; keep inactive.
+- [x] Panel layout: compiled host tests passed eight FHD/QHD touch and gesture cases covering four device trees. Physical cutout/layout checks pending.
 - [x] Remove temporary gesture coordinate traces while retaining correction.
 - [x] Portable sideload 256 KiB buffer patch validated by pristine replay.
   User confirms sideload works; performance of the new buffer tuning is not measured.
