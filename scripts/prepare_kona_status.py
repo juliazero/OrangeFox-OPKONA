@@ -14,10 +14,15 @@ def stage(root):
         assert s.count(a)==1,a
         return s.replace(a,b,1)
     try:
-        # Keep icon baseline at 40px (camera center ~68px) while reducing header.
+        # Keep icon baseline at 40px (camera center ~68px) with a 108px header.
         p=paths[0]
-        s=replace(p.read_text(),"int of_status_placement = (atoi(OF_STATUS_H) / 2) - 28;",
-                  "int of_status_placement = (atoi(OF_STATUS_H) / 2) - 22;")
+        s=p.read_text()
+        final="int of_status_placement = (atoi(OF_STATUS_H) / 2) - 14;"
+        if final not in s:
+            old=[x for x in ("int of_status_placement = (atoi(OF_STATUS_H) / 2) - 28;",
+                             "int of_status_placement = (atoi(OF_STATUS_H) / 2) - 22;") if x in s]
+            assert len(old)==1 and s.count(old[0])==1
+            s=s.replace(old[0],final,1)
         p.write_text(s)
         # Disabling bottom/edge navigation gestures must not disable the top swipe.
         p=paths[1]
@@ -58,7 +63,7 @@ def stage(root):
         for p,data in originals.items():
             p.write_bytes(data)
         raise
-    print("OPKONA_STATUS_PASS: 124px header, unchanged icon baseline, independent console swipe")
+    print("OPKONA_STATUS_PASS: 108px header, unchanged icon baseline, independent console swipe")
 
 if __name__=="__main__":
     stage(sys.argv[1])
