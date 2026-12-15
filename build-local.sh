@@ -96,6 +96,7 @@ python3 "$tree/scripts/prepare_kona_status.py" "$root"
 python3 "$tree/scripts/prepare_kona_credentials.py" "$root"
 python3 "$tree/scripts/prepare_kona_gestures.py" "$root"
 python3 "$tree/scripts/prepare_kona_touch_endpoints.py" "$root"
+python3 "$tree/scripts/prepare_kona_edge_diagnostics.py" "$root"
 python3 "$tree/scripts/prepare_fox_vendor_hook.py" "$root"
 echo "Prepared OPKONA $commit; recovery source $(git -C "$root/bootable/recovery" rev-parse HEAD)"
 if [[ "$mode" == --prepare-only ]]; then exit 0; fi
