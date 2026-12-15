@@ -133,8 +133,13 @@ def verify_bundle(bundle):
     assert manifest["embedded_config_sha256"] == cfg_hash
     return manifest
 
-def create(root, dest, revision=REVISION):
+def create(root, dest, revision=REVISION, gnu=False):
     source_name, out_name, _, _ = PROFILES[revision]
+    if gnu:
+        assert revision == EXACT_REVISION
+        out_name = "out-kernel-lineage24-exact-gnu"
+        cmd = (root/out_name/"arch/arm64/kernel/.head.o.cmd").read_text().splitlines()[0]
+        assert "--target=aarch64-linux-gnu " in cmd
     src = root/"kernel/oneplus"/source_name
     out = root/out_name
     head = subprocess.check_output(["git","-C",str(src),"rev-parse","HEAD"],text=True).strip()
@@ -167,6 +172,8 @@ def create(root, dest, revision=REVISION):
                     "components":{k:{"sha256":sha(v),"size":len(v)} for k,v in parts.items()},
                     "dtb_order":list(BASE_NAMES),"dtbo_order":list(sorted(PROJECTS)),
                     "projects":PROJECTS}
+        if gnu:
+            manifest["clang_target"] = "aarch64-linux-gnu"
         (stage/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
         verify_bundle(stage)
         stage.rename(dest)
@@ -179,8 +186,9 @@ if __name__ == "__main__":
     ap.add_argument("bundle",type=Path)
     ap.add_argument("--verify-only",action="store_true")
     ap.add_argument("--exact",action="store_true")
+    ap.add_argument("--gnu",action="store_true",help="Package the exact-source GNU target build")
     args = ap.parse_args()
     if args.verify_only:
         print(json.dumps(verify_bundle(args.bundle),indent=2))
     else:
-        create(args.root,args.bundle,EXACT_REVISION if args.exact else REVISION)
+        create(args.root,args.bundle,EXACT_REVISION if args.exact or args.gnu else REVISION,gnu=args.gnu)
