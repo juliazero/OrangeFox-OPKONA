@@ -10,16 +10,24 @@ def extract(s,signature):
     while depth:
         depth+=(s[i]=="{")-(s[i]=="}");i+=1
     return s[a:i]
-panels={}
-for name in ("instantnoodle","instantnoodlep","kebab","lemonades"):
-    modes=set()
-    for p in (dt/name).rglob("*.dtsi"):
-        s=p.read_text(errors="replace")
-        for w,h in re.findall(r"qcom,mdss-dsi-panel-width\s*=\s*<(\d+)>\s*;\s*qcom,mdss-dsi-panel-height\s*=\s*<(\d+)>",s):
-            modes.add((int(w),int(h)))
-    assert modes,name
-    panels[name]=sorted(modes)
-    print(name,panels[name])
+# Panel modes audited against the pinned kernel source. Keep coordinate
+# regression tests independent of the kernel checkout for prebuilt CI.
+panels={
+    "instantnoodle": [(1080,2400)],
+    "instantnoodlep": [(1080,2376),(1440,3168)],
+    "kebab": [(1080,2400)],
+    "lemonades": [(1080,2400)],
+}
+if dt.is_dir():
+    for name in panels:
+        modes=set()
+        for p in (dt/name).rglob("*.dtsi"):
+            s=p.read_text(errors="replace")
+            for w,h in re.findall(r"qcom,mdss-dsi-panel-width\s*=\s*<(\d+)>\s*;\s*qcom,mdss-dsi-panel-height\s*=\s*<(\d+)>",s):
+                modes.add((int(w),int(h)))
+        assert modes==set(panels[name]), (name,modes)
+for name,modes in panels.items():
+    print(name,modes)
 assert (1440,3168) in panels["instantnoodlep"] and (1080,2376) in panels["instantnoodlep"]
 assert (1080,2400) in panels["kebab"]
 gui=(rec/"gui/gui.cpp").read_text()

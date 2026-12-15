@@ -10,12 +10,13 @@ from package_lineage_kernel import verify_bundle,split_dtb,split_dtbo,root_props
 root,bundle=map(Path,sys.argv[1:3])
 manifest=verify_bundle(bundle)
 assert manifest.get("clang_target")=="aarch64-linux-gnu"
-lib=root/"kernel/oneplus/sm8250-known-good/scripts/dtc/libfdt"
+lib=root/"external/dtc/libfdt"
+assert lib.is_dir(), lib
 bases=split_dtb((bundle/"dtb.img").read_bytes())
 overlays=split_dtbo((bundle/"dtbo.img").read_bytes())
 with tempfile.TemporaryDirectory() as d:
     so=Path(d)/"libfdt.so"
-    subprocess.run(["cc","-shared","-fPIC","-O2","-include","limits.h","-I"+str(lib),*[str(p) for p in sorted(lib.glob("*.c"))],"-o",str(so)],check=True)
+    subprocess.run(["cc","-shared","-fPIC","-O2","-include","limits.h","-I"+str(lib),*[str(p) for p in sorted(lib.glob("fdt*.c"))],"-o",str(so)],check=True)
     f=C.CDLL(str(so))
     f.fdt_open_into.argtypes=[C.c_void_p,C.c_void_p,C.c_int]
     f.fdt_overlay_apply.argtypes=[C.c_void_p,C.c_void_p]

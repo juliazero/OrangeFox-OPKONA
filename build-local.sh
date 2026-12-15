@@ -48,7 +48,7 @@ if [[ -e "$dest" ]]; then
     old_commit="$(cat "$dest/.opkona-device-stage")"
     if [[ "$old_commit" != "$commit" ]]; then
         # Script/doc-only revisions can reuse the staged device tree.
-        if ! git -C "$tree" diff --quiet "$old_commit" "$commit" -- Android.bp Android.mk AndroidProducts.mk device.mk ofox_opkona.mk system.prop recovery.wipe ofox.dependencies bootctrl gpt-utils prebuilt recovery; then
+        if ! git -C "$tree" diff --quiet "$old_commit" "$commit" -- Android.bp Android.mk AndroidProducts.mk device.mk ofox_opkona.mk system.prop recovery.wipe ofox.dependencies bootctrl gpt-utils prebuilt recovery ':(exclude)prebuilt/lineage24-gnu/**'; then
             echo "Staged device files changed between revisions. Move the old staged directory before rebuilding." >&2; exit 1
         fi
         # Only these two configuration files may be updated in place, and
@@ -62,19 +62,23 @@ else
     git -C "$tree" archive "$commit" -- Android.bp Android.mk AndroidProducts.mk \
         BoardConfig.mk device.mk ofox_opkona.mk vendorsetup.sh system.prop \
         recovery.wipe ofox.dependencies bootctrl gpt-utils prebuilt recovery | tar -xf - -C "$stage"
-    python3 "$tree/scripts/materialize_reference_kernel.py" "$reference" "$stage"
+    if [[ "$OPKONA_KERNEL_PROFILE" == reference ]]; then
+        python3 "$tree/scripts/materialize_reference_kernel.py" "$reference" "$stage"
+    fi
     printf '%s\n' "$commit" > "$stage/.opkona-device-stage"
     mv -T -- "$stage" "$dest"
     trap - EXIT
 fi
-python3 "$tree/scripts/materialize_reference_kernel.py" "$reference" "$dest"
+if [[ "$OPKONA_KERNEL_PROFILE" == reference ]]; then
+    python3 "$tree/scripts/materialize_reference_kernel.py" "$reference" "$dest"
+fi
 verify_args=()
 output_name=OrangeFox-OPKONA-experimental.img
 audit_name=opkona-image-audit.json
 sums_name=SHA256SUMS
 if [[ "$OPKONA_KERNEL_PROFILE" == lineage24 || "$OPKONA_KERNEL_PROFILE" == lineage24-exact || "$OPKONA_KERNEL_PROFILE" == lineage24-gnu ]]; then
     if [[ "$OPKONA_KERNEL_PROFILE" == lineage24-gnu ]]; then
-        bundle="$root/out-kernel-lineage24-exact-gnu/opkona-bundle"
+        bundle="$tree/prebuilt/lineage24-gnu"
         python3 "$tree/scripts/test_kona_overlays.py" "$root" "$bundle"
     elif [[ "$OPKONA_KERNEL_PROFILE" == lineage24-exact ]]; then
         bundle="$root/out-kernel-lineage24-exact/opkona-bundle"
