@@ -56,7 +56,11 @@ No system partitions were flashed.
 2. Inspect fastbootd logical partitions with read-only getvar commands.
    Compare upstream Super backup/restore and snapshot handling with the working
    original. No live super restore or logical partition write on KB2003.
-3. Package the new image using the original official OrangeFox installer ZIP.
+3. Original upstream after-image packager produced and signed the experimental ZIP.
+   ZIP CRC and embedded 100 MiB image SHA256 checked; all four model aliases,
+   A/B and no-autoreboot flags present. ZIP SHA256:
+   486ec6243b8c23d1f759ada370ed7fb939bbe32c19c9611e1fcd3ae0cf2afb94.
+   This ZIP has not itself been flashed.
    Audit target-device checks, actual partition size, installer recovery
    image hash, both-slot behavior and compatibility with root-manager
    installation. Confirm Magisk/APatch/KSU paths separately; do not install
@@ -68,7 +72,11 @@ No system partitions were flashed.
    The common TWinstall_zip transaction now preserves the complete image
    before flashing a detected ROM, reinstalls it after success, and returns
    an error if reinstall fails. This covers GUI, sideload and ORS call paths.
-   Final compiled GUI/manual test pending. A real ROM sideload/OTA has
+   Compiled image 12:42:06 booted from recovery_b. The embedded manual
+   helper (same function used by GUI) ran successfully on KB2003; both
+   partitions read back as 82d399deaa4d854a13366b51e762ddbb294e18b8cddb4854d505938feaefd24a,
+   booted slot B unchanged. The GUI button itself was not clicked.
+   A real ROM sideload/OTA has
    NOT been performed on KB2003; no ROM changes in this test scope.
 5. Audit GPIO warning during panel initialization and F2FS checker output
    (its generic "Fix the reported corruption" line alone does not establish
