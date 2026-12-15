@@ -94,6 +94,15 @@ Install_Recovery() {'''.replace('\\$','$'))
       *) abort "Unsupported OPKONA device: $PRODUCT_DEVICE";;
    esac
 """)
+    # Upstream ui_print consumes all arguments with shift. Its final test
+    # must also work inside the dedicated installer's nounset subshell.
+    replace('until [ ! "$1" ]; do', 'until [ ! "${1:-}" ]; do')
+    # Keep upstream extras, but do not modify installed Android or reset settings.
+    # Preserve pre-existing backups and storage mounts.
+    replace('# Prevent the stock recovery from replacing this recovery\n\tMountThemAll\n\t\n\tif [ "$FOX_VANILLA_BUILD" = "1" ]; then\n\t   ui_print "- Not disabling stock recovery overwrites!"\t\n\telse\n\t   ui_print "- Disabling stock recovery overwrites..."\n\t   Disable_stock_recovery_overwrites\n\tfi\n\t\n\tLogFreshInstall\n\t\n\t[ "$FOX_RESET_SETTINGS" != "disabled" ] && Reset_Settings "$internal_SD"\n\n', '# OPKONA: dedicated A/B recovery only, no ROM or persist patching.\n\tui_print "- Preserving Android partitions and OrangeFox settings."\n\n')
+    replace('# umount\n\tUnMountThemAll\n', '# OPKONA: preserve existing mount state.\n')
+    replace('\t\t[ "$internal_SD" = "/sdcard" ] && umount_part "$internal_SD" > /dev/null 2>&1\n', '\t\t# Keep existing internal storage mount.\n')
+    replace('\t   package_extract_dir "sdcard" "$internal_SD"\n\t   chcon -R "u:object_r:media_rw_data_file:s0" "$internal_SD/Fox"\n\t   chown -R "media_rw:media_rw" "$internal_SD/Fox"', '\t   package_extract_dir "sdcard" "$internal_SD" || abort "Cannot install FoxFiles"\n\t   chcon -R "u:object_r:media_rw_data_file:s0" "$internal_SD/Fox/FoxFiles" "$internal_SD/Fox/fox.bashrc"\n\t   chown -R "media_rw:media_rw" "$internal_SD/Fox/FoxFiles" "$internal_SD/Fox/fox.bashrc"')
     p.write_text(s)
     installer=p.parents[4]
     # The upstream vendor ZIP builder copies these before signing.

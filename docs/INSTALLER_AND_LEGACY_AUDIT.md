@@ -35,7 +35,7 @@ complete GUI ZIP flash or manager-app test.
 IMG SHA256:
 82d399deaa4d854a13366b51e762ddbb294e18b8cddb4854d505938feaefd24a
 ZIP SHA256:
-7058436d6389bdd1c5d5ff4a72fd50ae2ead6336a0dc5827fac0f771c6a921f2
+8d572df7de46da6ed481de133f8d3327b17b68bea3631301d1c1668f71c988f7
 Both partitions match the IMG; active B. ZIP has 15 entries, valid CRC,
 image hash match, expected device aliases and Android entry points.
 Repackage via scripts/package_kona_zip.sh <dedicated checkout>.
@@ -82,3 +82,18 @@ cryptographic behavior solely because an old ROM uses ICE. This establishes
 source-level compatibility of key selection, not equivalence of every
 DUN, firmware or HAL path, or physical decryption on older ROMs.
 No physical 8/8 Pro/9R test, no ROM swap, no format.
+
+## Full recovery ZIP sideload test
+
+The first full sideload exposed an upstream ui_print nounset interaction
+after shifting the last argument. Fixed the argument guard and changed
+the host fixtures to use the real upstream ui_print implementation.
+The signed ZIP was rebuilt; second actual ADB sideload completed.
+Both slots already matched the full 100 MiB image SHA256, so no recovery
+partition was rewritten. Magisk.zip, uninstall.zip and fox.bashrc installed
+to internal storage. Slot B and decryption state were preserved.
+
+Dedicated recovery ZIP installation now skips stock-ROM patching and
+settings reset. Ownership changes are scoped to installed extras, not
+existing backups. Behavior on stock ROMs which may restore their own
+recovery remains unverified. No real ROM OTA or root-manager app install.

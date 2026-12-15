@@ -20,7 +20,11 @@ with tempfile.TemporaryDirectory(prefix="opkona-zip-fixtures-") as d:
     x,y=parts/"recovery_a",parts/"recovery_b"
     shutil.copyfile(image,ex/"recovery.img")
     script=p/"test.sh"
-    script.write_text('GETPROP=getprop\nui_print() { echo "$*"; }\n'+functions+'\nOPKONA_Install_Dedicated\n')
+    # Exercise the actual upstream UI helper as well as the installer.
+    u=src.index("ui_print() {")
+    v=src.index("# abort",u)
+    ui=src[u:v]
+    script.write_text('GETPROP=getprop\nSCREEN=/dev/stdout\n'+ui+'\n'+functions+'\nOPKONA_Install_Dedicated\n')
     mocks={
       "getprop":'case "$1" in ro.boot.slot_suffix) echo "$SLOT";; sys.boot_completed) echo 1;; ro.boot.flash.locked) echo "$LOCKED";; *) echo "";; esac',
       "bootctl":'case "$1" in get-number-slots) echo 2;; get-current-slot) case "$SLOT" in _a) echo 0;; _b) echo 1;; esac;; get-snapshot-merge-status) echo "$MERGE";; *) exit 1;; esac',

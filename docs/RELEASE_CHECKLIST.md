@@ -63,9 +63,9 @@ No system partitions were flashed.
 3. Original upstream after-image packager produced and signed the experimental ZIP.
    ZIP CRC and embedded 100 MiB image SHA256 checked; all four model aliases,
    A/B and no-autoreboot flags present. ZIP SHA256:
-   7058436d6389bdd1c5d5ff4a72fd50ae2ead6336a0dc5827fac0f771c6a921f2 (hardened ZIP).
+   8d572df7de46da6ed481de133f8d3327b17b68bea3631301d1c1668f71c988f7 (sideload-tested ZIP).
    Dedicated installer passed real-image host fixtures and read-only hardware
-   smoke test on KB2003. Full GUI ZIP flash and actual manager apps pending.
+   smoke test on KB2003. Full ZIP install via ADB sideload passed on KB2003; both matching recovery partitions were skipped and FoxFiles installed. Root-manager app tests pending.
    See INSTALLER_AND_LEGACY_AUDIT.md.
    Audit target-device checks, actual partition size, installer recovery
    image hash, both-slot behavior and compatibility with root-manager
