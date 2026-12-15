@@ -25,9 +25,14 @@ crDroid 13.1 (Android 17). No ROM swaps or format-data testing on this phone.
 
 Currently installed recovery_b SHA256:
 b901cfd2ff8c02aa86343719cf79b66b6864f6dc781738e7dff1d8f9eda3f52b
-recovery_a and local opkona-recovery-b-pre-gnu.img retain:
+Earlier recovery_a and local opkona-recovery-b-pre-gnu.img retain:
 1ebafa283737860cb824d6b641438f5a49efd8e29d7ae48ae39e4bf4217a23f8
-No system partitions were flashed. Do not mark the two slots identical.
+Subsequent exact-image reinstall probe: the running build was captured from
+recovery_b (matching packed fox_id and kernel banner), recovery_a was
+updated, and both slots were independently read back as
+b901cfd2ff8c02aa86343719cf79b66b6864f6dc781738e7dff1d8f9eda3f52b.
+The booted slot remained B. The old rollback image is retained on the PC.
+No system partitions were flashed.
 
 ## Verified offline
 
@@ -56,8 +61,15 @@ No system partitions were flashed. Do not mark the two slots identical.
    image hash, both-slot behavior and compatibility with root-manager
    installation. Confirm Magisk/APatch/KSU paths separately; do not install
    or remove root from the user's running ROM as an incidental test.
-4. Verify OTA persistence and running-image reflash on the new GNU build.
-   An actual ROM update is not authorized by the current test scope.
+4. Exact-image reinstall: host fixtures with real images cover stale inactive
+   recovery, both partitions overwritten, failure to unlock the first slot,
+   corrupt cached image, image only on the other slot, mismatched build,
+   invalid slot and wrong size. Actual 8T capture/restore probe passed.
+   The common TWinstall_zip transaction now preserves the complete image
+   before flashing a detected ROM, reinstalls it after success, and returns
+   an error if reinstall fails. This covers GUI, sideload and ORS call paths.
+   Final compiled GUI/manual test pending. A real ROM sideload/OTA has
+   NOT been performed on KB2003; no ROM changes in this test scope.
 5. Audit GPIO warning during panel initialization and F2FS checker output
    (its generic "Fix the reported corruption" line alone does not establish
    that corruption was detected). Preserve evidence and avoid repair

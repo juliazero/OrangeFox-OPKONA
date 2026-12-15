@@ -40,4 +40,12 @@ assert b"write /config/usb_gadget/g1/idProduct 0xD00D\n    write /config/usb_gad
 assert b"service health-hal-2-1 " in files["system/etc/init/android.hardware.health@2.1-service.rc"][1]
 assert "system/bin/android.hardware.health@2.1-service" in files
 print("OPKONA_FASTBOOTD_PACKED_PASS")
+asset = Path(__file__).with_name("assets")/"opkona-reflash.sh"
+assert files["sbin/opkona-reflash.sh"][1] == asset.read_bytes()
+assert files["sbin/opkona-reflash.sh"][0] & 0o111
+recovery = files["system/bin/recovery"][1]
+for command in (b"/sbin/opkona-reflash.sh capture", b"/sbin/opkona-reflash.sh restore",
+                b"/sbin/opkona-reflash.sh manual", b"ROM was installed, but recovery reinstall failed."):
+    assert command in recovery, f"Missing compiled reinstall path: {command}"
+print("OPKONA_REFLASH_PACKED_PASS")
 print("PASS: header v2, partition limit, verified hardware tuple, expected ramdisk files")
