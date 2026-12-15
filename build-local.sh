@@ -97,6 +97,7 @@ python3 "$tree/scripts/prepare_kona_credentials.py" "$root"
 python3 "$tree/scripts/prepare_kona_gestures.py" "$root"
 python3 "$tree/scripts/prepare_kona_touch_endpoints.py" "$root"
 python3 "$tree/scripts/prepare_kona_edge_diagnostics.py" "$root"
+python3 "$tree/scripts/prepare_minui_relink.py" "$root"
 python3 "$tree/scripts/prepare_fox_vendor_hook.py" "$root"
 echo "Prepared OPKONA $commit; recovery source $(git -C "$root/bootable/recovery" rev-parse HEAD)"
 if [[ "$mode" == --prepare-only ]]; then exit 0; fi
@@ -125,6 +126,7 @@ image="$OUT_DIR/target/product/opkona/recovery.img"
 [[ -s "$image" ]] || { echo "Missing recovery.img" >&2; exit 1; }
 python3 "$tree/scripts/audit_reference_images.py" "$image" --output "$OUT_DIR/opkona-image-audit.json" || exit 1
 python3 "$tree/scripts/verify_build_image.py" "$image" "$OPKONA_RAMDISK_COMPRESSION" "${verify_args[@]}" || exit 1
+python3 "$tree/scripts/verify_relinked_minui.py" "$image" "$OUT/system/lib64/libminuitwrp.so" || exit 1
 "$OUT_DIR/host/linux-x86/bin/avbtool" verify_image --image "$image" || exit 1
 mkdir -p "$tree/build-output"
 cp -- "$image" "$tree/build-output/$output_name" || exit 1
