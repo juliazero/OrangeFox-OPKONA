@@ -1,5 +1,11 @@
 # Building OPKONA
 
+## GitHub Actions
+
+Open [Actions](https://github.com/juliazero/OrangeFox-OPKONA/actions) and run **Build OrangeFox OPKONA** on main. This manually triggered workflow syncs the pinned sources, fetches the verified V34 reference, compiles the GNU kernel and DT bundle, builds recovery, runs checks and uploads IMG, signed ZIP and SHA256SUMS. **Prepare OrangeFox OPKONA release** builds a new version and can create a draft or publish it; commit links are generated from the previous release tag. Existing tags are not overwritten. Neither workflow runs automatically on push.
+
+## Local build
+
 Use a dedicated non-root Linux build environment (WSL2 also works). The build uses OrangeFox's Android 12.1 source base, the pinned [source manifest](docs/build-source-manifest.xml) and a separate device-tree checkout. Do not stage into an OP6xT source tree.
 
 The tested kernel profile is `lineage24-gnu`: Linux 4.19.325, LineageOS sm8250 revision `078365e5318de0a30a41f9707070b610bcd20f13`, Clang r596125 (22.0.2), GNU aarch64 target. See `scripts/build-lineage-kernel-gnu.sh` for kernel inputs and expected bundle layout.

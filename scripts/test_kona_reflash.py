@@ -5,7 +5,7 @@ from audit_reference_images import unpack_image,decompress_ramdisk,cpio_files,ke
 root=Path(sys.argv[1])
 repo=Path(__file__).resolve().parents[1]
 image=repo/"build-output/OrangeFox-OPKONA-lineage24-gnu-experimental.img"
-old=repo/"build-output/opkona-recovery-b-pre-gnu.img"
+old=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else repo/"build-output/opkona-recovery-b-pre-gnu.img"
 def digest(p):
     with open(p,"rb") as f:
         h=hashlib.sha256()

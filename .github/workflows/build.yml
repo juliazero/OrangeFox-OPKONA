@@ -1,0 +1,107 @@
+name: Build OrangeFox OPKONA
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Distribution version (empty uses VERSION)
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        default: ''
+    outputs:
+      artifact_name:
+        value: ${{ jobs.build.outputs.artifact_name }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    outputs:
+      artifact_name: OrangeFox-OPKONA-${{ github.run_id }}-${{ github.run_attempt }}
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      REPO_NO_INTERACTIVE: '1'
+      OPKONA_KERNEL_PROFILE: lineage24-gnu
+      OPKONA_JOBS: '4'
+      REQUESTED_VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate inputs
+        run: |
+          set -euo pipefail
+          version="${REQUESTED_VERSION:-$(cat VERSION)}"
+          [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          echo "OPKONA_RELEASE_VERSION=$version" >> "$GITHUB_ENV"
+          echo "OPKONA_BUILD_ROOT=$HOME/fox-opkona" >> "$GITHUB_ENV"
+          python3 -m compileall -q scripts
+          bash -n build-local.sh
+          find scripts -name '*.sh' -print0 | xargs -0 -n1 bash -n
+          git diff --check
+      - name: Reclaim runner disk
+        run: bash scripts/reclaim-ci-disk.sh
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison build-essential busybox curl flex g++-multilib gcc-multilib git git-lfs gnupg gperf lib32ncurses5-dev lib32readline-dev lib32z1-dev libelf-dev liblz4-tool libncurses5 libncurses5-dev libssl-dev libxml2 libxml2-utils lzop openjdk-11-jdk python-is-python3 python3 rsync schedtool squashfs-tools unzip xsltproc zip zlib1g-dev
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL --retry 3 https://storage.googleapis.com/git-repo-downloads/repo -o "$HOME/.local/bin/repo"
+          chmod +x "$HOME/.local/bin/repo"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          git config --global user.name orangefox-ci
+          git config --global user.email orangefox-ci@users.noreply.github.com
+          git config --global advice.detachedHead false
+          git config --global http.version HTTP/1.1
+      - name: Sync pinned OrangeFox sources
+        run: |
+          set -o pipefail
+          bash scripts/prepare_ci_source.sh "$OPKONA_BUILD_ROOT" 2>&1 | tee sync-sources.log
+      - name: Fetch and verify reference image
+        run: |
+          mkdir -p reference-images
+          curl -fL --retry 3 https://github.com/Wishmasterflo/device_oneplus_opkona/releases/download/R12.0_V34/OrangeFox-R12.0-OPKONA-V34.img -o reference-images/V34.img
+          echo '2c3a91705560b918d6a35e4948fa0f4270cf3756e5dcb88ccf3d7459d60175f5  reference-images/V34.img' | sha256sum -c -
+      - name: Build source kernel and DT bundle
+        run: |
+          set -o pipefail
+          bash scripts/fetch_kona_kernel.sh "$OPKONA_BUILD_ROOT" 2>&1 | tee kernel-fetch.log
+          bash scripts/build-lineage-kernel-gnu.sh config 2>&1 | tee kernel-config.log
+          bash scripts/build-lineage-kernel-gnu.sh build 2>&1 | tee kernel-build.log
+          python3 scripts/package_lineage_kernel.py "$OPKONA_BUILD_ROOT" "$OPKONA_BUILD_ROOT/out-kernel-lineage24-exact-gnu/opkona-bundle" --gnu 2>&1 | tee kernel-package.log
+      - name: Build and verify recovery
+        run: |
+          set -o pipefail
+          bash build-local.sh "$OPKONA_BUILD_ROOT" reference-images/V34.img 2>&1 | tee recovery-build.log
+      - name: Build signed installer and run regression tests
+        run: |
+          set -o pipefail
+          bash scripts/package_kona_zip.sh "$OPKONA_BUILD_ROOT" 2>&1 | tee zip-build.log
+          python3 scripts/test_kona_installer.py "$OPKONA_BUILD_ROOT" reference-images/V34.img
+          python3 scripts/test_kona_reflash.py "$OPKONA_BUILD_ROOT" reference-images/V34.img
+          (cd "build-output/release-$OPKONA_RELEASE_VERSION" && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OrangeFox-OPKONA-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build-output/release-${{ env.OPKONA_RELEASE_VERSION }}/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-logs
+          path: '*.log'
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Disk and memory usage
+        if: always()
+        run: |
+          df -h
+          free -h

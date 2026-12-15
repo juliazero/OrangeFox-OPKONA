@@ -4,15 +4,37 @@ These files are for OnePlus 8, 8 Pro, 8T and 9R only. The bootloader must alread
 
 Download updates from [GitHub Releases](https://github.com/juliazero/OrangeFox-OPKONA/releases/latest). Verify SHA-256 checksums. The IMG is the complete 100 MiB recovery image, not a boot image. Use the same version of IMG and ZIP.
 
-## From fastboot
+## From fastboot (IMG)
 
-1. Reboot into the bootloader (not fastbootd).
-2. Confirm that fastboot detects the intended device.
-3. Run `fastboot boot <image>.img` to temporarily boot recovery.
-4. Install the corresponding ZIP from the Install menu or via ADB sideload.
-5. Reboot to recovery manually and confirm that it starts.
+1. Reboot into the bootloader, not userspace fastbootd. Use a recent Android Platform Tools release.
+2. Check the connected device and its slot layout:
 
-If temporary boot fails on your firmware, stop and retain the working recovery. Do not format data to work around a decryption failure.
+   ```sh
+   fastboot devices
+   fastboot getvar current-slot
+   fastboot getvar has-slot:recovery
+   ```
+
+3. Flash the matching release IMG to both dedicated recovery partitions:
+
+   ```sh
+   fastboot flash recovery_a OrangeFox-R12.0-1.0.0-Unofficial-OPKONA.img
+   fastboot flash recovery_b OrangeFox-R12.0-1.0.0-Unofficial-OPKONA.img
+   ```
+
+   Use the actual filename of the downloaded release. Both writes must succeed. Do not change the active slot.
+
+4. Reboot to recovery:
+
+   ```sh
+   fastboot reboot recovery
+   ```
+
+   If the bootloader does not support this reboot target, select Recovery mode in its menu.
+
+5. Optionally install the matching ZIP from OrangeFox to install the additional FoxFiles. The IMG itself already contains the full recovery.
+
+If recovery cannot start or decrypt your data, stop and restore your known-good recovery. Do not format data to work around a decryption failure.
 
 ## From an existing recovery
 

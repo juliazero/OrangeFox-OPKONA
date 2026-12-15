@@ -15,14 +15,13 @@ One recovery image and one ZIP installer for the four devices, with a source-bui
 
 ## Installation
 
-1. Back up important data and verify the downloads against `SHA256SUMS`. An unlocked bootloader is required.
-2. Temporarily boot the IMG with `fastboot boot <image>.img`.
-3. Install the ZIP from recovery or using ADB sideload.
-4. Reboot to recovery manually.
+- **Fastboot:** flash the IMG to the dedicated recovery partitions, then reboot to recovery.
+- **Custom recovery:** flash the ZIP from the Install menu or via ADB sideload.
+- **Rooted Android:** install the ZIP using Magisk, APatch or KernelSU.
 
-Do not flash the image to boot, vendor_boot or super. The ZIP can also be installed using Magisk, APatch or KernelSU on a compatible rooted ROM.
+An unlocked bootloader is required. Back up important data first. Never flash the IMG to boot, vendor_boot or super.
 
-See [installation details](docs/INSTALLATION.md) before installing.
+See the [installation instructions](docs/INSTALLATION.md) for the exact commands.
 
 ## Compatibility
 
@@ -32,7 +31,7 @@ See [validation and limitations](docs/VALIDATION.md) for precise coverage.
 
 ## Development
 
-[Build instructions](BUILD.md) · [Changelog](CHANGELOG.md) · [Upstream changelog](docs/UPSTREAM_CHANGELOG.md)
+[GitHub Actions](../../actions) | [Build instructions](BUILD.md) · [Changelog](CHANGELOG.md) · [Upstream changelog](docs/UPSTREAM_CHANGELOG.md)
 
 ## Credits
 

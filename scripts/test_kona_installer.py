@@ -14,7 +14,7 @@ functions=functions.replace("</proc/cmdline",'<"$MOCK_CMDLINE"').replace("cat /p
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 image=repo/"build-output/OrangeFox-OPKONA-lineage24-gnu-experimental.img"
-old=repo/"build-output/opkona-recovery-b-pre-gnu.img"
+old=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else repo/"build-output/opkona-recovery-b-pre-gnu.img"
 good,bad=sha(image),sha(old)
 assert good!=bad
 with tempfile.TemporaryDirectory(prefix="opkona-zip-fixtures-") as d:
