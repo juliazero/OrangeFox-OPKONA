@@ -48,9 +48,7 @@ Repackage via scripts/package_kona_zip.sh <dedicated checkout>.
 - The observed kernel WARN is invalid GPIO -2 from gpio_to_desc. The
   pinned dsi_panel_gpio_request guards the optional panel_te_esd_gpio
   request but calls gpio_direction_input unconditionally afterwards.
-  This is a concrete suspect for the nonfatal warning, not proven exact
-  by symbol-offset resolution. The panel and touch work. Do not replace
-  the verified kernel just to silence a WARN without a controlled test.
+  Confirmed by llvm-addr2line using the exact built vmlinux: dsi_panel_drv_init+0x528 (also +0x524) resolves through gpio_direction_input to dsi_panel.c:451 and dsi_panel_drv_init:4827. The live WARN reports invalid GPIO -2. The panel and touch work. Keep the verified kernel rather than rebuild only to silence this warning.
 
 ## Legacy crypto
 
@@ -65,7 +63,22 @@ and DM_DEFAULT_KEY enabled.
 CONFIG_ENABLE_LEGACY_PFK is disabled (official Kona defconfig default).
 This switches PRIVATE-mode content key derivation from nonce-derived
 per-file keys to the master-key path. Do not enable it indiscriminately:
-it changes how legacy ciphertext is interpreted. Need comparison with
-OnePlusOSS historical stock defconfigs/actual donor kernels before
-claiming legacy ICE coverage. FBEv1 parser tests and first-API fix alone
-cannot settle this. No physical 8/8 Pro/9R test, no ROM swap, no format.
+it changes how legacy ciphertext is interpreted. Comparison completed: scripts/audit_stock_ice.py passed nine pinned
+OnePlusOSS branches from Android 10 through 14, six embedded historical
+OrangeFox kernel configurations, and the current GNU kernel config/source.
+See stock-ice-audit.json for immutable revisions and SHA256 of input files.
+
+Q10 selects the original master key in the inline encryption path and
+passes the two halves to the older PFK ICE driver. R11/S12 likewise
+select the raw master key for PRIVATE mode and perform the byte-order
+conversion. T13/T13.1/U14 retain that default, with an optional
+CONFIG_ENABLE_LEGACY_PFK that defaults to n and is not enabled in the
+public Kona performance defconfigs. All six available historical
+recovery images have this option disabled or absent. Our GNU kernel
+uses the same key-selection branch.
+
+Decision: keep CONFIG_ENABLE_LEGACY_PFK=n; do not rebuild or switch
+cryptographic behavior solely because an old ROM uses ICE. This establishes
+source-level compatibility of key selection, not equivalence of every
+DUN, firmware or HAL path, or physical decryption on older ROMs.
+No physical 8/8 Pro/9R test, no ROM swap, no format.

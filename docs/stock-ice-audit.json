@@ -1,0 +1,135 @@
+{
+  "stock": {
+    "Q10": {
+      "revision": "cad09e061ef6cf689a4a1e54d27562e0f042236a",
+      "files": {
+        "arch/arm64/configs/vendor/kona-perf_defconfig": "e859a00739eeab1c02ea58db1b15e8d0a5093bb88a789ab0c212093060951266",
+        "fs/crypto/Kconfig": "f5d0e097d891894d63e3876a9b7a00fd4ea31559f3eea78b23c4cf2a49830f16",
+        "fs/crypto/keyinfo.c": "d89c9466825ed0b64fb374cf34be8ea901bf7254e9ba1bf696e4d93f7d5a22aa",
+        "security/pfe/pfk_ice.c": "b113add0b7c50d298ad1296d210511ea8773f129f7051273418cf574f516ce13"
+      },
+      "legacy_pfk_option": "absent",
+      "private_key_path": "raw master key via older PFK/ICE driver"
+    },
+    "R11": {
+      "revision": "98719830b0de5584f5588bbe9f4c8304d97a64c6",
+      "files": {
+        "arch/arm64/configs/vendor/kona-perf_defconfig": "1806b9bc23ea5f93cf1599fbb61adc773e227ad00a0635015b687d77c7111cdb",
+        "fs/crypto/Kconfig": "8acbdc40d71aaf1c34cf0a0911287d98fe4a0836815ece4fd88e0efcff932c40",
+        "fs/crypto/keysetup_v1.c": "81f53b68eb52c3b9013cc378898e10a007b982e22aa7a2b1606164595aaefca2"
+      },
+      "legacy_pfk_option": "absent",
+      "private_key_path": "raw master key in PRIVATE inline branch"
+    },
+    "R11-9R": {
+      "revision": "d0ac9ad7956322d27b48264a90f60cbae3c4284d",
+      "files": {
+        "arch/arm64/configs/vendor/kona-perf_defconfig": "a277e28fb3da289a40c927683d10c72f68a8a962a22452793933fc5287f4cd16",
+        "fs/crypto/Kconfig": "8acbdc40d71aaf1c34cf0a0911287d98fe4a0836815ece4fd88e0efcff932c40",
+        "fs/crypto/keysetup_v1.c": "81f53b68eb52c3b9013cc378898e10a007b982e22aa7a2b1606164595aaefca2"
+      },
+      "legacy_pfk_option": "absent",
+      "private_key_path": "raw master key in PRIVATE inline branch"
+    },
+    "S12": {
+      "revision": "8644bcf20ed7b1a7a66856fdef87ac72f8c2c4b3",
+      "files": {
+        "arch/arm64/configs/vendor/kona-perf_defconfig": "1643a7f9aa88d6c8eb1b7f9d68e4033e8215a5cac980e471de5dd143bb8e0865",
+        "fs/crypto/Kconfig": "8acbdc40d71aaf1c34cf0a0911287d98fe4a0836815ece4fd88e0efcff932c40",
+        "fs/crypto/keysetup_v1.c": "302fac43538e1ff0c7c0835bd9cbd11415623e734b8219c9ef7f03d23f4eaaf4"
+      },
+      "legacy_pfk_option": "absent",
+      "private_key_path": "raw master key in PRIVATE inline branch"
+    },
+    "T13-op8": {
+      "revision": "ab13a4a3c633e2990d8fecd1bbba32daa6503ffd",
+      "files": {
+        "arch/arm64/configs/vendor/kona-perf_defconfig": "fae95e313b6b313d9f3599d04dd30a3b8afe018b7b7e3e814a91c20cfbaeae1d",
+        "fs/crypto/Kconfig": "2417c870cba6c8154a5219402ab2bd7fba4d3145fc5911843aed21a99ea0dcae",
+        "fs/crypto/keysetup_v1.c": "0dae9ac13042129cb7ee0798bc0f00d2be5b4bae8f9be861f35cb8e521123689"
+      },
+      "legacy_pfk_option": "absent",
+      "private_key_path": "raw master key by default; alternative optional PFK derivation disabled"
+    },
+    "T13.1-op8": {
+      "revision": "1d2678a3548f4825447f17b25a5cc1754c4cd1ae",
+      "files": {
+        "arch/arm64/configs/vendor/kona-perf_defconfig": "0bc27a68ae6223abe7998216e8ad64e64f845c0b62b36ef3dad98aa281d4da1b",
+        "fs/crypto/Kconfig": "2417c870cba6c8154a5219402ab2bd7fba4d3145fc5911843aed21a99ea0dcae",
+        "fs/crypto/keysetup_v1.c": "0dae9ac13042129cb7ee0798bc0f00d2be5b4bae8f9be861f35cb8e521123689"
+      },
+      "legacy_pfk_option": "absent",
+      "private_key_path": "raw master key by default; alternative optional PFK derivation disabled"
+    },
+    "T13.1-op9r": {
+      "revision": "c08a8d16409fa64f49e0a5c7c6c92057355868b8",
+      "files": {
+        "arch/arm64/configs/vendor/kona-perf_defconfig": "3fbbd0459edd579ef5befd12d378561d97473c4cfd80be6c72d5ffa9903ac7d7",
+        "fs/crypto/Kconfig": "2417c870cba6c8154a5219402ab2bd7fba4d3145fc5911843aed21a99ea0dcae",
+        "fs/crypto/keysetup_v1.c": "0dae9ac13042129cb7ee0798bc0f00d2be5b4bae8f9be861f35cb8e521123689"
+      },
+      "legacy_pfk_option": "absent",
+      "private_key_path": "raw master key by default; alternative optional PFK derivation disabled"
+    },
+    "U14-8T": {
+      "revision": "846e71f228ad605c75b53064c4c165a1361a0bfe",
+      "files": {
+        "arch/arm64/configs/vendor/kona-perf_defconfig": "3f485aa28d3d8cbc64a43aa1e342721bdd3260c7b1ad9b03340f0eb728856ef8",
+        "fs/crypto/Kconfig": "2417c870cba6c8154a5219402ab2bd7fba4d3145fc5911843aed21a99ea0dcae",
+        "fs/crypto/keysetup_v1.c": "0dae9ac13042129cb7ee0798bc0f00d2be5b4bae8f9be861f35cb8e521123689"
+      },
+      "legacy_pfk_option": "absent",
+      "private_key_path": "raw master key by default; alternative optional PFK derivation disabled"
+    },
+    "U14-9R": {
+      "revision": "b339700f85cb393563c802733bc39cca2617190c",
+      "files": {
+        "arch/arm64/configs/vendor/kona-perf_defconfig": "20528434acf87f956519840a4fb07618a84a8e1e6f7b73357bd7301f48fae0ee",
+        "fs/crypto/Kconfig": "2417c870cba6c8154a5219402ab2bd7fba4d3145fc5911843aed21a99ea0dcae",
+        "fs/crypto/keysetup_v1.c": "0dae9ac13042129cb7ee0798bc0f00d2be5b4bae8f9be861f35cb8e521123689"
+      },
+      "legacy_pfk_option": "absent",
+      "private_key_path": "raw master key by default; alternative optional PFK derivation disabled"
+    }
+  },
+  "historical_recovery": [
+    {
+      "image": "OrangeFox-R11.1-Unofficial-OnePlus8T_9R-V15.img",
+      "kernel_sha256": "1c4eb3e9e37d020f00a74915ad1d571c20e4bb8f448c49685ff54399ce442920",
+      "kernel_version": "Linux version 4.19.245-Meteoric (nobody@android-build) (ClangBuiltLinux clang version 14.0.0 (https://github.com/llvm/llvm-project fbfe8fcbc31d492d5538c09782b787bba89d01e5), LLD 14.0.0) #27 SMP PREEMPT Thu Jun 2 06:24:22 IST 2022",
+      "legacy_pfk_option": "n"
+    },
+    {
+      "image": "OrangeFox-R12.0-OPKONA-V34.img",
+      "kernel_sha256": "788be2c62da9d2760445808dc4cbe2c8f380a3900c650a423ed093b511f2fa87",
+      "kernel_version": "Linux version 4.19.157-Meteoric (nobody@android-build) (Android (7485623, based on r416183b1) clang version 12.0.7 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf2016289302412d708641d52d2f7ee), GNU ld (binutils-2.27-bd24d23f) 2.27.0.20170315) #1 SMP PREEMPT Thu May 7 20:02:46 CEST 2026",
+      "legacy_pfk_option": "n"
+    },
+    {
+      "image": "OrangeFox-R12.1-OPKONA-OOS12-EROFS-V15.img",
+      "kernel_sha256": "e2e3850e04500643e46f7a5c00090afecd119159cb7e43522b297cbe257947e2",
+      "kernel_version": "Linux version 4.19.265-Akina-g2b83ed9ff07c (nobody@android-build) (Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.6) #4 SMP PREEMPT Sun Nov 20 16:35:58 UTC 2022",
+      "legacy_pfk_option": "absent"
+    },
+    {
+      "image": "OrangeFox-R12.1-OPKONA-OOS12-V15.img",
+      "kernel_sha256": "9d94a0235af2681ed29072805e4b4a8ba96ededc22c7eb5e504c16ed52b754f8",
+      "kernel_version": "Linux version 4.19.157-perf+ (root@dg02-pool03-kvm194) (clang version 10.0.7 for Android NDK, GNU ld (binutils-2.27-bd24d23f) 2.27.0.20170315) #1 SMP PREEMPT Fri Sep 30 07:55:14 CST 2022",
+      "legacy_pfk_option": "absent"
+    },
+    {
+      "image": "OrangeFox-R12.1-OPKONA-OOS13-V15.img",
+      "kernel_sha256": "9cd5b52ba609bee9d77e0a93e7e3ffb39f7704e64da106adcbba6dbbb74bf202",
+      "kernel_version": "Linux version 4.19.157-Meteoric (nobody@android-build) (Android (7485623, based on r416183b1) clang version 12.0.7 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf2016289302412d708641d52d2f7ee), GNU ld (binutils-2.27-bd24d23f) 2.27.0.20170315) #1 SMP PREEMPT Sun Feb 5 23:40:42 CET 2023",
+      "legacy_pfk_option": "absent"
+    },
+    {
+      "image": "OrangeFox-R12.1-OPKONA-V20.img",
+      "kernel_sha256": "7b3a8c33f34b44215334802be385876a3e44c22661cc432304f0e2f207b89cc6",
+      "kernel_version": "Linux version 4.19.157-Meteoric (nobody@android-build) (Android (7485623, based on r416183b1) clang version 12.0.7 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf2016289302412d708641d52d2f7ee), GNU ld (binutils-2.27-bd24d23f) 2.27.0.20170315) #1 SMP PREEMPT Sat Jul 1 14:04:47 CEST 2023",
+      "legacy_pfk_option": "absent"
+    }
+  ],
+  "current_config_sha256": "3efacf1cc26ebdb583fe957473abd47e1349f98416d1776dc50b12d8368650f3",
+  "conclusion": "Retain CONFIG_ENABLE_LEGACY_PFK=n; source-level evidence only, not hardware decryption certification."
+}
