@@ -23,7 +23,7 @@ crDroid 13.1 (Android 17). No ROM swaps or format-data testing on this phone.
 - [x] Original OrangeFox: user confirms Super backup/restore and ZIP installation worked. Preserve upstream behavior; do not repeat destructive Super restore on KB2003.
 - [x] Packed APatch/Magisk, maintainer avatar, ROM label and minui hash.
 
-Currently installed recovery_b SHA256:
+Earlier fastbootd test recovery_b SHA256:
 b901cfd2ff8c02aa86343719cf79b66b6864f6dc781738e7dff1d8f9eda3f52b
 Earlier recovery_a and local opkona-recovery-b-pre-gnu.img retain:
 1ebafa283737860cb824d6b641438f5a49efd8e29d7ae48ae39e4bf4217a23f8
@@ -59,8 +59,10 @@ No system partitions were flashed.
 3. Original upstream after-image packager produced and signed the experimental ZIP.
    ZIP CRC and embedded 100 MiB image SHA256 checked; all four model aliases,
    A/B and no-autoreboot flags present. ZIP SHA256:
-   486ec6243b8c23d1f759ada370ed7fb939bbe32c19c9611e1fcd3ae0cf2afb94.
-   This ZIP has not itself been flashed.
+   7058436d6389bdd1c5d5ff4a72fd50ae2ead6336a0dc5827fac0f771c6a921f2 (hardened ZIP).
+   Dedicated installer passed real-image host fixtures and read-only hardware
+   smoke test on KB2003. Full GUI ZIP flash and actual manager apps pending.
+   See INSTALLER_AND_LEGACY_AUDIT.md.
    Audit target-device checks, actual partition size, installer recovery
    image hash, both-slot behavior and compatibility with root-manager
    installation. Confirm Magisk/APatch/KSU paths separately; do not install
