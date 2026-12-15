@@ -63,9 +63,9 @@ No system partitions were flashed.
 3. Original upstream after-image packager produced and signed the experimental ZIP.
    ZIP CRC and embedded 100 MiB image SHA256 checked; all four model aliases,
    A/B and no-autoreboot flags present. ZIP SHA256:
-   8d572df7de46da6ed481de133f8d3327b17b68bea3631301d1c1668f71c988f7 (sideload-tested ZIP).
+   b9fb9190c9c49d2053736394852e6d689b414c5b40b1c12b2e47319e62d4b611 (APatch-tested ZIP; installer-only changes since sideload).
    Dedicated installer passed real-image host fixtures and read-only hardware
-   smoke test on KB2003. Full ZIP install via ADB sideload passed on KB2003; both matching recovery partitions were skipped and FoxFiles installed. Root-manager app tests pending.
+   smoke test on KB2003. Full ZIP install via ADB sideload passed on KB2003; both matching recovery partitions were skipped and FoxFiles installed. APatch backend module install passed on the current Android ROM; Magisk/KernelSU manager tests pending.
    See INSTALLER_AND_LEGACY_AUDIT.md.
    Audit target-device checks, actual partition size, installer recovery
    image hash, both-slot behavior and compatibility with root-manager

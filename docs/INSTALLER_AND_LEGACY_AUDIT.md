@@ -97,3 +97,15 @@ Dedicated recovery ZIP installation now skips stock-ROM patching and
 settings reset. Ownership changes are scoped to installed extras, not
 existing backups. Behavior on stock ROMs which may restore their own
 recovery remains unverified. No real ROM OTA or root-manager app install.
+
+## APatch Android installation
+
+Android boot completed, CE available, APatch root operational. The ROM has
+no bootctl and reports locked/green while the bootloader command line
+reports orange. Installer now checks kernel boot parameters and queries
+stable AIDL IBootControl v1 getter transactions when bootctl is absent.
+No property modification or boot-control setter is performed.
+Actual apd module install passed, both matching recovery images skipped,
+no temporary module remained, active slot B and locked/green Android
+properties preserved. Magisk and KernelSU app tests remain unverified.
+ZIP SHA256 b9fb9190c9c49d2053736394852e6d689b414c5b40b1c12b2e47319e62d4b611.

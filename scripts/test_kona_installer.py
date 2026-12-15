@@ -9,6 +9,8 @@ b=src.index("# install the recovery\nInstall_Recovery()",a)
 functions=src[a:b]
 assert functions.count('[ -b "$part" ]')==1
 functions=functions.replace('[ -b "$part" ]','[ -f "$part" ]')
+functions=functions.replace("</proc/cmdline",'<"$MOCK_CMDLINE"').replace("cat /proc/bootconfig","cat /nonexistent-opkona-bootconfig")
+
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 image=repo/"build-output/OrangeFox-OPKONA-lineage24-gnu-experimental.img"
@@ -18,6 +20,7 @@ assert good!=bad
 with tempfile.TemporaryDirectory(prefix="opkona-zip-fixtures-") as d:
     p=Path(d);parts=p/"blocks";parts.mkdir();bin=p/"bin";bin.mkdir();ex=p/"extract";ex.mkdir()
     x,y=parts/"recovery_a",parts/"recovery_b"
+    cmdline=p/"cmdline";cmdline.write_text("")
     shutil.copyfile(image,ex/"recovery.img")
     script=p/"test.sh"
     # Exercise the actual upstream UI helper as well as the installer.
@@ -26,7 +29,7 @@ with tempfile.TemporaryDirectory(prefix="opkona-zip-fixtures-") as d:
     ui=src[u:v]
     script.write_text('GETPROP=getprop\nSCREEN=/dev/stdout\n'+ui+'\n'+functions+'\nOPKONA_Install_Dedicated\n')
     mocks={
-      "getprop":'case "$1" in ro.boot.slot_suffix) echo "$SLOT";; sys.boot_completed) echo 1;; ro.boot.flash.locked) echo "$LOCKED";; *) echo "";; esac',
+      "getprop":'case "$1" in ro.boot.slot_suffix) echo "$SLOT";; sys.boot_completed) echo 1;; ro.boot.flash.locked) echo "$LOCKED";; ro.boot.verifiedbootstate) [ "$LOCKED" = 0 ] && echo orange || echo green;; *) echo "";; esac',
       "bootctl":'case "$1" in get-number-slots) echo 2;; get-current-slot) case "$SLOT" in _a) echo 0;; _b) echo 1;; esac;; get-snapshot-merge-status) echo "$MERGE";; *) exit 1;; esac',
       "update_engine_client":'echo "onStatusUpdate(IDLE ($OTA), 0)"',
       "blockdev":'case "$1" in --getsize64) stat -c %s "$2";; --setrw) [ "$2" != "$FAIL_PART" ];; *) exit 1;; esac',
@@ -37,7 +40,7 @@ with tempfile.TemporaryDirectory(prefix="opkona-zip-fixtures-") as d:
         f=bin/n;f.write_text("#!/bin/sh\n"+s+"\n");f.chmod(0o755)
     env=dict(os.environ,PATH=str(bin)+":"+os.environ["PATH"],EX_DIR=str(ex),
              RECOVERY_PARTITION=str(parts/"recovery"),SLOT="_b",BOOTMODE="false",
-             FAIL_PART="",LOCKED="0",OTA="0",MERGE="NONE")
+             FAIL_PART="",LOCKED="0",OTA="0",MERGE="NONE",MOCK_CMDLINE=str(cmdline))
     def run(ok=True):
         r=subprocess.run(["sh",str(script)],env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         assert (r.returncode==0)==ok,(r.returncode,r.stdout)
