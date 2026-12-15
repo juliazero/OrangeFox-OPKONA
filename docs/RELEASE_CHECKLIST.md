@@ -19,6 +19,8 @@ crDroid 13.1 (Android 17). No ROM swaps or format-data testing on this phone.
 - [x] Fastbootd with Health 2.1 init startup and 18D1:D00D,
   confirmed getvar is-userspace=yes and current-slot=b.
 - [x] Return to regular recovery and ADB enumeration.
+- [x] Sideload and MTP: user confirms working (exact image/version unspecified).
+- [x] Original OrangeFox: user confirms Super backup/restore and ZIP installation worked. Preserve upstream behavior; do not repeat destructive Super restore on KB2003.
 - [x] Packed APatch/Magisk, maintainer avatar, ROM label and minui hash.
 
 Currently installed recovery_b SHA256:
@@ -38,17 +40,18 @@ No system partitions were flashed. Do not mark the two slots identical.
   and dm-default-key legacy parser remain in the pinned kernel source.
 - [x] Remove temporary gesture coordinate traces while retaining correction.
 - [x] Portable sideload 256 KiB buffer patch validated by pristine replay.
-  Performance and end-to-end sideload remain untested.
+  User confirms sideload works; performance of the new buffer tuning is not measured.
 
 ## Remaining, in priority order
 
-1. Build the cleaned GNU image and test regular recovery, ADB/MTP, sideload
-   transport and Fastbootd round trip. Test current ROM label, avatar,
+1. Cleaned GNU image built at 12:24:59, packed checks and AVB passed.
+   SHA256: 7d029037521b5caa7e9ffd7c56b779fa46098fa20a968b25620b4749f4b3b099.
+   Final smoke test of this specific build. Test current ROM label, avatar,
    text overflow, brightness default and About.
 2. Inspect fastbootd logical partitions with read-only getvar commands.
-   Audit super backup/restore and snapshot handling without mutating the
-   active ROM. No live super restore or logical partition write on KB2003.
-3. Produce an official OrangeFox installer ZIP for dedicated A/B recovery.
+   Compare upstream Super backup/restore and snapshot handling with the working
+   original. No live super restore or logical partition write on KB2003.
+3. Package the new image using the original official OrangeFox installer ZIP.
    Audit target-device checks, actual partition size, installer recovery
    image hash, both-slot behavior and compatibility with root-manager
    installation. Confirm Magisk/APatch/KSU paths separately; do not install
