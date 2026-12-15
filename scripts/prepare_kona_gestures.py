@@ -10,7 +10,12 @@ def stage(root):
     source=recovery/"gui/gesture.cpp"
     originals={p:p.read_bytes() for p in (navbar,header,source)}
     def replace(s,a,b,n=1):
-        if b in s:
+        # Diagnostic builds insert a log at touch-down inside the already
+        # staged gesture block. Verify the original block after removing
+        # exactly that optional instrumentation, without changing the file.
+        diagnostic = ('\t\tif (mMode == 1 || mMode == 2)\n'
+                      '\t\t\tLOGINFO("OPKONA_EDGE: start mode=%d x=%d region=%d..%d\\n", mMode, x, mRenderX, mRenderX + mRenderW - 1);\n')
+        if b in s or b in s.replace(diagnostic, ""):
             return s
         assert s.count(a)==n,(a,s.count(a))
         return s.replace(a,b)
