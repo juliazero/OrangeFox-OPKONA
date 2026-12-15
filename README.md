@@ -11,6 +11,8 @@ Unofficial unified OrangeFox R12.0 recovery for OPKONA, maintained by juliazero.
 
 One recovery image and one ZIP installer for the four devices, with a source-built Linux 4.19.325 kernel, dedicated A/B recovery support, FBE, backups, ADB sideload, MTP and fastbootd.
 
+[**Download latest release**](https://github.com/juliazero/OrangeFox-OPKONA/releases/latest) | [Report an issue](https://github.com/juliazero/OrangeFox-OPKONA/issues)
+
 ## Installation
 
 1. Back up important data and verify the downloads against `SHA256SUMS`. An unlocked bootloader is required.

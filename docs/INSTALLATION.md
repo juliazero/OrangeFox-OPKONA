@@ -2,7 +2,7 @@
 
 These files are for OnePlus 8, 8 Pro, 8T and 9R only. The bootloader must already be unlocked. Unlocking a locked bootloader erases data. Back up important files to a separate device before proceeding.
 
-Verify SHA-256 checksums. The IMG is the complete 100 MiB recovery image, not a boot image. Use the same version of IMG and ZIP.
+Download updates from [GitHub Releases](https://github.com/juliazero/OrangeFox-OPKONA/releases/latest). Verify SHA-256 checksums. The IMG is the complete 100 MiB recovery image, not a boot image. Use the same version of IMG and ZIP.
 
 ## From fastboot
 
