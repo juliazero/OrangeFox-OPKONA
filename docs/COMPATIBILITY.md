@@ -1,5 +1,7 @@
 # Compatibility strategy without switching the test phone's ROM
 
+For subsequent GNU-kernel and Fastbootd physical test results, see RELEASE_CHECKLIST.md. The notes below record the earlier baseline and source audit.
+
 ## Verified physical baseline (2026-12-15)
 
 - KB2003 (kebab), crDroid 13.1 / Android 17, active slot B, F2FS and

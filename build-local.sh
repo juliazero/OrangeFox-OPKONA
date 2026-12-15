@@ -12,7 +12,7 @@ reference="$(realpath -e "$2")"
 mode="${3:-build}"
 export OPKONA_RAMDISK_COMPRESSION="${OPKONA_RAMDISK_COMPRESSION:-gzip}"
 case "$OPKONA_RAMDISK_COMPRESSION" in gzip|lzma) ;; *) echo "Unsupported ramdisk compression" >&2; exit 2 ;; esac
-export OPKONA_KERNEL_PROFILE="${OPKONA_KERNEL_PROFILE:-reference}"
+export OPKONA_KERNEL_PROFILE="${OPKONA_KERNEL_PROFILE:-lineage24-gnu}"
 case "$OPKONA_KERNEL_PROFILE" in reference|lineage24|lineage24-exact|lineage24-gnu) ;; *) echo "Unknown kernel profile" >&2; exit 2 ;; esac
 if [[ $(uname -s) != Linux || $(id -u) == 0 ]]; then
     echo "Use a non-root Linux build host." >&2; exit 1
@@ -103,6 +103,7 @@ python3 "$tree/scripts/prepare_kona_text_layout.py" "$root"
 python3 "$tree/scripts/prepare_kona_rom_identity.py" "$root"
 python3 "$tree/scripts/prepare_kona_apatch.py" "$root"
 python3 "$tree/scripts/prepare_backup_diagnostics.py" "$root"
+python3 "$tree/scripts/prepare_sideload_buffers.py" "$root"
 python3 "$tree/scripts/prepare_kona_gestures.py" "$root"
 python3 "$tree/scripts/prepare_kona_touch_endpoints.py" "$root"
 python3 "$tree/scripts/prepare_kona_edge_diagnostics.py" "$root"

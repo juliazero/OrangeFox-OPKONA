@@ -1,7 +1,8 @@
 export TARGET_ARCH="arm64-v8a"
 
 # Some about us
-export OF_MAINTAINER=Wishmasterflo
+# Original OPKONA device tree: Wishmasterflo
+export OF_MAINTAINER=juliazero
 
 # Build environment stuffs
 export FOX_BUILD_DEVICE="OnePlus8T"

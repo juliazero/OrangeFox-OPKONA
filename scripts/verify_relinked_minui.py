@@ -9,5 +9,5 @@ _,ramdisk=decompress_ramdisk(parts["ramdisk"])
 files=cpio_files(ramdisk)
 actual=files["system/lib64/libminuitwrp.so"][1]
 assert actual==src, f"Stale packed minui: {sha(actual)} != {sha(src)}"
-assert b"OPKONA_EDGE: normalized raw x=" in actual,"Missing edge diagnostic"
+assert b"OPKONA_EDGE:" not in actual,"Temporary edge diagnostic still packed"
 print("OPKONA_MINUI_PACKED_PASS",sha(actual))
