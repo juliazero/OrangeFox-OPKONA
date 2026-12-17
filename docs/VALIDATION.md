@@ -1,42 +1,41 @@
 # Validation and limitations
 
-## Device matrix
+## Hardware coverage
 
-| Device | Current-build hardware test |
+| Device | Evidence |
 | --- | --- |
-| OnePlus 8 (instantnoodle) | Not tested; device-tree, FBE/ICE and coordinate audits only |
-| OnePlus 8 Pro (instantnoodlep) | Not tested; FHD/QHD coordinate tests |
-| OnePlus 8T (kebab, KB2003) | Tested on crDroid 13.1 / Android 17 |
-| OnePlus 9R (lemonades) | Not tested; device-tree and coordinate audits only |
+| OnePlus 8 | Source and device-tree audits; no physical test |
+| OnePlus 8 Pro | FHD/QHD coordinate tests; no physical test |
+| OnePlus 8T (KB2003) | Hardware testing on crDroid 13.1 / Android 17 |
+| OnePlus 9R | Source and device-tree audits; no physical test |
 
-## Test results
+The following results summarize tests performed during development. They are not a guarantee that every later build, ROM or firmware combination has been retested.
 
-| Function | Evidence |
+| Function | Validation |
 | --- | --- |
-| Own kernel / DTB / DTBO | Booted on KB2003 |
+| Source-built kernel, DTB and DTBO | Booted on KB2003 |
 | FBEv2 with PIN | Hardware verified |
-| Data backup / restore | Same-ROM, active PIN; earlier development image |
-| ADB and MTP | Hardware verified |
+| Data backup and restore | Same-ROM, active PIN; earlier development image |
+| ADB and MTP | Hardware verified; MTP fixes also covered by host regression tests |
+| Theme switching | Duplicate overlay regression test; OPKONA hardware retest pending |
 | Fastbootd | Hardware verified |
-| Touch / gestures / sleep-wake | Hardware verified |
-| ZIP installation via ADB sideload | Hardware verified, matching images skipped |
+| Touch, gestures and sleep/wake | Hardware verified on KB2003 |
+| ZIP installation via ADB sideload | Hardware verified; matching recovery images skipped |
 | Complete recovery reinstall | Both recovery slots verified by SHA-256 |
-| APatch Android installer | Actual backend install, matching images skipped |
-| Magisk / KernelSU installer | Implemented, not physically tested |
-| Super backup / restore | User confirmed on original upstream version; not repeated on this build |
+| APatch Android installer | Backend installation verified; matching images skipped |
+| Magisk / KernelSU installer | Implemented; hardware testing pending |
+| Super backup and restore | Confirmed on original upstream recovery; not repeated on this port |
 | ROM OTA / sideload persistence | Simulated overwrite tests; actual ROM update not performed |
-| Boot Android after recovery installation | Hardware verified; root retained |
-| Legacy FBE / ICE | Source audit and historical donor comparison, no physical decryption test |
-| FHD / QHD touch and coordinates | Eight local tests |
+| Android boot after recovery installation | Hardware verified; root retained |
+| Legacy FBE / ICE | Source and historical donor audits only |
+| FHD / QHD touch and coordinates | Compiled host tests |
 
-The release IMG is byte-identical to the tested GNU image. The release ZIP changes packaging/version metadata from the tested APatch ZIP, not the recovery payload.
+## Limitations
 
-## Known limitations
+- Other models, older firmware, stock OxygenOS decryption, pattern/password decryption and cross-ROM or format-data restore remain unverified.
+- Optional inherited CryptoEng packaging issues are documented in the [HAL audit](HAL_AND_DISPLAY_AUDIT.md); this service was not needed on the tested device.
+- A bit-identical clean build has not been independently reproduced.
 
-- Historical OxygenOS and other custom ROMs, pattern/password decryption and physical tests on the other three models remain unverified.
-- Optional CryptoEng packaging issues inherited from the historical tree are documented; the service is not needed for the tested KB2003 configuration.
-- Do not infer universal stock OxygenOS decryption support.
-- The kernel contains the inherited nonfatal panel GPIO warning. The standard F2FS option message alone is not evidence of corruption.
-- Independent reproduction of a bit-identical clean build has not been established.
+## Further evidence
 
-Detailed evidence: [checklist](RELEASE_CHECKLIST.md), [compatibility](COMPATIBILITY.md), [installer and legacy audit](INSTALLER_AND_LEGACY_AUDIT.md), [HAL and display audit](HAL_AND_DISPLAY_AUDIT.md).
+[Compatibility audit](COMPATIBILITY.md) | [Installer and legacy audit](INSTALLER_AND_LEGACY_AUDIT.md) | [HAL and display audit](HAL_AND_DISPLAY_AUDIT.md) | [Release checklist](RELEASE_CHECKLIST.md) | [Historical test record](INITIAL_VALIDATION.md)

@@ -2,7 +2,12 @@
 
 ## GitHub Actions
 
-Open [Actions](https://github.com/juliazero/OrangeFox-OPKONA/actions) and run **Build OrangeFox OPKONA** on main. This manually triggered workflow syncs the pinned sources, fetches the verified V34 regression-test fixture, verifies the checked-in GNU kernel/DT bundle, builds recovery, runs checks and uploads IMG, signed ZIP and SHA256SUMS. **Prepare OrangeFox OPKONA release** offers patch, minor, major or manual version selection, just like OP6xT, with optional prerelease and artifact/draft/publish modes; commit links are generated from the previous release tag. Existing tags are not overwritten. Neither workflow runs automatically on push.
+Open [GitHub Actions](https://github.com/juliazero/OrangeFox-OPKONA/actions) and run one of the manually triggered workflows on the desired branch:
+
+- **Build OrangeFox OPKONA:** syncs pinned sources, verifies the kernel bundle, builds recovery and uploads IMG, signed ZIP and SHA256SUMS.
+- **Prepare OrangeFox OPKONA release:** selects a release version, builds artifacts and optionally creates a draft or publishes it.
+
+Neither workflow runs automatically on push. Existing release tags are not overwritten.
 
 ## Local build
 
@@ -21,7 +26,7 @@ OPKONA_RELEASE_VERSION="$(cat VERSION)" bash scripts/package_kona_zip.sh /path/t
 
 The build produces a verified IMG in `build-output/`. The second command packages the existing verified IMG with the upstream ZIP generator and signs it. Release artifacts and SHA-256 checksums are written to `build-output/release-<version>/`.
 
-A separate fully clean reproducibility test has not yet been completed. The reference image, proprietary firmware and kernel source/toolchain must be obtained separately. See [bring-up notes](docs/BRINGUP.md) for historical development details and [validation](docs/VALIDATION.md) for test coverage.
+A separate fully clean reproducibility test has not yet been completed. The reference image, proprietary firmware and kernel source/toolchain must be obtained separately. See [validation](docs/VALIDATION.md) and the [release checklist](docs/RELEASE_CHECKLIST.md).
 
 ## Refreshing the prebuilt kernel
 

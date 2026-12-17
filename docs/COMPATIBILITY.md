@@ -1,6 +1,9 @@
 # Compatibility strategy without switching the test phone's ROM
 
-For subsequent GNU-kernel and Fastbootd physical test results, see RELEASE_CHECKLIST.md. The notes below record the earlier baseline and source audit.
+> Historical development evidence. For the current installation guide and recorded test coverage, see [Installation](INSTALLATION.md) and [Validation](VALIDATION.md).
+> The first-API selection and kernel-boot concerns described below predate subsequent fixes and successful GNU-kernel testing.
+
+For subsequent GNU-kernel and Fastbootd tests, see [initial validation](INITIAL_VALIDATION.md). The notes below record the earlier baseline and source audit.
 
 ## Verified physical baseline (2026-12-15)
 

@@ -1,5 +1,7 @@
 # HAL and display compatibility audit
 
+> Historical development evidence. For the current installation guide and recorded test coverage, see [Installation](INSTALLATION.md) and [Validation](VALIDATION.md).
+
 ## Core decryption services
 
 The packed 12:42:06 GNU image (82d399deaa4d854a13366b51e762ddbb294e18b8cddb4854d505938feaefd24a)

@@ -1,5 +1,7 @@
 # OPKONA bring-up (experimental)
 
+> Historical development evidence. For the current installation guide and recorded test coverage, see [Installation](INSTALLATION.md) and [Validation](VALIDATION.md).
+
 Upstream: Wishmasterflo/device_oneplus_opkona, android-13-14, db9d828 (V34).
 Local branch: juliazero/opkona-bringup. No publication or hardware validation.
 

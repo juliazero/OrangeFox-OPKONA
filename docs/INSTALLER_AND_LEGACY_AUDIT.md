@@ -1,5 +1,7 @@
 # Installer and legacy compatibility audit — 2026-12-15
 
+> Historical development evidence. For the current installation guide and recorded test coverage, see [Installation](INSTALLATION.md) and [Validation](VALIDATION.md).
+
 ## Installer
 
 The original upstream ZIP generator and signing flow are retained.
