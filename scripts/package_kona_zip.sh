@@ -76,7 +76,7 @@ if [[ "$version" == experimental ]]; then
 else
     release="$repo/build-output/release-$version"
     mkdir -p "$release"
-    name="OrangeFox-R12.0-$version-Unofficial-OPKONA"
+    name="$(python3 "$repo/scripts/release_version.py" "$version")"
     cp "$source_image" "$release/$name.img"
     cp "$zip" "$release/$name.zip"
     (cd "$release" && sha256sum "$name.img" "$name.zip" > SHA256SUMS)

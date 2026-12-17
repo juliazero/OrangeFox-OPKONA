@@ -28,7 +28,7 @@ class Release:
 
     @property
     def stem(self):
-        return f"OrangeFox-{BASE_VERSION}-{self.version}-Unofficial-OPKONA"
+        return f"OrangeFox-{BASE_VERSION}-v{self.version}-OPKONA"
 
     @property
     def zip_name(self):

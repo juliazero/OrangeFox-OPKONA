@@ -28,8 +28,11 @@ class ReleaseVersionTest(unittest.TestCase):
 
     def test_metadata(self):
         release = Release("1.2.3")
-        self.assertEqual(release.zip_name, "OrangeFox-R12.0-1.2.3-Unofficial-OPKONA.zip")
-        self.assertEqual(release.image_name(), "OrangeFox-R12.0-1.2.3-Unofficial-OPKONA.img")
+        self.assertEqual(release.zip_name, "OrangeFox-R12.0-v1.2.3-OPKONA.zip")
+        self.assertEqual(release.image_name(), "OrangeFox-R12.0-v1.2.3-OPKONA.img")
+        self.assertEqual(Release("1.2.3-beta.2").assets,
+                         ("OrangeFox-R12.0-v1.2.3-beta.2-OPKONA.zip",
+                          "OrangeFox-R12.0-v1.2.3-beta.2-OPKONA.img"))
         self.assertLess(Release("1.2.3-beta.2").version_code, release.version_code)
         self.assertLess(release.version_code, Release("1.2.4-alpha.1").version_code)
         self.assertEqual(release.manager_name, "OrangeFox R12.0 Installer v1.2.3")
