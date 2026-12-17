@@ -111,6 +111,10 @@ python3 "$tree/scripts/prepare_sideload_buffers.py" "$root"
 python3 "$tree/scripts/prepare_kona_gestures.py" "$root"
 python3 "$tree/scripts/prepare_kona_touch_endpoints.py" "$root"
 python3 "$tree/scripts/prepare_kona_edge_diagnostics.py" "$root"
+python3 "$tree/scripts/prepare_kona_theme_reload.py" "$root"
+python3 "$tree/scripts/test_kona_theme_reload.py" "$root"
+python3 "$tree/scripts/prepare_kona_mtp.py" "$root"
+python3 "$tree/scripts/test_kona_mtp.py" "$root"
 if [[ "$OPKONA_KERNEL_PROFILE" == lineage24-gnu ]]; then
     python3 "$tree/scripts/test_kona_panel_layout.py" "$root"
 fi
