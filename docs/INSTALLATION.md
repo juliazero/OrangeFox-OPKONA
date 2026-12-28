@@ -48,7 +48,7 @@ Replace `INSTALLER.zip` with the actual filename. The installer checks the dedic
 
 Install the same ZIP in APatch, Magisk or KernelSU and reboot to recovery manually. This is a one-shot recovery installer, not a persistent runtime module. It does not install or remove root.
 
-Android installation requires an unlocked bootloader, a compatible root environment, a verified two-slot BootControl HAL and idle OTA/snapshot state. If these cannot be verified, use recovery instead. Do not install during an OTA or snapshot merge.
+Android installation requires an unlocked bootloader, a compatible root environment and two distinct dedicated 100 MiB recovery partitions. After the system OTA finishes and asks you to reboot, you can install the ZIP from your root manager before rebooting; both recovery slots are updated. BootControl HAL, update_engine status and snapshot merge state are not prerequisites. Avoid installing while an OTA is actively writing recovery, since the ROM may overwrite it. No boot slot is changed and no reboot is triggered.
 
 APatch has been tested on hardware; Magisk and KernelSU entry points are implemented but have not been physically verified.
 

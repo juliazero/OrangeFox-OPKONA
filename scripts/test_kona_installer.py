@@ -30,8 +30,9 @@ with tempfile.TemporaryDirectory(prefix="opkona-zip-fixtures-") as d:
     script.write_text('GETPROP=getprop\nSCREEN=/dev/stdout\n'+ui+'\n'+functions+'\nOPKONA_Install_Dedicated\n')
     mocks={
       "getprop":'case "$1" in ro.boot.slot_suffix) echo "$SLOT";; sys.boot_completed) echo 1;; ro.boot.flash.locked) echo "$LOCKED";; ro.boot.verifiedbootstate) [ "$LOCKED" = 0 ] && echo orange || echo green;; *) echo "";; esac',
-      "bootctl":'case "$1" in get-number-slots) echo 2;; get-current-slot) case "$SLOT" in _a) echo 0;; _b) echo 1;; esac;; get-snapshot-merge-status) echo "$MERGE";; *) exit 1;; esac',
-      "update_engine_client":'echo "onStatusUpdate(IDLE ($OTA), 0)"',
+      "bootctl":'echo "Unexpected bootctl query" >> "$QUERY_LOG"; case "$1" in get-number-slots) echo 2;; get-current-slot) case "$SLOT" in _a) echo 0;; _b) echo 1;; esac;; get-snapshot-merge-status) echo "$MERGE";; *) exit 1;; esac',
+      "update_engine_client":'echo "Unexpected update_engine query" >> "$QUERY_LOG"; echo "onStatusUpdate(STATUS ($OTA), 0)"',
+      "service":'echo "Unexpected service query" >> "$QUERY_LOG"; exit 1',
       "blockdev":'case "$1" in --getsize64) stat -c %s "$2";; --setrw) [ "$2" != "$FAIL_PART" ];; *) exit 1;; esac',
       "id":'echo 0',
       "sync":'true',
@@ -40,7 +41,7 @@ with tempfile.TemporaryDirectory(prefix="opkona-zip-fixtures-") as d:
         f=bin/n;f.write_text("#!/bin/sh\n"+s+"\n");f.chmod(0o755)
     env=dict(os.environ,PATH=str(bin)+":"+os.environ["PATH"],EX_DIR=str(ex),
              RECOVERY_PARTITION=str(parts/"recovery"),SLOT="_b",BOOTMODE="false",
-             FAIL_PART="",LOCKED="0",OTA="0",MERGE="NONE",MOCK_CMDLINE=str(cmdline))
+             FAIL_PART="",LOCKED="0",OTA="0",MERGE="NONE",MOCK_CMDLINE=str(cmdline),QUERY_LOG=str(p/"queries"))
     def run(ok=True):
         r=subprocess.run(["sh",str(script)],env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         assert (r.returncode==0)==ok,(r.returncode,r.stdout)
@@ -55,11 +56,19 @@ with tempfile.TemporaryDirectory(prefix="opkona-zip-fixtures-") as d:
     fill();env["FAIL_PART"]=str(x);assert "Cannot unlock recovery_a" in run(False)
     assert hashes()==(bad,bad)
     env["FAIL_PART"]="";env["BOOTMODE"]="true"
-    for changes in ({"LOCKED":"1"},{"OTA":"3"},{"MERGE":"MERGING"},{"OTA":"6"},{"SLOT":"_c"}):
+    for changes in ({"LOCKED":"1"},{"SLOT":"_c"}):
         before=env.copy();env.update(changes);run(False);assert hashes()==(bad,bad);env=before
-    print("PASS: locked bootloader, busy OTA, pending reboot, merge, invalid slot")
-    run();assert hashes()==(good,good)
-    print("PASS: Android idle path using actual installer function")
+    print("PASS: locked bootloader and invalid slot rejected")
+    for slot in ("_a","_b"):
+        for ota,merge in (("0","NONE"),("6","SNAPSHOTTED"),("3","NONE"),("0","MERGING"),("unknown","unknown")):
+            fill();env.update(SLOT=slot,OTA=ota,MERGE=merge)
+            out=run();assert hashes()==(good,good)
+            other="_b" if slot=="_a" else "_a"
+            assert out.index("Recovery"+other+" verified")<out.index("Recovery"+slot+" verified")
+            assert run().count("already matches")==2
+    assert not (p/"queries").exists(), "Installer must not query OTA/HAL state"
+    print("PASS: Android both-slot installation independent of OTA/HAL state, including pending reboot")
+    env["SLOT"]="_b"
     fill();y.unlink();assert "Missing recovery_b" in run(False)
     assert sha(x)==bad
     fill();with_size=y.stat().st_size

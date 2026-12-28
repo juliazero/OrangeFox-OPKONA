@@ -20,8 +20,7 @@ def stage(root, version="experimental"):
     replace('   unzip -o "$ZIPFILE"\n}', '   unzip -o "$ZIPFILE" || abort "Cannot extract OrangeFox ZIP"\n}')
     # Preserve the upstream generic functions, but route this device exclusively
     # to its dedicated partitions. No accidental boot partition flashing.
-    replace('# install the recovery\nInstall_Recovery() {',
-'''# OPKONA: only dedicated recovery partitions are supported.
+    dedicated = '''# OPKONA: only dedicated recovery partitions are supported.
 OPKONA_Install_Dedicated() (
     set -eu
     die() { ui_print "! $*"; exit 1; }
@@ -39,9 +38,9 @@ OPKONA_Install_Dedicated() (
     if [ "$BOOTMODE" = true ]; then
         [ "$($GETPROP sys.boot_completed)" = 1 ] || die "Android not fully booted"
         OPKONA_Bootloader_Unlocked || die "Unlocked bootloader required"
-        # Require a verifiable idle OTA and no snapshot merge. Older HALs
-        # without status reporting must use recovery installation instead.
-        OPKONA_Android_Idle || die "OTA state unavailable or busy; install from recovery"
+        # OTA snapshots cover dynamic partitions, not dedicated recovery.
+        # The next boot slot may differ after OTA; update both recovery slots.
+        # No BootControl HAL or update_engine status is required.
     fi
     sum=$(sha256sum "$image") || die "Cannot hash recovery"
     sum=${sum%% *}
@@ -54,7 +53,6 @@ OPKONA_Install_Dedicated() (
         actual=$(sha256sum "$part") || die "Cannot read recovery$suffix"
         [ "${actual%% *}" != "$sum" ] || { ui_print "- Recovery$suffix already matches"; continue; }
         if [ "$BOOTMODE" = true ]; then
-            OPKONA_Android_Idle || die "OTA state changed"
             [ "$($GETPROP ro.boot.slot_suffix)" = "$slot" ] || die "Boot slot changed"
         fi
         blockdev --setrw "$part" || die "Cannot unlock recovery$suffix"
@@ -73,34 +71,17 @@ OPKONA_Bootloader_Unlocked() (
     [ "$($GETPROP ro.boot.flash.locked)" = 0 ] &&
     [ "$($GETPROP ro.boot.verifiedbootstate)" = orange ]
 )
-OPKONA_Aidl_Boot_Query() (
-    # Stable IBootControl v1 read-only transactions, never setters.
-    svc=android.hardware.boot.IBootControl/default
-    version=$(service call "$svc" 16777215 2>/dev/null) || exit 1
-    case "$version" in *"00000000 00000001 "*) ;; *) exit 1;; esac
-    case "$1" in 1|2|3|4) ;; *) exit 1;; esac
-    out=$(service call "$svc" "$1" 2>/dev/null) || exit 1
-    printf '%s\\n' "$out" | sed -n 's/^Result: Parcel([[:space:]]*00000000 \([0-9a-f]\{8\}\)[[:space:]].*/\\1/p'
-)
-OPKONA_Android_Idle() (
-    # No control operations; query the current state only.
-    if command -v bootctl >/dev/null 2>&1; then
-        [ "$(bootctl get-number-slots 2>/dev/null)" = 2 ] || exit 1
-        case "$($GETPROP ro.boot.slot_suffix):$(bootctl get-current-slot 2>/dev/null)" in _a:0|_b:1) ;; *) exit 1;; esac
-        [ "$(bootctl get-snapshot-merge-status 2>/dev/null | tr A-Z a-z)" = none ] || exit 1
-    else
-        [ "$(OPKONA_Aidl_Boot_Query 3)" = 00000002 ] || exit 1
-        current=$(OPKONA_Aidl_Boot_Query 2)
-        case "$($GETPROP ro.boot.slot_suffix):$current" in _a:00000000|_b:00000001) ;; *) exit 1;; esac
-        [ "$(OPKONA_Aidl_Boot_Query 1)" = "$current" ] || exit 1
-        [ "$(OPKONA_Aidl_Boot_Query 4)" = 00000000 ] || exit 1
-    fi
-    status=$(timeout 3 update_engine_client --follow 2>&1 || true)
-    states=$(printf '%s\\n' "$status" | sed -n 's/.*onStatusUpdate([^()]* (\\([0-9][0-9]*\\)),.*/\\1/p' | sort -u)
-    [ "$states" = 0 ]
-)
 # install the recovery
-Install_Recovery() {'''.replace('\\$','$'))
+Install_Recovery() {'''.replace('\\$','$')
+    marker = '# install the recovery\nInstall_Recovery() {'
+    start = '# OPKONA: only dedicated recovery partitions are supported.'
+    if start in s:
+        assert s.count(start) == s.count(marker) == 1
+        begin = s.index(start)
+        end = s.index(marker, begin) + len(marker)
+        s = s[:begin] + dedicated + s[end:]
+    else:
+        replace(marker, dedicated)
     replace('\t\tInstall_Recovery\n\n\t\t[ "$ERROR_CODE" = "1" ] && {',
             '\t\tOPKONA_Install_Dedicated || abort "Recovery installation failed; do not reboot until recovery is repaired."\n\t\tFOX_AB_DEVICE_WITH_RECOVERY_PARTITION=1\n\n\t\t[ "$ERROR_CODE" = "1" ] && {')
     replace('\tPERSIST_PATH=$(find_persist)', '\tif [ "$BOOTMODE" = true ]; then PERSIST_PATH=unused; else PERSIST_PATH=$(find_persist); fi')

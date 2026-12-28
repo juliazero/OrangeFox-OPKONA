@@ -22,7 +22,7 @@ The following results summarize tests performed during development. They are not
 | Touch, gestures and sleep/wake | Hardware verified on KB2003 |
 | ZIP installation via ADB sideload | Hardware verified; matching recovery images skipped |
 | Complete recovery reinstall | Both recovery slots verified by SHA-256 |
-| APatch Android installer | Backend installation verified; matching images skipped |
+| APatch Android installer | Backend installation verified; matching images skipped; OTA-independent installer covered by host fixtures, live post-OTA retest pending |
 | Magisk / KernelSU installer | Implemented; hardware testing pending |
 | Super backup and restore | Confirmed on original upstream recovery; not repeated on this port |
 | ROM OTA / sideload persistence | Simulated overwrite tests; actual ROM update not performed |
